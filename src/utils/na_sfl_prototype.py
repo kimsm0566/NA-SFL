@@ -183,6 +183,10 @@ class PrototypeServer(SFLV2Server):
         self.hybrid_config = dict(config['random_sd']) if config['method'] in HYBRID_METHODS else None
         self.slow_client_ids = config.get('slow_client_ids', [])
         self.prototype_config = dict(config['prototype'])
+        self.ratio_enabled = config.get('sd_ratio_optimization', {}).get('enabled', False)
+        self.class_aware_enabled = config.get('class_aware_sampling', {}).get('enabled', False)
+        self.class_aware_loss_normalization = config.get('class_aware_sampling', {}).get('loss_normalization', 'class_weighted')
+        self.active_ratios = None
         for key in ('fast_sd_weight', 'fast_proto_weight', 'slow_proto_weight', 'alignment_weight_beta'):
             value = self.prototype_config[key]
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
@@ -307,7 +311,12 @@ class PrototypeServer(SFLV2Server):
             checked = {**packet, 'row': {'job_id': job, 'client_id': job[1],
                 'run_id': 'server-validation', 'samples': samples}}
             request_message(checked)
-            if packet['sample_ratio'] != self.hybrid_config['sample_ratio']:
+            expected_ratio = self.hybrid_config['sample_ratio']
+            if self.ratio_enabled:
+                from utils.na_sfl_ratio_policy import ceil_count
+                if self.active_ratios is None: raise RuntimeError('ratio plan not installed for round')
+                expected_ratio = ceil_count(samples, self.active_ratios[job[1]])/samples
+            if packet['sample_ratio'] != expected_ratio:
                 raise ValueError('Hybrid sample ratio differs from experiment configuration')
             selected, selected_labels = packet['selected_sd'], packet['selected_labels']
             for key in ('selected_sd', 'selected_labels', 'selected_indices'):
@@ -343,7 +352,11 @@ class PrototypeServer(SFLV2Server):
                 _finite(logits, 'prototype logits')
                 if sd_logits is not None:
                     _finite(sd_logits, 'SD logits')
-                    sd_loss = F.cross_entropy(sd_logits, labels if kind == 'SD_JOB' else selected_labels)
+                    if self.class_aware_enabled and self.class_aware_loss_normalization == 'class_weighted' and kind == 'HYBRID_JOB':
+                        from utils.na_sfl_ratio_policy import weighted_sd_ce
+                        sd_loss = weighted_sd_ce(sd_logits, selected_labels, classes, counts)
+                    else:
+                        sd_loss = F.cross_entropy(sd_logits, labels if kind == 'SD_JOB' else selected_labels)
                 else:
                     sd_loss = leaf.sum() * 0.
                 weights = counts.to(protos.dtype)

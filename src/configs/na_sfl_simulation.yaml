@@ -1,0 +1,34 @@
+# Timing-only CPU DES; all TFLOPS are assumptions, never measured GPU speed.
+models: [vgg5, vgg9, resnet20_cifar, resnet18_cifar]
+algorithms: [v5, v6]
+client_counts: [10, 20, 30, 40, 50]
+rounds: 3
+seed: 42
+dataset_mode: capacity_stress
+batch_size: 128
+batches_per_client: 24
+last_batch_size: 128  # 3072 virtual visits/client; use56 for24 batches/3000 visits
+total_samples: 30000 # applies only to dataset_fixed
+dirichlet_alpha: 0.1
+data_path: datasets
+sample_ratio: 0.1
+backward_multiplier: 2.0 # explicit backward approximation; sensitivity1.5/2/3
+adam_flops_per_param: 14.0 # approximate scalar operations/parameter/update
+client_compute:
+  mode: heterogeneous
+  distribution: uniform
+  min_tflops: 1.0
+  max_tflops: 2.0
+  tflops: 1.5 # used only in homogeneous mode
+server_compute:
+  tflops: 20.0 # HASFL paper assumption; reference profile-table capability
+server_capacities_tflops: [5.0, 10.0, 20.0] # 5/10 are our sensitivity assumptions
+network:
+  fast_ul_mbps: 100.0
+  fast_dl_mbps: 100.0
+  slow_ul_mbps: 20.0
+  slow_dl_mbps: 50.0
+  rtt_ms: 10.0
+  round_rate_variation: 0.1
+  rate_seed: 42
+result_path: results/20261106_hasfl_flops_simulation/capacity_stress

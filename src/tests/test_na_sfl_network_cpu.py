@@ -277,6 +277,7 @@ def test_coordinator_applies_rates_before_initial_transfer_and_each_round(tmp_pa
     owner.clients = [SimpleNamespace(model=SimpleNamespace(train=lambda: None), auxiliary_head=None)]
     owner.server = SimpleNamespace(model=SimpleNamespace(train=lambda: None), version=0)
     owner.device, owner.run_dir = 'cpu', tmp_path
+    owner.ratio_controller = None
     owner.server_batch_records, owner.execution_boundaries = [], []
     owner._model_packets = lambda: [{}]
     owner._load_model_packets = lambda packets: None

@@ -34,9 +34,12 @@ venv/
 /docs/10-*/
 /docs/11-01/
 /docs/11-02/01-github-release/
-
-# Local reference dependencies/data and publication operations.
-**/.hsfl_deps/
-/src/reference_external/FedOptima/data/
-/src/reference_external/FedOptima/results/
-/docs/11-05/06-github-update/
+# Private harness archives (copies of server-only AGENTS/README and legacy agent briefs).
+/docs/11-30/02-documentation-cleanup/archive/
+.DS_Store
+# Third-party code without a bundled license is kept locally only.
+/src/reference_external/amoayedikia_hasfl_a5032461/
+/src/reference_external/HSFL_35b431ce/
+/src/reference_external/MergeSFL_89802ed4/
+# FedOptima is a nested git checkout; only its previously published files stay tracked.
+/src/reference_external/FedOptima/

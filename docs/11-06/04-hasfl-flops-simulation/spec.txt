@@ -1,0 +1,1406 @@
+# NA-SFL: HASFL 기반 FLOPs/FLOPS 연산시간 시뮬레이션 환경 구축 명세서
+
+**목적:** 실제 Jetson Xavier NX에서 학습시간을 측정하지 않고, 선행연구인 HASFL에서 사용한 FLOPs/FLOPS 기반 연산시간 모델을 적용하여 NA-SFL의 서버 Queue, Client/Server Idle 및 학습시간을 분석하는 환경을 구축한다.
+
+**구현 대상 모델:** VGG5, VGG9, CIFAR-ResNet20, 기존 CIFAR-ResNet18
+
+**주요 비교 대상:** NA-SFLv5와 NA-SFLv6
+
+**중요:** 기존 코드와 실험 결과를 덮어쓰지 말고, 별도의 Simulation Mode로 구현한다.
+
+---
+
+# 1. 연구 배경 및 목적
+
+## 1.1. 현재 NA-SFL 연구 상황
+
+현재 NA-SFL은 다음과 같은 버전으로 발전하였다.
+
+| 버전 | 주요 특징 |
+|---|---|
+| NA-SFLv5 | 느린 Client가 Prototype + Random SD 10% 전송 |
+| NA-SFLv5.5 | 느린 Client가 Random SD 10%만 전송 |
+| NA-SFLv6 | v5 + Trainer–Sender Pipeline, 최대 2 In-flight |
+
+NA-SFLv6의 기존 실험 결과는 다음과 같다.
+
+- Client: 10명 (Fast 8명, Slow 2명)
+- 데이터: CIFAR-10
+- 모델: CIFAR용 ResNet18
+- Batch Size: 128
+- Client당 24 Mini-batch/Round
+- 서버: Shared Server Model 1개
+- 서버 작업 처리: FCFS, 개별 Job 처리
+
+기존 v6 실험에서 측정한 주요 지표:
+
+| 지표 | 결과 |
+|---|---:|
+| 학습시간/Round | 82.64초 |
+| Server Idle | 64.72% |
+| Fast Client Idle | 74.31% |
+| Slow Client Idle | 74.24% |
+| 최대 Server Queue | 7개 |
+| 평균 Server Queue | 0.244개 |
+| Job당 평균 Queue Waiting | 0.084초 |
+| Queue가 비어 있는 시간 | 82.29% |
+
+현재 10-Client 환경에서는 서버 Queue가 순간적으로 형성되지만, 지속적인 Queue 병목은 크게 나타나지 않는다.
+
+따라서 Client 수를 증가시켜 Server Queue가 증가하는 환경을 분석할 필요가 있다.
+
+## 1.2. 현재 환경의 제약
+
+기존 구현은 실제 GPU 메모리와 프로세스 수에 영향을 받으므로 Client 수를 크게 늘리기 어렵다.
+
+특히 기존 ResNet18의 Client Model과 Forward Graph를 여러 Client가 유지하기 때문에 메모리 사용량이 증가한다.
+
+이번 작업에서는 다음 두 가지를 해결한다.
+
+1. 더 작은 모델인 VGG5, VGG9, ResNet20을 추가한다.
+2. 실제 Client 프로세스를 50개 생성하지 않고, 가상 Client 기반의 Discrete-Event Simulation으로 서버 Queue와 Idle을 분석한다.
+
+**최종 목적은 모델별 연산량과 Client 수에 따른 시스템 병목 변화를 파악하는 것이다.**
+
+---
+
+# 2. 반드시 유지할 기존 NA-SFL 구조
+
+## 2.1. Client 구성
+
+기존에는 다음과 같이 구성되어 있다.
+
+- Fast Client: 80%
+- Slow Client: 20%
+
+N=10에서는 Fast 8명, Slow 2명이다.
+
+Client 수가 늘어나더라도 기본적으로 같은 비율을 유지한다.
+
+| Client 수 | Fast | Slow |
+|---|---:|---:|
+| 10 | 8 | 2 |
+| 20 | 16 | 4 |
+| 30 | 24 | 6 |
+| 40 | 32 | 8 |
+| 50 | 40 | 10 |
+
+Client별 네트워크 링크는 서로 독립적이다.
+
+공유 무선채널에서 서로 대역폭을 경쟁하는 상황은 이번 실험에서 고려하지 않는다.
+
+## 2.2. Network 설정
+
+기존 NA-SFL 환경을 유지한다.
+
+| Client | UL | DL |
+|---|---:|---:|
+| Fast | 100 Mbps | 100 Mbps |
+| Slow | 20 Mbps | 50 Mbps |
+
+- RTT: 10ms
+- 기본적으로 Client별 독립 링크
+- 기존 ±10% 네트워크 속도 변동 실험을 재사용할 수 있도록 구현
+- 모든 비교 실험은 동일한 Network Trace와 Random Seed 사용
+
+통신시간은 실제 Tensor의 Byte 크기를 기준으로 산정한다.
+
+\[
+T_{\mathrm{UL}}=\frac{8D_{\mathrm{UL}}}{R_{\mathrm{UL}}}
+\]
+
+\[
+T_{\mathrm{DL}}=\frac{8D_{\mathrm{DL}}}{R_{\mathrm{DL}}}
+\]
+
+여기서 데이터 크기는 Byte, 전송률은 bit/s로 통일한다.
+
+## 2.3. v5와 v6의 차이
+
+| 항목 | v5 | v6 |
+|---|---|---|
+| Slow Client 데이터 | Prototype + Random SD 10% | 동일 |
+| Fast Client 데이터 | 전체 SD + Prototype | 동일 |
+| Max In-flight | 1 | 2 |
+| Trainer–Sender 분리 | 없음 | 있음 |
+| Client Update | Mini-batch마다 1회 | 2 Mini-batch마다 1회 |
+| Server Processing | FCFS | FCFS |
+| Shared Server Model | 1개 | 1개 |
+
+**이번 실험에서는 새로운 Scheduling 알고리즘을 도입하지 않는다.**
+
+우선 FCFS를 기준으로 Client 수 증가에 따른 Queue 형성 과정을 분석한다.
+
+---
+
+# 3. 연산시간 모델: HASFL 방식 사용
+
+## 3.1. 참고 논문
+
+**HASFL: Heterogeneity-aware Split Federated Learning over Edge Computing Systems**
+
+논문 링크:
+
+https://arxiv.org/html/2506.08426
+
+HASFL은 Client와 Server의 계산 능력을 FLOPS로 모델링한다.
+
+기본 수식은 다음과 같다.
+
+\[
+T_{\mathrm{compute}}=\frac{\mathrm{FLOPs}}{\mathrm{FLOPS}}
+\]
+
+여기서
+
+- FLOPs: 해당 모델 연산을 완료하기 위해 필요한 연산량
+- FLOPS: Client 또는 Server의 가정된 초당 연산 능력
+- \(T_{\mathrm{compute}}\): 계산에 소요되는 시뮬레이션 시간
+
+HASFL의 기본 시뮬레이션 설정은 다음과 같다.
+
+| 항목 | 설정 |
+|---|---|
+| Client Computing Capability | 1~2 TFLOPS |
+| Server Computing Capability | 20 TFLOPS |
+
+위 수치는 실제 Xavier NX 또는 RTX A5000의 학습속도 측정값이 아니라, **HASFL 논문에서 사용한 시뮬레이션 가정**이다.
+
+## 3.2. Client 연산시간
+
+각 Client의 Forward 시간은 다음과 같이 계산한다.
+
+\[
+T_{c,i}^{F}=\frac{F_{c,i}^{F}}{f_i}
+\]
+
+Backward 시간은 다음과 같이 계산한다.
+
+\[
+T_{c,i}^{B}=\frac{F_{c,i}^{B}}{f_i}
+\]
+
+여기서
+
+- \(F_{c,i}^{F}\): Client Model Forward FLOPs
+- \(F_{c,i}^{B}\): Client Model Backward FLOPs
+- \(f_i\): Client \(i\)의 가정된 연산 성능
+
+Backward FLOPs를 정확하게 계산하기 어려운 경우, 첫 번째 구현에서는 다음 근사값을 사용해도 된다.
+
+\[
+F_{c,i}^{B}\approx 2F_{c,i}^{F}
+\]
+
+단, 이 값은 **시뮬레이션을 위한 가정**으로 기록한다.
+
+이후 Backward/Forward FLOPs 비율을 1.5, 2.0, 3.0으로 변경하는 Sensitivity Analysis를 지원한다.
+
+Optimizer에 필요한 연산량은 가능하면 별도로 계산한다.
+
+## 3.3. Server 연산시간
+
+서버에서 Job 하나를 처리하는 시간은 다음과 같다.
+
+\[
+T_s(j)=
+\frac{F_s^F(j)+F_s^B(j)+F_s^{Opt}(j)}{f_s}
+\]
+
+여기서 \(j\)는 서버가 처리하는 Mini-batch Job이다.
+
+기본 서버 연산 성능은
+
+\[
+f_s=20\text{ TFLOPS}
+\]
+
+로 설정한다.
+
+서버 Job 하나에는 Forward, Backward, Optimizer Step이 포함된다.
+
+기존 v5/v6처럼 하나의 Job에서 SD 및 Prototype 경로를 모두 사용하는 경우에는 **실제 서버가 수행하는 두 경로의 연산량을 합산**한다.
+
+Server Optimizer Step은 Job당 1회만 계산한다.
+
+## 3.4. Compute Heterogeneity
+
+다음 두 조건을 지원한다.
+
+**A. Homogeneous Computing**
+
+모든 Client가 동일한 연산 성능을 갖는다.
+
+```yaml
+client_compute:
+  mode: homogeneous
+  tflops: 1.5
+
+server_compute:
+  tflops: 20.0
+```
+
+**B. Heterogeneous Computing**
+
+Client 연산 성능을 Uniform Distribution에서 생성한다.
+
+\[
+f_i\sim U(1,2)\text{ TFLOPS}
+\]
+
+```yaml
+client_compute:
+  mode: heterogeneous
+  distribution: uniform
+  min_tflops: 1.0
+  max_tflops: 2.0
+
+server_compute:
+  tflops: 20.0
+```
+
+동일한 Seed에서는 동일한 Client별 Compute Capability가 생성되어야 한다.
+
+기본적으로 Client의 계산 성능과 네트워크 속도는 서로 독립적으로 설정한다.
+
+## 3.5. 다른 시간 모델은 사용하지 않음
+
+이번 구현에서는 다음 방식을 사용하지 않는다.
+
+- PipeSFL 방식의 인위적인 Delay Injection
+- PipeSFL의 Overall Lag Ratio 시나리오
+- eEnergy-Split의 하드웨어 스펙 비율을 통한 시간 환산
+- RTX A5000 학습시간 × 40배/70배
+- 기존 Client Forward 0.3초 및 Backward 0.6초를 강제로 적용하는 Compute Pacing
+
+**기존 Compute Pacing을 FLOPs/FLOPS 시간에 중복으로 더하지 않도록 주의한다.**
+
+---
+
+# 4. 구현할 모델 4개
+
+모든 모델은 CIFAR-10을 사용하며, 입력 크기는 다음과 같다.
+
+```text
+Input: [B, 3, 32, 32]
+Output: [B, 10]
+```
+
+Batch Size는 기본적으로 128이다.
+
+모델별 Cut Layer와 SD 크기는 다음과 같이 설정한다.
+
+| 모델 | Client Cut Layer | Cut Tensor Shape | SD 크기 / Batch 128 |
+|---|---|---|---|
+| VGG5 | Conv2 + Pool | [128,64,8,8] | 2 MiB |
+| VGG9 | Conv4 + Pool | [128,128,8,8] | 4 MiB |
+| ResNet20 | BasicBlock 5 | [128,32,16,16] | 4 MiB |
+| ResNet18 | 기존 Cut2 | [128,128,16,16] | 16 MiB |
+
+위 SD 크기는 FP32 기준이다.
+
+모든 Shape와 실제 FLOPs는 구현 후 자동 테스트로 확인해야 한다.
+
+## 4.1. VGG5
+
+이번 연구에서 사용할 VGG5는 **3개 Convolution Layer + 2개 Fully Connected Layer**로 고정한다.
+
+### Client Model
+
+```text
+Input [B,3,32,32]
+
+Conv2d(3,32,3,padding=1)
+BatchNorm2d(32)
+ReLU
+MaxPool2d(2)
+
+Conv2d(32,64,3,padding=1)
+BatchNorm2d(64)
+ReLU
+MaxPool2d(2)
+
+Cut Layer
+
+Output [B,64,8,8]
+```
+
+### Server Model
+
+```text
+Input [B,64,8,8]
+
+Conv2d(64,64,3,padding=1)
+Dual BatchNorm2d(64)
+ReLU
+MaxPool2d(2)
+
+Flatten
+
+Linear(1024,128)
+ReLU
+
+Linear(128,10)
+
+Output [B,10]
+```
+
+### SD 크기
+
+샘플 하나의 Cut Tensor는
+
+\[
+64\times8\times8=4096
+\]
+
+개의 FP32 값으로 구성된다.
+
+따라서 Batch Size 128에서
+
+\[
+D_{\mathrm{SD}}=2\text{ MiB}
+\]
+
+이다.
+
+## 4.2. VGG9
+
+이번 연구에서 사용할 VGG9은 **6개 Convolution Layer + 3개 Fully Connected Layer**로 고정한다.
+
+VGG9의 정확한 구성은 논문과 구현에 따라 다를 수 있으므로, 아래 구조를 이번 NA-SFL 시뮬레이션의 명시적인 모델 정의로 사용한다.
+
+### Client Model
+
+```text
+Input [B,3,32,32]
+
+Block 1:
+    Conv2d(3,64,3,padding=1)
+    BatchNorm2d(64)
+    ReLU
+
+    Conv2d(64,64,3,padding=1)
+    BatchNorm2d(64)
+    ReLU
+
+    MaxPool2d(2)
+
+    Output [B,64,16,16]
+
+
+Block 2:
+    Conv2d(64,128,3,padding=1)
+    BatchNorm2d(128)
+    ReLU
+
+    Conv2d(128,128,3,padding=1)
+    BatchNorm2d(128)
+    ReLU
+
+    MaxPool2d(2)
+
+    Cut Layer
+
+    Output [B,128,8,8]
+```
+
+### Server Model
+
+```text
+Input [B,128,8,8]
+
+Block 3:
+    Conv2d(128,256,3,padding=1)
+    Dual BatchNorm2d(256)
+    ReLU
+
+    Conv2d(256,256,3,padding=1)
+    Dual BatchNorm2d(256)
+    ReLU
+
+    MaxPool2d(2)
+
+    Output [B,256,4,4]
+
+
+Classifier:
+    Flatten
+
+    Linear(4096,256)
+    ReLU
+
+    Linear(256,128)
+    ReLU
+
+    Linear(128,10)
+
+Output [B,10]
+```
+
+### SD 크기
+
+Cut Tensor는
+
+```text
+[B,128,8,8]
+```
+
+이다.
+
+Batch Size 128에서
+
+\[
+D_{\mathrm{SD}}=4\text{ MiB}
+\]
+
+이다.
+
+### 추가 Cut Layer 실험
+
+선택적으로 VGG9의 Conv3 이후에서 Cut하는 설정도 지원할 수 있다.
+
+```text
+VGG9 Conv3 Cut
+
+Cut Tensor: [B,128,16,16]
+SD Size: 16 MiB / Batch 128
+```
+
+단, 기본 실험은 반드시 **Conv4 + Pool 이후 Cut**으로 수행한다.
+
+## 4.3. CIFAR ResNet20
+
+표준 CIFAR용 ResNet20을 사용한다.
+
+모델 구조:
+
+```text
+Input [B,3,32,32]
+
+Stem:
+    Conv 3x3, 16 channels
+
+Stage 1:
+    3 BasicBlocks, 16 channels
+
+Stage 2:
+    3 BasicBlocks, 32 channels
+
+Stage 3:
+    3 BasicBlocks, 64 channels
+
+Global Average Pool
+
+Linear(64,10)
+```
+
+### Client Model
+
+```text
+Stem
++
+Stage 1: BasicBlock 3개
++
+Stage 2: BasicBlock 2개
+
+총 BasicBlock 5개
+```
+
+Client 출력:
+
+```text
+[B,32,16,16]
+```
+
+### Server Model
+
+```text
+Stage 2: 남은 BasicBlock 1개
++
+Stage 3: BasicBlock 3개
++
+Global Average Pool
++
+FC
+```
+
+Batch Size 128 기준 SD 크기는
+
+\[
+D_{\mathrm{SD}}=4\text{ MiB}
+\]
+
+이다.
+
+Residual Connection이 Cut Layer를 가로지르지 않도록 반드시 BasicBlock의 출력에서 분할한다.
+
+## 4.4. 기존 ResNet18
+
+현재 NA-SFL에서 사용 중인 CIFAR용 ResNet18을 그대로 사용한다.
+
+새로운 ResNet18을 별도로 구현하여 기존 모델과 구조가 달라지지 않도록 한다.
+
+기존 Cut2 출력:
+
+```text
+[B,128,16,16]
+```
+
+Batch Size 128 기준 SD 크기:
+
+\[
+D_{\mathrm{SD}}=16\text{ MiB}
+\]
+
+기존 Client/Server Model의 정확한 구조는 저장소 코드를 확인한 뒤 유지한다.
+
+---
+
+# 5. 모델별 FLOPs 프로파일링
+
+각 모델을 구현한 뒤 실제 모델 구조를 기반으로 FLOPs를 계산한다.
+
+Xavier NX 실측은 필요하지 않다.
+
+`fvcore`, `ptflops`, PyTorch Profiler 또는 기존 저장소와 호환되는 FLOPs 계산기를 사용할 수 있다.
+
+## 5.1. 측정 대상
+
+모델마다 다음 항목을 계산한다.
+
+| 항목 | 설명 |
+|---|---|
+| Total Parameters | 전체 모델 파라미터 수 |
+| Client Parameters | Client Model 파라미터 수 |
+| Server Parameters | Server Model 파라미터 수 |
+| Client Forward FLOPs | Client Forward 연산량 |
+| Client Backward FLOPs | Client Backward 연산량 또는 명시적 추정값 |
+| Server Forward FLOPs | 서버 Forward 연산량 |
+| Server Backward FLOPs | 서버 Backward 연산량 또는 명시적 추정값 |
+| SD Shape | Cut Tensor Shape |
+| SD Bytes | 원본 SD 데이터 크기 |
+| Server Job FLOPs | Fast/Slow Client별 서버 작업 연산량 |
+
+FLOPs 계산 시 MACs와 FLOPs를 혼동하지 않는다.
+
+기본 변환 규칙:
+
+\[
+1\mathrm{MAC}\approx2\mathrm{FLOPs}
+\]
+
+실제 계산 도구에서 지원하지 않는 연산이 있다면 보고서에 기록한다.
+
+## 5.2. Batch Size별 계산
+
+최소 다음 Batch Size를 지원한다.
+
+- Batch 1
+- Batch 56
+- Batch 128
+
+마지막 불완전 Mini-batch의 연산량과 통신량도 반영한다.
+
+## 5.3. Fast/Slow Job의 차이 반영
+
+Fast Client는 전체 SD와 Prototype을 사용한다.
+
+Slow Client는 다음 중 하나를 사용한다.
+
+**v5 / v6**
+
+```text
+Full-batch Class Prototypes
++
+Random SD 10%
+```
+
+**v5.5**
+
+```text
+Random SD 10% Only
+```
+
+서버에서 처리하는 Sample 수가 다르므로, Fast/Slow Client Job의 서버 FLOPs를 별도로 계산한다.
+
+Prototype 수는 해당 Mini-batch에 실제로 등장한 클래스 수를 사용한다.
+
+항상 10개라고 고정하지 않는다.
+
+---
+
+# 6. Discrete-Event Simulation 구축
+
+## 6.1. 목적
+
+실제 GPU에 50개의 Client Model을 동시에 생성하지 않고, 가상의 Client와 Job 이벤트만으로 시스템 학습시간을 시뮬레이션한다.
+
+이 방식은 Queue, Idle 및 Round Completion Time을 분석하기 위한 **Timing-only Simulation**이다.
+
+실제 Model Weight를 업데이트하지 않으므로 이 시뮬레이션만으로 Accuracy와 TTA를 계산하지 않는다.
+
+## 6.2. Client 상태
+
+각 Client는 다음 상태를 갖는다.
+
+```text
+client_id
+client_type: fast / slow
+
+model_id
+cut_layer
+
+compute_capability_flops
+
+uplink_mbps
+downlink_mbps
+
+batch_count
+current_batch
+
+max_inflight
+
+trainer_state
+sender_state
+receiver_state
+
+send_queue
+pending_gradients
+
+client_model_version
+round_completion_time
+```
+
+## 6.3. Server 상태
+
+서버는 다음과 같이 구성한다.
+
+```text
+Shared Server Model: 1개
+
+Scheduling: FCFS
+
+Concurrent Server Jobs: 1개
+
+Server Queue: FIFO
+
+Server Compute Capability: 20 TFLOPS
+```
+
+서버는 한 번에 하나의 Job만 Forward/Backward/Optimizer 처리한다.
+
+Concat은 사용하지 않는다.
+
+## 6.4. v5 동작
+
+v5는 Client당 최대 1개 In-flight다.
+
+```text
+Batch 1 Forward
+    ↓
+SD Upload
+    ↓
+Server Queue
+    ↓
+Server Forward/Backward/Update
+    ↓
+Gradient Download
+    ↓
+Client Backward/Update
+    ↓
+Batch 2 Forward
+```
+
+Client는 Batch 1을 완료해야 Batch 2를 시작한다.
+
+## 6.5. v6 동작
+
+v6는 최대 2개의 Mini-batch를 In-flight로 허용한다.
+
+Client 내부에 Trainer, Sender, Receiver를 분리한다.
+
+```text
+Trainer:
+    Batch1 Forward
+    Batch2 Forward
+    Batch1/2 Backward
+    Client Update
+
+Sender:
+    Batch1 Upload
+    Batch2 Upload
+
+Server:
+    Batch1 Processing
+    Batch2 Processing
+
+Receiver:
+    Gradient1 Receive
+    Gradient2 Receive
+```
+
+**필수 동시성 조건**
+
+- Batch 1 업로드와 Batch 2 Forward는 겹칠 수 있다.
+- 같은 Client의 Batch 1과 Batch 2 업로드는 Sender 하나를 사용하므로 순차 수행한다.
+- 서로 다른 Client의 UL/DL은 독립적으로 진행할 수 있다.
+- Server는 완전 수신된 Job을 FCFS로 처리한다.
+- 서버의 Job 처리는 중첩하지 않는다.
+- 같은 Update Group의 두 Batch는 동일한 Client Model Version을 사용한다.
+- 두 Gradient를 각각 1/2 가중치로 누적하고 Client Adam Step을 한 번 수행한다.
+
+## 6.6. 업데이트 횟수
+
+기존 조건:
+
+```text
+Client Count = 10
+Batch per Client = 24
+```
+
+v5:
+
+```text
+Server Jobs/Round = 240
+Server Updates/Round = 240
+
+Total Client Updates/Round = 240
+```
+
+v6:
+
+```text
+Server Jobs/Round = 240
+Server Updates/Round = 240
+
+Total Client Updates/Round = 120
+```
+
+N=50인 경우:
+
+```text
+Batch per Client = 24
+
+Server Jobs/Round = 1,200
+Server Updates/Round = 1,200
+
+v6 Total Client Updates/Round = 600
+```
+
+마지막 Batch가 홀수로 남으면 해당 Batch만으로 한 번 업데이트한다.
+
+---
+
+# 7. Client 수 확장 실험
+
+## 7.1. 기본 Client 수
+
+다음 Client 수를 비교한다.
+
+```text
+N = [10, 20, 30, 40, 50]
+```
+
+추가로 필요하다면 60명과 80명도 지원할 수 있도록 구현한다.
+
+기본 실험에서는 Client 수가 달라져도 다음 조건을 유지한다.
+
+- Fast 80%, Slow 20%
+- Client당 24 Mini-batch
+- Batch Size 128
+- 동일 Network Class
+- 동일 Compute Capability 생성 규칙
+- 동일 FCFS Server
+
+## 7.2. 데이터셋 규모 관련 주의사항
+
+기존 실험은 다음과 같다.
+
+```text
+10 Clients × 3,000 Samples
+= 30,000 Samples/Round
+```
+
+그런데 50개 Client에 동일하게 3,000장을 할당하면
+
+```text
+50 Clients × 3,000 Samples
+= 150,000 Samples/Round
+```
+
+가 된다.
+
+이는 CIFAR-10의 실제 Training Set보다 크다.
+
+따라서 두 가지 실험 모드를 명확히 분리한다.
+
+### A. Capacity Stress Simulation
+
+```yaml
+dataset_mode: capacity_stress
+
+batch_size: 128
+batches_per_client: 24
+```
+
+- Client 수 증가에 따른 시스템 부하만 분석
+- 가상 Mini-batch 작업량 사용
+- 서버 Queue 및 Idle 분석 목적
+- 실제 CIFAR-10 전체 데이터 수와 일치할 필요 없음
+- 실제 Accuracy 보고 금지
+
+**기본 Queue 확장 실험은 이 모드를 사용한다.**
+
+### B. Dataset-fixed Simulation
+
+```yaml
+dataset_mode: dataset_fixed
+
+total_samples: 30000
+```
+
+또는 CIFAR-10 전체 Training Set 50,000장 사용.
+
+- 전체 데이터 수 고정
+- Client 수가 증가하면 Client당 샘플 수 감소
+- 실제 학습환경과의 비교 목적
+- Client별 Batch 수가 달라질 수 있음
+
+두 실험을 하나의 결과로 혼용하지 않는다.
+
+---
+
+# 8. 실험 시나리오
+
+## 8.1. 기본 모델 비교
+
+다음 네 모델을 모두 평가한다.
+
+```text
+VGG5
+VGG9
+CIFAR ResNet20
+Existing CIFAR ResNet18
+```
+
+기본 설정:
+
+```yaml
+client_compute:
+  distribution: uniform
+  min_tflops: 1.0
+  max_tflops: 2.0
+
+server_compute:
+  tflops: 20.0
+
+network:
+  fast_ul_mbps: 100
+  fast_dl_mbps: 100
+  slow_ul_mbps: 20
+  slow_dl_mbps: 50
+
+server_scheduling: fcfs
+
+client_counts:
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+
+batch_size: 128
+batches_per_client: 24
+```
+
+## 8.2. v5 vs v6 비교
+
+각 모델에 대해 다음 조건을 비교한다.
+
+| 실험 | In-flight | Client Update |
+|---|---:|---|
+| v5 | 1 | Batch마다 1회 |
+| v6 | 2 | 2 Batch마다 1회 |
+
+두 방법 모두 서버는 FCFS를 사용한다.
+
+비교 지표는 다음과 같다.
+
+- Round Train Time
+- Server Busy Time
+- Server Idle Time
+- Server Utilization
+- Server Queue Waiting
+- Queue Maximum Depth
+- Queue Time-weighted Average
+- Client Compute Idle
+- Client Gradient Waiting
+- Client Round-end Waiting
+- Fast/Slow Completion Time Gap
+- 총 UL/DL Byte
+
+## 8.3. Server Computing Capability 분석
+
+기본 Server는 20 TFLOPS이지만, Server Queue 병목의 발생 조건을 분석하기 위해 다음 설정도 지원한다.
+
+```text
+Server = 5 TFLOPS
+Server = 10 TFLOPS
+Server = 20 TFLOPS
+```
+
+단, **5/10 TFLOPS는 HASFL 논문의 기본 설정이 아니라 이번 연구에서 추가한 민감도 분석 조건**이다.
+
+이 비교를 통해 다음을 확인한다.
+
+- Server Processing이 느려지면 Queue Waiting이 얼마나 증가하는가?
+- 어느 Client 수부터 Server Idle이 크게 감소하는가?
+- 어느 시점부터 Queue가 지속적으로 형성되는가?
+- v6의 2 In-flight 구조가 v5보다 Queue를 얼마나 증가시키는가?
+
+## 8.4. Client Compute Heterogeneity 분석
+
+다음 설정을 지원한다.
+
+```text
+All Clients = 1 TFLOPS
+
+All Clients = 1.5 TFLOPS
+
+All Clients = 2 TFLOPS
+
+Clients ~ Uniform(1,2) TFLOPS
+```
+
+연산 성능 이질성에 따른 Queue와 Idle 변화를 분석한다.
+
+## 8.5. FLOPs 추정 민감도
+
+Backward FLOPs가 실제로 Forward의 정확히 2배인 것은 아니므로 다음을 비교할 수 있게 한다.
+
+```text
+Backward FLOPs Multiplier:
+
+1.5
+2.0
+3.0
+```
+
+별도의 실험으로 수행하고 모든 조합을 한 번에 실행할 필요는 없다.
+
+---
+
+# 9. 측정해야 할 Queue 및 Idle 지표
+
+## 9.1. Server Queue
+
+**Job은 이미지 하나가 아니라 Mini-batch 전송 요청 하나**로 정의한다.
+
+서버 Queue Waiting:
+
+\[
+Q_j=T_{j,\mathrm{server\ start}}-T_{j,\mathrm{arrival}}
+\]
+
+여기서 Arrival은 해당 Job의 전체 SD Payload 수신 완료 시점이다.
+
+서버에서 이미 처리 중인 Job은 대기 Queue에 포함하지 않는다.
+
+필수 지표:
+
+```text
+queue_max_depth
+queue_time_weighted_average
+queue_empty_time_ratio
+queue_0_or_1_time_ratio
+mean_queue_wait_per_job
+total_queue_wait
+```
+
+## 9.2. Server Idle
+
+서버 Busy는 실제 서버 모델의 Forward/Backward/Optimizer에 해당하는 시뮬레이션 연산시간의 합이다.
+
+\[
+T_s^{busy}=\sum_jT_s(j)
+\]
+
+\[
+T_s^{idle}=T_{round}^{train}-T_s^{busy}
+\]
+
+\[
+Idle_s(\%)=
+100\frac{T_s^{idle}}{T_{round}^{train}}
+\]
+
+Round 시작 직후, 중간 작업 공백, Round 종료 전 Idle을 포함한다.
+
+서버의 물리적 GPU 사용률과 구분한다.
+
+## 9.3. Client Idle
+
+Client Idle은 Client의 Trainer가 Forward/Backward/Optimizer 연산을 수행하지 않는 시간으로 정의한다.
+
+다음 항목을 구분해 기록한다.
+
+```text
+client_forward_busy
+client_backward_busy
+client_optimizer_busy
+
+client_upload_wait
+client_gradient_wait
+client_round_end_wait
+
+client_compute_idle
+```
+
+v6에서는 Forward와 UL이 중첩될 수 있으므로, 각 구간의 단순 합으로 Round Time을 계산하면 안 된다.
+
+Event Timeline에서 실제 겹치는 구간을 반영해야 한다.
+
+## 9.4. Round Completion Time
+
+각 Client의 학습 완료시간을 측정한다.
+
+전체 Round Train Time은 가장 늦게 완료한 Client를 기준으로 한다.
+
+\[
+T_{round}^{train}=\max_iT_i^{local}
+\]
+
+Fast와 Slow Client의 평균 완료시간, 마지막 완료시간, 그룹 간 완료시간 차이도 기록한다.
+
+---
+
+# 10. 결과 출력
+
+다음 결과물을 생성한다.
+
+## 10.1. 모델 Profile CSV
+
+예시:
+
+```text
+model_id
+cut_layer
+total_params
+client_params
+server_params
+
+client_forward_flops
+client_backward_flops
+
+server_forward_flops
+server_backward_flops
+
+sd_shape
+sd_bytes
+
+fast_job_service_time
+slow_job_service_time
+
+client_forward_time
+client_backward_time
+```
+
+## 10.2. 시스템 시뮬레이션 CSV
+
+```text
+model_id
+algorithm
+client_count
+
+client_compute_tflops
+server_compute_tflops
+
+round_train_time
+
+server_busy_seconds
+server_idle_seconds
+server_idle_percent
+
+queue_max_depth
+queue_mean_depth
+queue_wait_mean
+
+fast_client_idle_percent
+slow_client_idle_percent
+
+fast_completion_time
+slow_completion_time
+
+total_ul_bytes
+total_dl_bytes
+```
+
+## 10.3. Job Event 로그
+
+Job별로 다음 시점을 기록한다.
+
+```text
+client_id
+job_id
+round_id
+batch_id
+group_id
+
+client_forward_start
+client_forward_end
+
+upload_start
+upload_end
+
+server_queue_arrival
+server_processing_start
+server_processing_end
+
+download_start
+download_end
+
+client_backward_start
+client_backward_end
+
+client_optimizer_end
+```
+
+## 10.4. 필수 그래프
+
+최소 다음 그래프를 생성한다.
+
+1. Client 수에 따른 Server Queue Waiting
+2. Client 수에 따른 Server Idle 비율
+3. Client 수에 따른 Round Train Time
+4. Client 수에 따른 Client Idle 비율
+5. Client 수에 따른 Maximum Queue Depth
+6. v5와 v6의 Queue·Idle 비교
+7. 모델별 Server Queue 발생 패턴
+8. 대표 Round의 SD Arrival / Server Busy / Queue Depth Timeline
+
+그래프에는 다음 정보를 명시한다.
+
+```text
+HASFL-style FLOPs/FLOPS simulation
+Assumed compute capability
+Timing-only result
+```
+
+실제 Xavier NX 측정 결과인 것처럼 표시하지 않는다.
+
+---
+
+# 11. 구현 테스트
+
+## 11.1. 모델 검증
+
+- [ ] VGG5의 출력 Shape 확인
+- [ ] VGG9의 출력 Shape 확인
+- [ ] CIFAR ResNet20의 출력 Shape 확인
+- [ ] 기존 ResNet18 Cut2 Shape 유지
+- [ ] 각 모델의 Client/Server 연결 정상 동작
+- [ ] Batch 1, 56, 128 지원
+- [ ] 실제 Tensor Shape에서 SD Byte 계산
+- [ ] FLOPs 계산 단위 통일
+- [ ] Total Parameters = Client + Server Parameters 확인
+
+## 11.2. Pipeline 검증
+
+- [ ] v5 Max In-flight = 1
+- [ ] v6 Max In-flight = 2
+- [ ] Client별 UL 직렬 전송
+- [ ] Batch 1 UL과 Batch 2 Forward 중첩 가능
+- [ ] 모든 Job은 완전 수신 후 Server Queue에 진입
+- [ ] FCFS 유지
+- [ ] 서버에서 동시 처리되는 Job은 최대 1개
+- [ ] v6는 두 Gradient를 누적한 뒤 Client Update 1회
+- [ ] 마지막 홀수 Batch 처리 가능
+
+## 11.3. Queue 검증
+
+- [ ] Server Processing 시작은 Upload 완료 이후
+- [ ] Queue Depth는 음수가 되지 않음
+- [ ] Server Busy와 Idle 합이 Round Train Time과 일치
+- [ ] Queue에 이미 처리 중인 Job은 포함하지 않음
+- [ ] 동시간 이벤트의 순서가 결정적임
+- [ ] 동일 Seed에서 동일 Queue Trace 생성
+
+## 11.4. Client 수 검증
+
+- [ ] 10 Client / 24 Batch: 240 Job
+- [ ] 50 Client / 24 Batch: 1,200 Job
+- [ ] Fast/Slow 비율 80:20 유지
+- [ ] 실제 GPU 메모리와 무관하게 가상 Client 50명 생성 가능
+- [ ] Client별 Network/Compute 성능 Trace 기록
+- [ ] Capacity Stress와 Dataset-fixed 결과를 구분
+
+---
+
+# 12. 기존 코드 보존
+
+기존 NA-SFL 프로젝트의 다음 요소는 변경하거나 덮어쓰지 않는다.
+
+- NA-SFLv1~v6 학습 코드
+- 기존 모델 Checkpoint
+- 기존 정확도 결과
+- 기존 Network Trace
+- 기존 Queue 및 Idle 측정 로그
+- 기존 100라운드 결과
+- 기존 실험 Config
+
+새로운 Simulation Mode를 별도로 구현한다.
+
+예시 디렉터리 구조:
+
+```text
+simulation/
+    compute_profiles/
+    models/
+    event_simulator/
+    scenarios/
+    tests/
+
+results/
+    hasfl_flops_simulation/
+        configs/
+        profiles/
+        job_events/
+        round_metrics/
+        plots/
+        reports/
+```
+
+실제 저장소의 구조를 먼저 확인하고 자연스럽게 통합한다.
+
+위 파일명과 디렉터리는 예시이며, 존재하지 않는 기존 경로를 임의로 가정하지 않는다.
+
+---
+
+# 13. 실행 순서
+
+## Phase 1 — 모델 구축
+
+- VGG5
+- VGG9
+- CIFAR ResNet20
+- 기존 ResNet18
+
+모든 모델의 Cut Shape, Parameters 및 FLOPs를 계산한다.
+
+## Phase 2 — 연산시간 모델 구축
+
+HASFL FLOPs/FLOPS 모델을 구현한다.
+
+기본 조건:
+
+```text
+Client Compute = 1~2 TFLOPS
+Server Compute = 20 TFLOPS
+```
+
+기존 Pacing과 별도로 실행되도록 한다.
+
+## Phase 3 — Event Simulator 구축
+
+우선 Client 10명에 대해 FCFS와 v5/v6 Pipeline을 구현한다.
+
+Job 개수, Update 개수, Forward–Upload 중첩, Queue Waiting을 테스트한다.
+
+## Phase 4 — Client 수 확장
+
+```text
+10
+20
+30
+40
+50 Clients
+```
+
+4개 모델 각각에서 v5와 v6를 비교한다.
+
+## Phase 5 — Server Capacity 분석
+
+```text
+5 TFLOPS
+10 TFLOPS
+20 TFLOPS
+```
+
+Server Queue와 Idle의 변화를 분석한다.
+
+## Phase 6 — 결과 보고서
+
+다음 내용이 포함된 보고서를 작성한다.
+
+- 모델별 연산량
+- 모델별 Cut Layer 및 SD 크기
+- Client 수 증가에 따른 Server Queue 변화
+- Client 수 증가에 따른 Server Idle 변화
+- v5/v6 비교
+- Server Capacity의 영향
+- Queue가 지배적인 병목으로 전환되는 조건
+- FLOPs 기반 가상시간 모델의 한계
+
+---
+
+# 14. 완료 조건
+
+이번 작업은 다음 항목이 모두 충족되면 완료한 것으로 간주한다.
+
+1. VGG5, VGG9, ResNet20, ResNet18의 Split Model과 FLOPs Profile을 생성했다.
+2. HASFL 기반 FLOPs/FLOPS 모델이 실제 시뮬레이션에 적용된다.
+3. 기존 연산 Pacing과 새로운 FLOPs 시간이 중복 적용되지 않는다.
+4. 10~50개의 가상 Client에 대해 FCFS 학습 Pipeline을 재현한다.
+5. NA-SFLv5와 NA-SFLv6의 Round Time, Server Queue, Server Idle 및 Client Idle을 비교한다.
+6. Server Computing Capability 변화에 대한 Sensitivity Analysis를 수행할 수 있다.
+7. 모든 결과는 Seed와 Config를 통해 재현 가능하다.
+8. 기존 실험 파일 및 결과는 보존된다.
+9. 실제 학습을 수행하지 않은 Timing-only 결과에는 Accuracy 및 TTA를 임의로 기입하지 않는다.
+10. 결과 CSV, 그래프, 재현 명령, 변경 파일 목록과 검증 보고서를 제공한다.
+
+---
+
+# 15. Codex 최종 작업 지시
+
+기존 HSFL/NA-SFL 저장소를 먼저 확인한 뒤, 기존 v1~v6 실험 코드와 결과를 보존하면서 새로운 FLOPs/FLOPS 기반 시뮬레이션 환경을 구현해줘.
+
+**이번 작업의 연산시간 모델은 HASFL 방식 하나만 사용해.**
+
+참고 논문:
+
+https://arxiv.org/html/2506.08426
+
+기본 연산 성능은 Client 1~2 TFLOPS, Server 20 TFLOPS로 설정하고, 각 모델과 Cut Layer의 FLOPs를 실제 네트워크 구조에서 계산해 Client/Server 연산시간을 산정해줘.
+
+PipeSFL의 인위적인 Delay Injection이나 Overall Lag Ratio, eEnergy-Split의 하드웨어 성능비 환산은 사용하지 마.
+
+다음 네 모델을 반드시 지원해줘.
+
+- VGG5: Conv2 + Pool Cut
+- VGG9: Conv4 + Pool Cut
+- CIFAR ResNet20: BasicBlock 5 Cut
+- 기존 ResNet18: 기존 Cut2 유지
+
+각 모델의 실제 Client/Server Parameters, FLOPs, Cut Tensor Shape 및 SD Byte를 확인해줘.
+
+알고리즘은 NA-SFLv5(W1)와 NA-SFLv6(W2)를 우선 비교하고, Slow Client는 Prototype + Random SD 10%를 전송하는 기존 구조를 유지해줘.
+
+**Client 수는 10, 20, 30, 40, 50명으로 확장해줘.**
+
+실제 GPU에서 50개의 Client를 동시에 학습시키는 것이 아니라, 먼저 Discrete-Event Simulation으로 가상 Client와 서버 Job을 생성해 Queue Waiting, Server Idle, Client Idle 및 Round Train Time을 계산해줘.
+
+서버는 기존과 동일하게 하나의 Shared Server Model을 사용하고, 작업 처리는 FCFS이며 Concat을 사용하지 않아.
+
+다음 Sensitivity Analysis도 지원해줘.
+
+- Server Computing Capability: 5, 10, 20 TFLOPS
+- Client Computing Capability: 1~2 TFLOPS
+- Backward FLOPs Multiplier: 1.5, 2.0, 3.0
+
+이번 작업은 우선 **Timing-only Simulation 환경 구축**이 목적이야.
+
+따라서 실제 학습 없이 Accuracy나 TTA를 추정해서 보고하지 말고, 시스템 지표만 생성해줘.
+
+최종적으로 모델별 FLOPs Profile, Job Event 로그, Queue/Idle/Round Time 그래프, 실행 방법, 재현 설정, 테스트 결과를 보고서로 정리해줘.
+
+**기존 NA-SFL 코드와 실험 결과는 절대 덮어쓰지 마.**

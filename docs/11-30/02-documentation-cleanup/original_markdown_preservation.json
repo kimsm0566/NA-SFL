@@ -1,0 +1,1765 @@
+{
+  "status": "passed",
+  "original_files": 293,
+  "all_original_bytes_recoverable": true,
+  "files": [
+    {
+      "original": ".superpowers/sdd/03-code-refactor-plan/progress.md",
+      "sha256": "19089a9c1a60cb9be76f65bef80c8692a6030c4d2acea0628e17f7e4f4e581e6",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/legacy-superpowers/sdd/03-code-refactor-plan/progress.md"
+    },
+    {
+      "original": ".superpowers/sdd/03-code-refactor-plan/task-1-brief.md",
+      "sha256": "100e9067298cae6461557245b2e10e61ad0c6849a099af2352e17c7dac7d4a7d",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/legacy-superpowers/sdd/03-code-refactor-plan/task-1-brief.md"
+    },
+    {
+      "original": ".superpowers/sdd/03-code-refactor-plan/task-2-brief.md",
+      "sha256": "43a84dfafd533773e858fc0d1da46722a7936626c758560524f6513369368aeb",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/legacy-superpowers/sdd/03-code-refactor-plan/task-2-brief.md"
+    },
+    {
+      "original": ".superpowers/sdd/03-code-refactor-plan/task-3-brief.md",
+      "sha256": "c3ff920f7db4278dfd6c29774d8c0ef21019d2bc3d373c276a1903097c23d7df",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/legacy-superpowers/sdd/03-code-refactor-plan/task-3-brief.md"
+    },
+    {
+      "original": ".superpowers/sdd/03-code-refactor-plan/task-4-brief.md",
+      "sha256": "d05436fd4287b338a1a4dadf33272158c26541f7ea763c295590e2a4f0310f20",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/legacy-superpowers/sdd/03-code-refactor-plan/task-4-brief.md"
+    },
+    {
+      "original": ".superpowers/sdd/03-code-refactor-plan/task-5-brief.md",
+      "sha256": "45559476b54a8e279658812bb90af581336bccd75a23161c7e1d3d9931ed60c8",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/legacy-superpowers/sdd/03-code-refactor-plan/task-5-brief.md"
+    },
+    {
+      "original": ".superpowers/sdd/03-code-refactor-plan/task-6-brief.md",
+      "sha256": "e6b0ed13034609722241bd081a46ea64e3360188a09d293b7610de9cae673232",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/legacy-superpowers/sdd/03-code-refactor-plan/task-6-brief.md"
+    },
+    {
+      "original": ".superpowers/sdd/03-code-refactor-plan/task-7-brief.md",
+      "sha256": "2637d8c5d986ce0d8e445891fcc3200a599283d61b9e688f27e0fbe018ac717f",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/legacy-superpowers/sdd/03-code-refactor-plan/task-7-brief.md"
+    },
+    {
+      "original": ".superpowers/sdd/03-code-refactor-plan/task-8-brief.md",
+      "sha256": "2e1e7ae8406af99a876ba8ebc69440e331881dc829a0f9181427e1fdae4fdabe",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/legacy-superpowers/sdd/03-code-refactor-plan/task-8-brief.md"
+    },
+    {
+      "original": ".superpowers/sdd/cifar10-fedavg-3000/progress.md",
+      "sha256": "81cf31ff2d12b5f10259cffd2ae4d5c9bdf088aefdf081d4a0f6bd887df54b71",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/legacy-superpowers/sdd/cifar10-fedavg-3000/progress.md"
+    },
+    {
+      "original": "AGENTS.md",
+      "sha256": "be7f32c20df09a6b570d0629e4aaad48142c2e0f5b1ddd8263a3f943f687467b",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/AGENTS.before-cleanup.md"
+    },
+    {
+      "original": "README.md",
+      "sha256": "3cea781869298b8152aed441ce33f610381e46ee9161442b6a53cd8aadaea2ed",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/ROOT_README.before-cleanup.md"
+    },
+    {
+      "original": "THIRD_PARTY_NOTICES.md",
+      "sha256": "e5b1195f4c5e4b3526b9b8f869b690a5ca045c0d3c4cfdc3e434f49c334a08dc",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-13/01-docker/README.md",
+      "sha256": "e07bdd63459c50e46cbbce9c810d1f88729f34c22c07cc7e4ca45cee283b54d7",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-13/01-docker/README.md"
+    },
+    {
+      "original": "docs/09-13/02-archive-guide/README.md",
+      "sha256": "fff3cc99bbc1fab2cd8ab36d5004026f0d70af6fea61d6fb510806424e4ed828",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-13/03-plan-20260913-heterocut/README.md",
+      "sha256": "87970e7cb43a50f51c44e47c957b9365ee63026e3cad4edb6e8e6f87e622f6d0",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-13/04-spec-20260913-heterocut/README.md",
+      "sha256": "60de767b9874fa9697d65f71c4508e9f2d36496614878863adde4a24846047d6",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-13/05-src-analysis/README.md",
+      "sha256": "53767e360645701bfa27ec3dc6b08caad1d1954ff88f02386913fe0deaad161f",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-13/05-src-analysis/README.md"
+    },
+    {
+      "original": "docs/09-13/06-heterocut-pilot/README.md",
+      "sha256": "f305324d2d2a5f9086f028de6cbd02e39b1c37d301b60be5d8e67987eda4e33c",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-13/06-heterocut-pilot/README.md"
+    },
+    {
+      "original": "docs/09-13/07-novelty-scope-with-scala/README.md",
+      "sha256": "c158f8fdb3e73e6709494360f0b47af6a720de3365af08d8d16a1ff4f4daa132",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-13/08-research-review/README.md",
+      "sha256": "e429c0c2c4c8eba72de3688b1d41332d839c8ef7bb6cd0ad3d1cd4c4996f3cad",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-13/09-validation/README.md",
+      "sha256": "38f28d9933bdb4a1407ff8085df98b6bbab409d09b08e3b52f0092824fc1ed05",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-13/10-archives/README.md",
+      "sha256": "2b80c4d6a16691bada0b1afbf848116e82012ed9582a7d6b63eab932b6eb413e",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-14/01-lr-controls-plan/README.md",
+      "sha256": "655d57b4babafcf1026ea0907d7ed205379eb16242a070687a1a28fa496c7307",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-14/02-ready-schedule-plan/README.md",
+      "sha256": "839d9e92a1b26623f65ec170629870dcc42c069f17895abec670727ccae1e9c7",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-14/03-tail-replay-plan/README.md",
+      "sha256": "199bdeff4e3c57287a481a29cdd9e2f7525580f8666bc6425c8bcf40ed582427",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-14/04-lr-controls-results/README.md",
+      "sha256": "b211d2cb85cc99292d4eab79467d0e3564adea059cd83dfd58813dbcec463519",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-14/04-lr-controls-results/README.md"
+    },
+    {
+      "original": "docs/09-14/05-ready-schedule-results/README.md",
+      "sha256": "b4655578afa7a0c4b14c71d8db0dd555298ca09f726ac4bcf332cfdb5f808639",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-14/05-ready-schedule-results/README.md"
+    },
+    {
+      "original": "docs/09-14/06-tail-replay-results/README.md",
+      "sha256": "4026203014cac42a8dd4158e99ba10e318e0a7737e8228f9ba72d037981a5af8",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-14/06-tail-replay-results/README.md"
+    },
+    {
+      "original": "docs/09-14/07-mu-splitfed-fo-notes/README.md",
+      "sha256": "ce0b0090c5a64f6d8ba8a3a8f410ee014d72ace4e33fbab19ee22886935c5c12",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-14/07-mu-splitfed-fo-notes/README.md"
+    },
+    {
+      "original": "docs/09-14/08-validation/README.md",
+      "sha256": "02d4fe0336ca7d6eadd9d61abcec2915f0ea7b8796c1a86fbf2f753e0784f534",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-14/09-archives/README.md",
+      "sha256": "b7a44b67d277d9ae899246679789aae0b32b92c3bbd5aceaf0c8629bf6ce4da3",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-15/01-vgg-link-emulation-plan/README.md",
+      "sha256": "b91fbfc4799ebccd378a5c00feb2e7f7e99b140d269bca010215df7737e4b1b1",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-15/01-vgg-link-emulation-plan/README.md"
+    },
+    {
+      "original": "docs/09-15/02-vgg-pipeline-plan/README.md",
+      "sha256": "542ff0216d546c62ec8b553e9d0f765b8b54614249a2692bd0f6c5e5d1ad9168",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-15/02-vgg-pipeline-plan/README.md"
+    },
+    {
+      "original": "docs/09-15/03-vgg-pipeline-results/README.md",
+      "sha256": "b08d0047e4797a0cd2a96eee113ef8edb748d01507665be2a7381ca82a89d006",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-15/03-vgg-pipeline-results/README.md"
+    },
+    {
+      "original": "docs/09-15/04-heterogeneous-cut-sfl-survey-20260915/README.md",
+      "sha256": "3625426dc4367378f8747003d17e50b8d6504ad3575ee29e646c66616feb3785",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-15/05-review/README.md",
+      "sha256": "9fbe1a6ec75561627cf95d03818c8f02bbc4a64febd4b9d139f1e22472354ded",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-15/05-review/README.md"
+    },
+    {
+      "original": "docs/09-15/06-validation/README.md",
+      "sha256": "7501f5d6b11c4d030269f06b4699c988f80593692a9e40832f94930fcf8b27ab",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-15/07-archives/README.md",
+      "sha256": "371311ea7eb314f294262647ffa56b6a0fd6a8efa320f8a263ded41365cbeff2",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-16/01-experiment-inventory/README.md",
+      "sha256": "4adec5e6561985eead188aab04596d079875c64ed396840219844df66f33dd84",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/01-experiment-inventory/README.md"
+    },
+    {
+      "original": "docs/09-16/02-project-structure/README.md",
+      "sha256": "964c4fef3a2c6fe74fa22f46232759d0220f6c33209c36a79f33b26ef30e6f92",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-16/03-research-progress/README.md",
+      "sha256": "683f7145794b243fff178809e478b884077d42c93b753612b5f657cbdf79f923",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/03-research-progress/README.md"
+    },
+    {
+      "original": "docs/09-16/04-compute-transport/README.md",
+      "sha256": "554be5a506b6b4f99780d252c8ba68268549f7410d2ab45acab86cf14a0fc7bd",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/04-compute-transport/README.md"
+    },
+    {
+      "original": "docs/09-16/05-fedfc-reproduction-plan/README.md",
+      "sha256": "8f6c699febdb6503bcb3455617e2b56724fa78e4f65a4a9973b8affce05b473d",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-16/06-granularity-plan/README.md",
+      "sha256": "4d11345fa346f67346de589503c02fb19fb7892e9faacf99a395142787657e87",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-16/07-stage-plan/README.md",
+      "sha256": "5bccdc2dece05c775d9f1e0b8db82344a6539c631df9bba2ab7eaabb70510310",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-16/08-fedfc-results/README.md",
+      "sha256": "56ead1901a838798936728b04684395a14ef92fa3a27adc6e07d45b373205036",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/08-fedfc-results/README.md"
+    },
+    {
+      "original": "docs/09-16/09-granularity-results/README.md",
+      "sha256": "906514c421a200f7581992d405fed46e1c5f24e6cb647cbf6ff0d808bb574b38",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/09-granularity-results/README.md"
+    },
+    {
+      "original": "docs/09-16/10-stage-results/README.md",
+      "sha256": "56d4827fba74b31beb1b30d471bf58496aa745fbafaf089e6058421219411ac9",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/10-stage-results/README.md"
+    },
+    {
+      "original": "docs/09-16/11-validation/README.md",
+      "sha256": "5ab536b1ee43025275a3ff27dc19ea9357c95e24940c745f2448fe85ac7b57ac",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-16/12-archives/README.md",
+      "sha256": "133ef1868b1e3092a231cceeaecd60a92b5f2cc96600f19e6e4c4c177885e432",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-16/13-structure-migration/README.md",
+      "sha256": "f782bb02dc4202941ad3429621fb6cb0ef12164df9bfe98ffed0014eca47b2fa",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-16/14-dated-layout/README.md",
+      "sha256": "05ba85c416fcb6833f17defc178872e044ddbe58206a6d77f0a45a9c7aef817f",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-16/15-bottleneck-plan/README.md",
+      "sha256": "f7c8f16b28f8591a62b321cae302462f7d9136dbaade7a54f7c7562dc8b21867",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-16/16-bottleneck-implementation/README.md",
+      "sha256": "c44a304f7bdc84a8bfa685cff21c9743cd8597609c04631eb7fa6a199576e7c1",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/16-bottleneck-implementation/README.md"
+    },
+    {
+      "original": "docs/09-16/17-bottleneck-results/README.md",
+      "sha256": "8e67a767e2cbfbfdb60412cec08f32ff07fad08400f6b7ea52326c65aadd3684",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/17-bottleneck-results/README.md"
+    },
+    {
+      "original": "docs/09-16/18-independent-requests/README.md",
+      "sha256": "450e309ffc40e431344758c8757264ccff86d0aed5901bc62f079500bbc33a3e",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/18-independent-requests/README.md"
+    },
+    {
+      "original": "docs/09-16/19-independent-timing/README.md",
+      "sha256": "fea96808d1740d3d59fb8a752410902116941728ed72acc7462fb5f6743359b1",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/19-independent-timing/README.md"
+    },
+    {
+      "original": "docs/09-17/01-microsfl-fidelity/README.md",
+      "sha256": "c370c9c5dd1be4c8b10a71f1c07fe5bc59eecd892ddd3318db5999cd6d741922",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-17/01-microsfl-fidelity/README.md"
+    },
+    {
+      "original": "docs/09-19/01-microsfl-implementation/README.md",
+      "sha256": "ad41bb9b2969b15272346e58eb5aded8514b1054191c017ae8d61ec5d754a7c7",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-19/01-microsfl-implementation/README.md"
+    },
+    {
+      "original": "docs/09-19/02-image100-approx/README.md",
+      "sha256": "94155ab72ccf5eb6f6f50027e142237eb4a84cd887b809272c80c81292175a97",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-19/02-image100-approx/README.md"
+    },
+    {
+      "original": "docs/09-20/01-ten-client-launch/README.md",
+      "sha256": "c178a42de53ce7dff565e4f0c9cd257336f1c7dc01651d1fc7492c4dd111ca3b",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-20/01-ten-client-launch/README.md"
+    },
+    {
+      "original": "docs/09-20/02-nan-diagnosis/README.md",
+      "sha256": "a823b38c50d6911c79428ff026af575a8fd47b83f6f89e3479c826b579d57aa5",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-20/02-nan-diagnosis/README.md"
+    },
+    {
+      "original": "docs/09-20/03-eight-client-b64/README.md",
+      "sha256": "db0291fa20524ccc41e9c6e27b4cc311f863b3817084701a356178dc55df58b4",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-20/03-eight-client-b64/README.md"
+    },
+    {
+      "original": "docs/09-20/04-batch64-capacity-ladder/README.md",
+      "sha256": "897d516ad21b6b8e4927e4fb528a79a3ce6c07adbe20aac426c72075a35e6ddd",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-20/04-batch64-capacity-ladder/README.md"
+    },
+    {
+      "original": "docs/09-20/05-vgg11-capacity/README.md",
+      "sha256": "dacb2c373c4cc40e1d499a1a35bfc1c7b41386b7438d2b8292c6c82e7af07feb",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-20/05-vgg11-capacity/README.md"
+    },
+    {
+      "original": "docs/09-20/06-vgg11-250round/README.md",
+      "sha256": "309077ed4c18134a7980035c5c9e0e31113a7c1a1a303026a9d304911404bdde",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-20/06-vgg11-250round/README.md"
+    },
+    {
+      "original": "docs/09-20/07-cifar10-lr/README.md",
+      "sha256": "f912e1fe910335dfa969565f24cb96e98bfcd8406d5017bb6f27193a49b1dbe8",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-20/07-cifar10-lr/README.md"
+    },
+    {
+      "original": "docs/09-20/08-microsfl-update-network-audit/README.md",
+      "sha256": "f785c486b94ef50374100fb6d24c369e17f2eac9e107e1d91fc68de4971a8821",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-20/08-microsfl-update-network-audit/README.md"
+    },
+    {
+      "original": "docs/09-21/01-agent-handoff/README.md",
+      "sha256": "a84b3a3068024a4014e2e5595392c6afcd4604f806699ef83fe274f0b5a745bc",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-21/01-agent-handoff/README.md"
+    },
+    {
+      "original": "docs/09-21/02-migration-recovery/README.md",
+      "sha256": "db2803ae3a0d8601318529ab7a8c6fdc9507d2eb126ca4d84fa4f52b68d36351",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-22/01-cifar10-worker-dirichlet/README.md",
+      "sha256": "b2d1c563653f88d70cabd711e757b9bad8433c7f99b65c455fffdd7ff3ab0abb",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-22/01-cifar10-worker-dirichlet/README.md"
+    },
+    {
+      "original": "docs/09-22/02-round-metrics/README.md",
+      "sha256": "fceaee363eeb99661d89716600661c6b1b8edea3630fb6cc618a64f2b69b863f",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-22/02-round-metrics/README.md"
+    },
+    {
+      "original": "docs/09-22/03-cifar10-50round/README.md",
+      "sha256": "17cdcda1671e6938822d34664c3bc933ac8ef0dac1805ba250606058da71b8df",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-22/03-cifar10-50round/README.md"
+    },
+    {
+      "original": "docs/09-27/01-microsfl-stability/README.md",
+      "sha256": "d5b4f5bfceb00768b3e087a48c7b0da0fefb8fca0cbbdb512199293fe7b70997",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-27/01-microsfl-stability/README.md"
+    },
+    {
+      "original": "docs/09-27/02-cifar10-iid-screen/README.md",
+      "sha256": "164b8ca7b8ee956046a234f145538ad2b9db85f21cbfc7b862dd54f5361f0ddf",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-27/02-cifar10-iid-screen/README.md"
+    },
+    {
+      "original": "docs/09-27/03-cifar10-iid-controls/README.md",
+      "sha256": "750fae0530c896faa0edef4650c09e09acc10c61c6d0dae602dff216a358c06d",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-27/03-cifar10-iid-controls/README.md"
+    },
+    {
+      "original": "docs/09-27/04-cifar10-iid-3000-adam/README.md",
+      "sha256": "274af5993253223440810823e294309f6a337e33945534c365ecbf24b4c14783",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-27/04-cifar10-iid-3000-adam/README.md"
+    },
+    {
+      "original": "docs/09-27/05-cifar10-fedavg-3000/README.md",
+      "sha256": "45f765a48016df91d28bd01edf1d87b47745a3e5c793b72fdd5f814b82b5f7eb",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-28/01-fedavg-failure-audit/README.md",
+      "sha256": "09452be0c2423d9eb2174d1313e8b360c3f839192c6fb3f1a97a7d53c1855760",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-28/02-code-refactor/README.md",
+      "sha256": "07708c8ad2af848c1d2daae1ecae57ab201761e2be156d85c5714e5966f68496",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-28/02-code-refactor/README.md"
+    },
+    {
+      "original": "docs/09-28/03-code-refactor-plan/README.md",
+      "sha256": "b4a8c8ccdfa5744216ffaae36f4d6c2d11d73d06e92bb1a7369c71bd35b5379c",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/09-30/01-dirichlet01-gates/README.md",
+      "sha256": "bcfc1a700c13f1e3cb3b7dd25eab4987847ef9588770485e0ba967b2fb8a5676",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-30/01-dirichlet01-gates/README.md"
+    },
+    {
+      "original": "docs/09-30/02-microsfl-g100/README.md",
+      "sha256": "b4d3bf1839a3ceba1bcbab10e3cd45adebd396c889f2722daa93ef6abdaadb17",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-30/02-microsfl-g100/README.md"
+    },
+    {
+      "original": "docs/09-30/03-microsfl-g100-50round/README.md",
+      "sha256": "17fe1c764d706d99dd7d130b478925cc253262a07fdb0092ce50dd48d719c2b2",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-30/03-microsfl-g100-50round/README.md"
+    },
+    {
+      "original": "docs/10-01/01-actual-label-kl/README.md",
+      "sha256": "a7f2a3473a027896e9d0a351b39f4061216c20ec6195eedb69519f789e491bdc",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-01/01-actual-label-kl/README.md"
+    },
+    {
+      "original": "docs/10-01/02-microsfl-actual-label-50round/README.md",
+      "sha256": "41d3daf930e1ffd96d5d1617df2ece2d28f16e3d3db3a38966f05e011b7cf751",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-01/02-microsfl-actual-label-50round/README.md"
+    },
+    {
+      "original": "docs/10-01/03-microsfl-fidelity-audit/README.md",
+      "sha256": "2e626a52b306b4bfc460ea3725cd1449f98e7a36a7f83683d940ad92e1783c41",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-01/03-microsfl-fidelity-audit/README.md"
+    },
+    {
+      "original": "docs/10-02/01-image100-selection/README.md",
+      "sha256": "235a6b29658fa94ebe410d3bc1a0bdbb737cd64578cef9218400f4709b3fcc3d",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-02/01-image100-selection/README.md"
+    },
+    {
+      "original": "docs/10-03/01-image100-vgg16/README.md",
+      "sha256": "18de58b4dcc321b82fb88250b56b6f77ea7e043358f0a8fba3716808630d5ea9",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-03/01-image100-vgg16/README.md"
+    },
+    {
+      "original": "docs/10-03/02-merge-partition/README.md",
+      "sha256": "6c5f982f542b2730ca818f8317375c5e92fed8fbf4f5b1b60c1ef7b6ee6801b9",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-03/02-merge-partition/README.md"
+    },
+    {
+      "original": "docs/10-03/03-paper-hparams/README.md",
+      "sha256": "8af7662ecea9f503bd4d9b5ca3a1979a4434b341d75e5528d2a6bb1cb4ee810f",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-03/03-paper-hparams/README.md"
+    },
+    {
+      "original": "docs/10-03/04-six-client-capacity/README.md",
+      "sha256": "ac21ad15c987ac975c2748ed83a50a8d3a2dc4e7cab7822dc395c4ded93f5611",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-03/04-six-client-capacity/README.md"
+    },
+    {
+      "original": "docs/10-03/05-six-client-50round/README.md",
+      "sha256": "bfb17de71bb29fef74d4dd5f0c46b347c6b0b55ecab1d280faaa3f473d8b3886",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-03/05-six-client-50round/README.md"
+    },
+    {
+      "original": "docs/10-04/01-sfl-survey/README.md",
+      "sha256": "a574e759a80c8e1ba7ac8ea24bd1a057cae039da5f73e487fb486a0892a7cd2d",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/10-06/01-microsfl-flow/README.md",
+      "sha256": "e06ddcf214dee9904bcb0067eaac272dbe48d7fa21694c10a62366199e7d07f9",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-06/01-microsfl-flow/README.md"
+    },
+    {
+      "original": "docs/10-08/01-microsfl-recheck/README.md",
+      "sha256": "e7a64e4fbeaea56dc3a6be83d4dbe2e5b22ed8d2bc3f0bc57e29cce9b1df6f3b",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/10-08/02-merge-lr-decay/README.md",
+      "sha256": "9d767af40d73d0ebac6231b3d47f8e699e81657ca78896c11d8cbfdc49382d64",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/10-08/03-gradient-carry/README.md",
+      "sha256": "55bf38b05d09fb4dae2a7deb4ff5fb9200c5cdc8adbcaff77a6a726758a99a59",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/10-08/04-g840-5h/README.md",
+      "sha256": "6ee1b8ed5cd4dcb12da57d810add5dd7943ae3cc3b41360d7fc4485ce58e9f79",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/10-08/05-max-bandwidth/README.md",
+      "sha256": "e44fceaf688d0de550758e29a3261e72f7da945e4caa4152b378ed616e2efa21",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/10-19/01-sflv2-design/README.md",
+      "sha256": "05ec89a91f35560b07b35f27473df027c6143d71e2024e8599b1bac083590861",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/10-19/02-sflv2-plan/README.md",
+      "sha256": "a1a817aa9079890e57fa5c24549113b50665e28b126c102e069317b342cf4b18",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/10-19/03-sflv2-results/README.md",
+      "sha256": "7326b7a8a1e09dd1fa0a3d6f14925a6c518467f91e063d8bff335247d5adb29a",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-19/03-sflv2-results/README.md"
+    },
+    {
+      "original": "docs/10-19/04-sflv2-bottlenecks/README.md",
+      "sha256": "040609d916b85775c42a58fc8ecb79e976d3d0da6de463cbe31f38b8334389fb",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-19/04-sflv2-bottlenecks/README.md"
+    },
+    {
+      "original": "docs/10-19/05-microsfl-threaded/README.md",
+      "sha256": "b1736a04eaffc39a2cfe75a76f19fec5a960ee5a89ccab93e7dec27cee778f8b",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-19/05-microsfl-threaded/README.md"
+    },
+    {
+      "original": "docs/10-19/06-virtual-jetson-plan/README.md",
+      "sha256": "36dce4b845b276cea0a4e49308de3ca462b47cfabef06ab2b7c2478ff032d8f5",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/10-19/07-virtual-jetson-results/README.md",
+      "sha256": "2a4f6f5da97189b964963e9dd78da6028fe447082804e4ebe840065f224445e1",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-19/07-virtual-jetson-results/README.md"
+    },
+    {
+      "original": "docs/10-19/08-xavier-client-profile/README.md",
+      "sha256": "8e677712dd883bd9216bf71e122fb86984941d7f9d36ae541a1cf35e94356b6c",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-19/08-xavier-client-profile/README.md"
+    },
+    {
+      "original": "docs/10-19/09-measured-nx-sfl/README.md",
+      "sha256": "cc55519f4fc516806f425d7b8c9b7ef36e205481dd97919ad2b9264ed3357c25",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-19/09-measured-nx-sfl/README.md"
+    },
+    {
+      "original": "docs/10-19/10-nx-network-reference/README.md",
+      "sha256": "09469423feb599ef6e859299bbd2654527dabdfa8dc23d9e4f522232ded607f6",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-19/10-nx-network-reference/README.md"
+    },
+    {
+      "original": "docs/10-19/11-server-timing-results/README.md",
+      "sha256": "5f48f2abc8de6ccbc3d1b85248d7b4ed15b84b6b387c00649073fb46e613b35d",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-19/11-server-timing-results/README.md"
+    },
+    {
+      "original": "docs/10-19/12-fl-client-efficiency/README.md",
+      "sha256": "681d59273cabaa88ab9ec20caeee6e201838138d4cfa1926df2bcc213d17a534",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/10-20/01-vit-small-memory/README.md",
+      "sha256": "44a0a7de9e30160fe95461039e6ae30fe2052ce534916e2d41c2e8f8cbdd0ecf",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-20/01-vit-small-memory/README.md"
+    },
+    {
+      "original": "docs/10-21/01-chatgpt-memory-report/README.md",
+      "sha256": "adc0fa1a3634be05dfc9772c382b570d303423db257462efa6cfc47090da4e16",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/01-chatgpt-memory-report/README.md"
+    },
+    {
+      "original": "docs/10-21/02-deit-baseline/README.md",
+      "sha256": "d0d53fd2eb46df8d6c61c25d51ec7ff2c217cf10471b97770e915c071b62427f",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/02-deit-baseline/README.md"
+    },
+    {
+      "original": "docs/10-21/03-deit-baseline-results/README.md",
+      "sha256": "6b2ecaf1cc40fd15943dd09f1bb4f3eb7a933a36d53cce5e6bb2e4dc8a50da89",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/03-deit-baseline-results/README.md"
+    },
+    {
+      "original": "docs/10-21/04-deit-noniid/README.md",
+      "sha256": "3fbc7dffe4973891f6caf1af7171e78e0eebfe52cda644099a715acba8036a5f",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/04-deit-noniid/README.md"
+    },
+    {
+      "original": "docs/10-21/05-mpi-execution-review/README.md",
+      "sha256": "4132550cde05b6ef390483629f7468608d803e95fdbbcfc5405204a38b29dd2d",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/05-mpi-execution-review/README.md"
+    },
+    {
+      "original": "docs/10-21/06-live-async/README.md",
+      "sha256": "cd6e58ad9115e543d64730435b2e618033362aae8b7ef0454125ed919181790e",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/06-live-async/README.md"
+    },
+    {
+      "original": "docs/10-21/07-client-count-idle/README.md",
+      "sha256": "96dbb3b7715b518a9bca2015f49ee639bbc2abe801f59a449c1eff43de848afa",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/07-client-count-idle/README.md"
+    },
+    {
+      "original": "docs/10-21/08-context-handoff/README.md",
+      "sha256": "9720b33e7da702bd6441fe1658e064d26a4029792531a4ff0f2f22e636a01000",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/08-context-handoff/README.md"
+    },
+    {
+      "original": "docs/10-21/09-research-context/README.md",
+      "sha256": "6d9484ff84ec9978015d116c2ca7cc05c37a8209101d45edb48a399c8811010c",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/10-21/10-code-context/README.md",
+      "sha256": "a155f1f5c502fbf7c3f6f5fa461e3d2f4ecd1fc9624666ed345fe4bd2e5dc1e6",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/10-code-context/README.md"
+    },
+    {
+      "original": "docs/10-21/11-workflow-context/README.md",
+      "sha256": "97fa0fa8f262f2a990be04deeae1caba2d79ef70a89cc6ed549685ec5646617c",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/10-21/12-results-context/README.md",
+      "sha256": "4ff2adf0c864a1c1a7e723cf54b1f30f99a85d95dcd8e6381417d3ec18cbfa95",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/12-results-context/README.md"
+    },
+    {
+      "original": "docs/10-21/13-next-context/README.md",
+      "sha256": "5003c3e0766337775f670740daf92920aa4a5a297aa3566818939c38c1ae70b9",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/13-next-context/README.md"
+    },
+    {
+      "original": "docs/10-24/01-mininet-wifi/README.md",
+      "sha256": "db1090001de66b2219542758d8d1275ffaa886dabcb9837e3c305aee0325364a",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-24/01-mininet-wifi/README.md"
+    },
+    {
+      "original": "docs/10-24/01-storage-policy/README.md",
+      "sha256": "b647d8d755845ad4b13fdccc530a33e4698ca705db2c409819c902dffa4b159f",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-24/01-storage-policy/README.md"
+    },
+    {
+      "original": "docs/10-24/02-wifi-container/README.md",
+      "sha256": "c0b516843e7c2f77687504eaf33d1fe82269b85631dee0589ebf7fc6172250a3",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-24/02-wifi-container/README.md"
+    },
+    {
+      "original": "docs/10-24/03-mininet-tcp/README.md",
+      "sha256": "2e041842b7aff2a54e86091951c4075e738f9f88817f608fdc1cf1290c69f444",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-24/03-mininet-tcp/README.md"
+    },
+    {
+      "original": "docs/10-26/01-wifi-sfl/README.md",
+      "sha256": "85e17ec6820bb12539c0374f94708205049ff566fcbca1daa0945de05f20f2e9",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-26/01-wifi-sfl/README.md"
+    },
+    {
+      "original": "docs/10-26/02-mininet-wired/README.md",
+      "sha256": "4af4f594118384600cf4a65d6347ee0204d2d62335913185f5dc7bf925c36a91",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-26/02-mininet-wired/README.md"
+    },
+    {
+      "original": "docs/10-26/03-mininet-wired-plan/README.md",
+      "sha256": "f9e26c4c93b19e1b7b161f50aefd7e5635a143934644c511ff105c3c2a90ca07",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-26/03-mininet-wired-plan/README.md"
+    },
+    {
+      "original": "docs/10-27/01-resnet18-mininet/README.md",
+      "sha256": "a05392a02b21bcf49aeceff50359c09c67106388ebe683aeef828560a31af99d",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-27/01-resnet18-mininet/README.md"
+    },
+    {
+      "original": "docs/10-27/02-resnet-jetson-specs/README.md",
+      "sha256": "f66eb3f323178bb767e897e5b20a733699e6a14ec7fc8fa6555192ed824694d7",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-27/02-resnet-jetson-specs/README.md"
+    },
+    {
+      "original": "docs/10-30/01-na-sfl/PLAN.md",
+      "sha256": "5ed90c957fccc1998eb40bf014e021b54af4b166dd3d02bf45cc56a9aba4546c",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-30/01-na-sfl/PLAN.md"
+    },
+    {
+      "original": "docs/10-30/01-na-sfl/README.md",
+      "sha256": "473987dc3166e37d8617d8e8d8ac31c49b88a7ad427c129c206cf79a26114a01",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-30/01-na-sfl/README.md"
+    },
+    {
+      "original": "docs/10-30/01-na-sfl/progress.md",
+      "sha256": "667bab79307a30d4a06f7590a247e8b19a31f1f5bcb951d29f4e5f172aac4be0",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/10-31/01-na-sfl-cleanup/README.md",
+      "sha256": "623581468a54e6b0075bae22c45b21ba24259db551c072cd6b55132610b19d12",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/10-31/02-na-sfl-r100/README.md",
+      "sha256": "55664b608fe72088766b92c516dd4c66b8bcf2d05de72cde57c507856a446a28",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-31/02-na-sfl-r100/README.md"
+    },
+    {
+      "original": "docs/11-01/01-na-sfl-v2/README.md",
+      "sha256": "940fe78fb7e4aec2091bcc0dac9b228a6e0364389445c1fe914f72e831515af1",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-01/01-na-sfl-v2/README.md"
+    },
+    {
+      "original": "docs/11-01/01-na-sfl-v2/design.md",
+      "sha256": "9792a5778685e3116d12f27e5818bded7dccac89b64fcd547a343eee9f909c51",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-01/01-na-sfl-v2/plan.md",
+      "sha256": "e42e6bb9afab59037a828743734a367cfb6fb87ed5a5e6e29e227325711513c4",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-01/01-na-sfl-v2/plan.md"
+    },
+    {
+      "original": "docs/11-01/02-na-sfl-dual-gpu/README.md",
+      "sha256": "2e013ed1a569466c7d5c47465c6d759ac93b9e81fc77216c58064804e7545554",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-01/02-na-sfl-dual-gpu/README.md"
+    },
+    {
+      "original": "docs/11-01/03-round-network/README.md",
+      "sha256": "545f611a576a2682776bc6110f35c518c8c658d47b379a3514614302d1110b82",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-01/03-round-network/README.md"
+    },
+    {
+      "original": "docs/11-01/04-na-sfl-v3v4/README.md",
+      "sha256": "045879bf02f7f34fefea6c66a42a0acdf6d69a4794fec961c14733f68b44d0e7",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-01/04-na-sfl-v3v4/README.md"
+    },
+    {
+      "original": "docs/11-01/04-na-sfl-v3v4/artifacts-report.md",
+      "sha256": "d21e4bf9ea3e2c13f8e03c670e8a6bf166a526e827114fd86770bd5efd97de9b",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-01/04-na-sfl-v3v4/final-code-review.md",
+      "sha256": "5f3c998a39407345ad19f6e96148b2689f40091e3466e10faacd770a869a89d6",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-01/04-na-sfl-v3v4/v3-math-report.md",
+      "sha256": "b5659eec6a06bf33b03b52e0a7df5387d3c9870a99df008ba2578180b60ae903",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-01/04-na-sfl-v3v4/v4-math-report.md",
+      "sha256": "d4b6820c7efcef18195a309765f8b4f5d0628a710269b80fe2ced0999a86b4cc",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-02/01-github-release/README.md",
+      "sha256": "02f7328aa19c7d1874566932442c0326a10a13a5ba32a74e2fa96d8d7ea202eb",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-02/01-github-release/previous-root-readme.md",
+      "sha256": "7ef19c7214c9c8b726268ef6ae25867c0e19b5550e230ff7563388bc4f5d07f1",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-02/01-github-release/previous-root-readme.md"
+    },
+    {
+      "original": "docs/11-02/01-github-release/previous-src-readme.md",
+      "sha256": "11fc75aa83a6995b653f9229c58503d1019667c0fbd4a55cc36e41de64d1f08e",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-02/01-github-release/previous-src-readme.md"
+    },
+    {
+      "original": "docs/11-02/02-portable-setup/README.md",
+      "sha256": "31d23c8a8220a93cd762f88eb1dd28ffa61ab9d67e064d201652a03537936bab",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-02/03-experiments/README.md",
+      "sha256": "bfb5b27b5d7200c7d801ec14d23bd27b191200ee00bf0cb3ccb3e87365ec003f",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-02/04-architecture/README.md",
+      "sha256": "32087454cc8923809e797e039a02f257f3249590ee7c5df5c7d0f1617f9847ec",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-02/05-reproducibility/README.md",
+      "sha256": "3ca20beff8baa10ef687521467996f77d35e8ba600cd2dacd41e3fc870c69a8c",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-03/01-na-sfl-v3-v4-gpu1/README.md",
+      "sha256": "40359431a025f6566a1a1bc6eba8b9e9bd293acef1e9a265fb938692bcd1162d",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-03/01-na-sfl-v3-v4-gpu1/README.md"
+    },
+    {
+      "original": "docs/11-04/01-na-sfl-all-methods/README.md",
+      "sha256": "ba646195dcc88ecad8a4af2733cc35bb779512bcdc1a5c689e509a710e5d907a",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-04/01-na-sfl-all-methods/README.md"
+    },
+    {
+      "original": "docs/11-04/02-prototype-diagnosis/README.md",
+      "sha256": "856bc5641fce1ba2dca0911e54be60cbe8b2a97581f8afbc2a506ed339dab62a",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-04/02-prototype-diagnosis/README.md"
+    },
+    {
+      "original": "docs/11-04/03-protosfl-improvements/README.md",
+      "sha256": "8d882d21ea5f0f492048a1fe5669b016558e80af48cd36026148008be0b22d10",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-04/03-protosfl-improvements/README.md"
+    },
+    {
+      "original": "docs/11-04/04-v3-bn-loss-experiments/PLAN.md",
+      "sha256": "ac76e4c2bdd6ef7a7f118f1184c905faba554ed9ad90363d38e05fdcfcee7490",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-04/04-v3-bn-loss-experiments/PLAN.md"
+    },
+    {
+      "original": "docs/11-04/04-v3-bn-loss-experiments/README.md",
+      "sha256": "0642f2cf0a9f6231ef63f18b2d6e60d82b63308f70ecc96d63cb5b11bd3308ba",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-04/04-v3-bn-loss-experiments/README.md"
+    },
+    {
+      "original": "docs/11-04/05-proto-random-sd/PLAN.md",
+      "sha256": "d0574d902ba27e4a8492c5ea47390f33c1bd818631d9953869299c088b157390",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-04/05-proto-random-sd/PLAN.md"
+    },
+    {
+      "original": "docs/11-04/05-proto-random-sd/README.md",
+      "sha256": "5fcb78786c5674f33184b055ae39b6130798f68c13274509a3d1c1a083a1ccae",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-04/05-proto-random-sd/README.md"
+    },
+    {
+      "original": "docs/11-04/06-fedoptima/README.md",
+      "sha256": "ffda8fe9dafd12d9693da910d611600a7ea7a86aa6d00dfbcbcc4388039d4574",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-04/06-fedoptima/README.md"
+    },
+    {
+      "original": "docs/11-05/01-na-sfl-v1-v5-comparison/README.md",
+      "sha256": "52989e1c63e8b547c1db84353a8fbd59418a3d6e2ef8636f7e3cdb8054550f45",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-05/01-na-sfl-v1-v5-comparison/README.md"
+    },
+    {
+      "original": "docs/11-05/02-fedoptima-matched/README.md",
+      "sha256": "49c63165af086f7428fc29fccf3bc0cd91b2984a0688774ff6ccce912989d711",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-05/02-fedoptima-matched/README.md"
+    },
+    {
+      "original": "docs/11-05/02-fedoptima-matched/control_report.md",
+      "sha256": "89470b2af3471f58720c777392adeb3bb7db7310e7260bbc8bad1a302c74527c",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-05/02-fedoptima-matched/model_data_report.md",
+      "sha256": "827161a43c9ea00bb36c344f2defed3d3568dec9ac0159759f78b2980a16f6f2",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-05/02-fedoptima-matched/network_report.md",
+      "sha256": "255877e7a1e82b5ab6fe6af13ea741a8bc072791576152c7630f59c42d285e31",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-05/02-fedoptima-matched/plan.md",
+      "sha256": "0c2ca6d311686808eca07ca5e10843869c2c1834fb6b3bf8abbb31c0b742d61c",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-05/02-fedoptima-matched/plan.md"
+    },
+    {
+      "original": "docs/11-05/02-fedoptima-matched/runtime_review.md",
+      "sha256": "ad6bb016e5c346969f5d095ee4060d3153eacc749fa1b5ac09d1f767838c66e1",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-05/03-v5-no-prototype/README.md",
+      "sha256": "36ed68e41562b7c3b47a992ec6784e3d87abad454b69743d0c45a675d721602d",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-05/03-v5-no-prototype/README.md"
+    },
+    {
+      "original": "docs/11-05/04-v5-idle/README.md",
+      "sha256": "39280e3f27a42e1152120702d42ef418308bafa66b6b3b5830ab03e0c1924af0",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-05/04-v5-idle/README.md"
+    },
+    {
+      "original": "docs/11-05/05-na-sfl-idle/README.md",
+      "sha256": "28481bc18dd63cef9261685b7637846afe8ea3279f55f2ab43d6b752d67d3588",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-05/05-na-sfl-idle/README.md"
+    },
+    {
+      "original": "docs/11-05/05-trainer-sender-pipeline-c/README.md",
+      "sha256": "e694451a62af34e1a090d51ac9558776f46b696cffaa5abe4e57655d8204227a",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-05/05-trainer-sender-pipeline-c/README.md"
+    },
+    {
+      "original": "docs/11-05/06-github-update/README.md",
+      "sha256": "044b6b26d25e70eac67f540548a8dc3da52f20c991341e736811bd2c42ba72b3",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-05/06-github-update/README.md"
+    },
+    {
+      "original": "docs/11-06/01-pipeline-c-results/README.md",
+      "sha256": "00a553d806f6c5c42574edfa924616aead3f7cc019b0f57400dd688d7a26525a",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-06/01-pipeline-c-results/README.md"
+    },
+    {
+      "original": "docs/11-06/02-all-experiments/README.md",
+      "sha256": "a4a5f13348c8d16b508545eaf1187a5023483ff9617edf25d08fd1c97ff6772a",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-06/02-all-experiments/README.md"
+    },
+    {
+      "original": "docs/11-06/03-v6-queue/README.md",
+      "sha256": "2906163df4dcffde282a3b1c4518dc53c8943014ac5ccc8aa2f335c391625978",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-06/03-v6-queue/README.md"
+    },
+    {
+      "original": "docs/11-06/04-hasfl-flops-simulation/PLAN.md",
+      "sha256": "7ceba94ce259c812fb0429d98d1b73d397ce9f642d82ee81bc147b02b27113dc",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-06/04-hasfl-flops-simulation/PLAN.md"
+    },
+    {
+      "original": "docs/11-06/04-hasfl-flops-simulation/README.md",
+      "sha256": "71beac40d03b8996b5ffd6879e40c7986211c5ff8f9074dede075276a6f289ab",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-06/04-hasfl-flops-simulation/README.md"
+    },
+    {
+      "original": "docs/11-06/05-four-methods-gpu0/PLAN.md",
+      "sha256": "0be3a4e3808c104febf5a354398194894b700042d7e4c97d6a3527ffab5769e7",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-06/05-four-methods-gpu0/PLAN.md"
+    },
+    {
+      "original": "docs/11-06/05-four-methods-gpu0/README.md",
+      "sha256": "8fffd840e3302dea8ab3dd7d6b0485860575ed31b02e0f1ad49caaa38e2bc0bb",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-06/05-four-methods-gpu0/README.md"
+    },
+    {
+      "original": "docs/11-07/01-na-sfl-v7/PLAN.md",
+      "sha256": "e805a459fa883e327519db8ce647389966117b1e64ecb36d61bed3b0b626d566",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/01-na-sfl-v7/PLAN.md"
+    },
+    {
+      "original": "docs/11-07/01-na-sfl-v7/README.md",
+      "sha256": "df9a705efeede6958cf17a54c4bd46f2b81d9e60e54e425d08352eb43bb2d26d",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/01-na-sfl-v7/README.md"
+    },
+    {
+      "original": "docs/11-07/02-v7-probe-gpu1/README.md",
+      "sha256": "7c43120b8af163b5828fc7269254c85f6a56370455a64e454115e77104398e7e",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/02-v7-probe-gpu1/README.md"
+    },
+    {
+      "original": "docs/11-07/03-v7-fixed-lambda/README.md",
+      "sha256": "447bb6b7150ac0a74e58b4bedbac1cb85349122f1788ced28090cd26547ab6b7",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/03-v7-fixed-lambda/README.md"
+    },
+    {
+      "original": "docs/11-07/04-v7-small-lambda-warmup/PLAN.md",
+      "sha256": "25c737b8e80c7df979f7bbd88f41f95f3bc150fd006cd25cd3571119c727e293",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/04-v7-small-lambda-warmup/PLAN.md"
+    },
+    {
+      "original": "docs/11-07/04-v7-small-lambda-warmup/README.md",
+      "sha256": "bbc4fb657645d62d212632b79d9aecb47f4f84642fe81a7ddee658db57efd163",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/04-v7-small-lambda-warmup/README.md"
+    },
+    {
+      "original": "docs/11-07/05-v7-gradient-conflict/README.md",
+      "sha256": "85292177738a04d1a54c948d2c7a6e2da765d42d26b8e3bd6618347664219d1d",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/05-v7-gradient-conflict/README.md"
+    },
+    {
+      "original": "docs/11-07/06-v7-online-gradient/PLAN.md",
+      "sha256": "7dc7ee4b7060cd8afac7db116ad6db49858c09e00a240e6fecc259d5a08ebada",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/06-v7-online-gradient/PLAN.md"
+    },
+    {
+      "original": "docs/11-07/06-v7-online-gradient/README.md",
+      "sha256": "be7039c1eb72a41f010bbbd26daa500c33c316690a2be226cbeca7d662e43afa",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/06-v7-online-gradient/README.md"
+    },
+    {
+      "original": "docs/11-07/07-v7-feature-representation/README.md",
+      "sha256": "f0dd3e1fcd5df0fed69f663992ad8b1f81c83f0b6898d1eb23aec840c938685a",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/07-v7-feature-representation/README.md"
+    },
+    {
+      "original": "docs/11-07/08-v7-server-adaptation/PLAN.md",
+      "sha256": "b6f924ceba145dc923f028bb3f03b427847955f0fd59854d13593e5c809c6508",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/08-v7-server-adaptation/PLAN.md"
+    },
+    {
+      "original": "docs/11-07/08-v7-server-adaptation/README.md",
+      "sha256": "35b9841bcc57d1a5b6e52015af9a02d992b29c0a1a89a9b87580a5a46e523acd",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/08-v7-server-adaptation/README.md"
+    },
+    {
+      "original": "docs/11-07/09-v6-sd10-retest/PLAN.md",
+      "sha256": "79e5bce553ae05f89395565862f92b5c4054715922f45b18893c45d59603da24",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/09-v6-sd10-retest/PLAN.md"
+    },
+    {
+      "original": "docs/11-07/09-v6-sd10-retest/README.md",
+      "sha256": "530dc75451fd82256ce1480dee7ed19767c8eb6bccdec915f89e4150e7add407",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/09-v6-sd10-retest/README.md"
+    },
+    {
+      "original": "docs/11-07/10-sd-ratio-optimization/PLAN.md",
+      "sha256": "a05017e8ee1f207882d7f49654300bd08603f1ca013ffaa5322d454ad0593b20",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/10-sd-ratio-optimization/PLAN.md"
+    },
+    {
+      "original": "docs/11-07/10-sd-ratio-optimization/README.md",
+      "sha256": "7783ec98a7243cb1ed2202c8f807eacac584d074694049486fddc5fda3635d4f",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/10-sd-ratio-optimization/README.md"
+    },
+    {
+      "original": "docs/11-08/01-v6-ratioopt/PLAN.md",
+      "sha256": "8422e0ada9b94c0dddb78fdbb2617044d2f29189b6603f0d1c70c284c755b1a2",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/01-v6-ratioopt/PLAN.md"
+    },
+    {
+      "original": "docs/11-08/01-v6-ratioopt/README.md",
+      "sha256": "460380582f48503a3dca3d136a478a4d4c74be3808c1ede785e42c78ff483be6",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/01-v6-ratioopt/README.md"
+    },
+    {
+      "original": "docs/11-08/02-fedoptima-iid/README.md",
+      "sha256": "da743d954e0b60c7b3ec8f127a24a05c9bc88f09cd03e0d350cd4079292aae78",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/02-fedoptima-iid/README.md"
+    },
+    {
+      "original": "docs/11-08/03-v6-iid/README.md",
+      "sha256": "8e62ab4e46e45f83e1030919cc946de857863c6cc83df148e86a4c36b92c5783",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/03-v6-iid/README.md"
+    },
+    {
+      "original": "docs/11-08/04-v7-gradient-estimation/PLAN.md",
+      "sha256": "a4e6ab852d907e22ee9177ce72e5adaa8f8ce91986f6d2d5f8655e90993904ee",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/04-v7-gradient-estimation/PLAN.md"
+    },
+    {
+      "original": "docs/11-08/04-v7-gradient-estimation/README.md",
+      "sha256": "26147a162229e97e4fe329e391c1793845937f58348d6a96203145b7830f4ab1",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/04-v7-gradient-estimation/README.md"
+    },
+    {
+      "original": "docs/11-08/05-prototype-only/README.md",
+      "sha256": "86c2e0e6fbdbd39effd8f819b360212521c87fa31b2048c72fb9e4c892f6c1f4",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/05-prototype-only/README.md"
+    },
+    {
+      "original": "docs/11-08/06-fedoptima-original-alpha05/README.md",
+      "sha256": "e04763c1f9f4bb668181e0dba841e9bad93b283b0c51e68958b2b78daf56077e",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/06-fedoptima-original-alpha05/README.md"
+    },
+    {
+      "original": "docs/11-08/07-protosfl-loss-audit/README.md",
+      "sha256": "e7761a9e4d14b56d4d6944e781dde175c04862a95de7374e42681b43a80942db",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/07-protosfl-loss-audit/README.md"
+    },
+    {
+      "original": "docs/11-08/08-vgg5-100-clients/README.md",
+      "sha256": "ce7d78a967c06421343a5b01e4599305344f7b2268aeb44acf06db2b92bbee5f",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/08-vgg5-100-clients/README.md"
+    },
+    {
+      "original": "docs/11-09/01-vgg5-100-target75/README.md",
+      "sha256": "b58a4aceddb021c660b9b92a85ffca663df932f6bf81f38fddc522162fca7a56",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-09/01-vgg5-100-target75/README.md"
+    },
+    {
+      "original": "docs/11-10/01-vgg5-100-partial-results/README.md",
+      "sha256": "4da937e9dd7620c4df474912c4495270d58f4a74ea71628f55985b17e0ac32af",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-10/01-vgg5-100-partial-results/README.md"
+    },
+    {
+      "original": "docs/11-10/02-vgg5-memory-root-cause/README.md",
+      "sha256": "2da8cf46e9fdf04412b64b861a857b6c8e88ae1de562faf5db0a5cc1c1602f93",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-10/02-vgg5-memory-root-cause/README.md"
+    },
+    {
+      "original": "docs/11-10/03-persistent-workers-restart/README.md",
+      "sha256": "7550efcec8f78261f627fdafd50d06050b1f5ee56210b70aed2b103c3caa1cd2",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-10/03-persistent-workers-restart/README.md"
+    },
+    {
+      "original": "docs/11-10/04-early-stopping/README.md",
+      "sha256": "0ee4794b4dc86cf4996778778be7f1402c06a57113d6db4e2b85035ebbca176a",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-10/04-early-stopping/README.md"
+    },
+    {
+      "original": "docs/11-11/01-distribution-comparison/README.md",
+      "sha256": "00a8f42efcaafcc815c3c791deff91a7b6fc36382539df978f4aead2ac03453f",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-11/01-distribution-comparison/README.md"
+    },
+    {
+      "original": "docs/11-12/01-distribution-resume/README.md",
+      "sha256": "a786890541e0a6d6c1e30fd77c2648a2402386d262281df68b55385ed85f6056",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/01-distribution-resume/README.md"
+    },
+    {
+      "original": "docs/11-12/02-algorithm-comparison/README.md",
+      "sha256": "30f5492f5b4353eaf438d2374d881bae2af4ab8edc3d222280406dd21dc4c40e",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/02-algorithm-comparison/README.md"
+    },
+    {
+      "original": "docs/11-12/03-timing-audit/README.md",
+      "sha256": "5c13e23bd802b61088f09415a4cf5c612aee577b142237f2993abebb25849fbc",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/03-timing-audit/README.md"
+    },
+    {
+      "original": "docs/11-12/04-round-queue-comparison/README.md",
+      "sha256": "a9c5b6d22113285ce594fdf2a8c00f0473fba943137ebd80125954465c6a2556",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/04-round-queue-comparison/README.md"
+    },
+    {
+      "original": "docs/11-12/04-training-fedavg-time/README.md",
+      "sha256": "e44f0866cdce46dcd7facb7b4572fd9d866f56f631b789214a06bd5c1277a840",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/04-training-fedavg-time/README.md"
+    },
+    {
+      "original": "docs/11-12/05-fedoptima-vgg5-alignment/PLAN.md",
+      "sha256": "dd2fc270f0f034ea662c2608349d7d1b22c561d007374e5063948744e8bbddb2",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/05-fedoptima-vgg5-alignment/PLAN.md"
+    },
+    {
+      "original": "docs/11-12/05-fedoptima-vgg5-alignment/README.md",
+      "sha256": "9cebc4124eea14b9b92962c04569324a1c0d306f38fac0d3202780cf8411d54d",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/05-fedoptima-vgg5-alignment/README.md"
+    },
+    {
+      "original": "docs/11-12/05-vgg5-bottleneck-audit/README.md",
+      "sha256": "da2f3ef62b39637531959896f35bf82b8c1174a2333b3ee4aff62f24623d57ea",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/05-vgg5-bottleneck-audit/README.md"
+    },
+    {
+      "original": "docs/11-12/06-compute-target-audit/README.md",
+      "sha256": "a11d1260dc759f1443beb9d2926a61c80debc3da3b8dc08f6a12e920f70f06e1",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/06-compute-target-audit/README.md"
+    },
+    {
+      "original": "docs/11-12/07-vgg5-iid-results/README.md",
+      "sha256": "3af6d5409fb5dba3418c44d8a7d247edde8ec9fb648ba2612df30019bc335a6a",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/07-vgg5-iid-results/README.md"
+    },
+    {
+      "original": "docs/11-12/08-fedoptima-paper8-rerun/README.md",
+      "sha256": "61c6defa1c51ad9499d5eed6dda8a1c9eaf68340195dc8f6e01f179280f57ace",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/08-fedoptima-paper8-rerun/README.md"
+    },
+    {
+      "original": "docs/11-12/09-compute-capacity-calibration/PLAN.md",
+      "sha256": "687aac9d03bdef5b91287aafca679ead41aa8eeb7d61bf1166b98b6651193471",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/09-compute-capacity-calibration/PLAN.md"
+    },
+    {
+      "original": "docs/11-12/09-compute-capacity-calibration/README.md",
+      "sha256": "96b5c638663b84443d73000cd2ce16a4e01df32615a40e0d3ba8590fbaaee5b5",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/09-compute-capacity-calibration/README.md"
+    },
+    {
+      "original": "docs/11-13/01-calibrated-vgg5-training/README.md",
+      "sha256": "7bea55cec4c5254fdf797c9da665246b7fc7f408b99edf2bd53efc22d8b8f719",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-13/01-calibrated-vgg5-training/README.md"
+    },
+    {
+      "original": "docs/11-14/01-calibrated-vgg5-partial-results/README.md",
+      "sha256": "a7bac419a48eb20b84b55a27a9d72a4617330388c9c0ee64f0221fdb7715e997",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/01-calibrated-vgg5-partial-results/README.md"
+    },
+    {
+      "original": "docs/11-14/02-common-compute-acceleration/README.md",
+      "sha256": "9b5c2747864ec021086a4c89724f30e3eb3c112e49675d7a0a3f2667b6b6e5ba",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/02-common-compute-acceleration/README.md"
+    },
+    {
+      "original": "docs/11-14/03-hasfl-network-a5000-basis/README.md",
+      "sha256": "fc4c73e623040cc7a9a43bfa607dac85e4b48ca19cbc02244d5733754754d4a8",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/03-hasfl-network-a5000-basis/README.md"
+    },
+    {
+      "original": "docs/11-14/04-a5000-server-timing/README.md",
+      "sha256": "d101fa41be016551abbd79c6bc103c17d7f4a1c6b12c3cee457f6048ce8508ac",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/04-a5000-server-timing/README.md"
+    },
+    {
+      "original": "docs/11-14/05-virtual-time-learning/README.md",
+      "sha256": "edc3d3dbb2c3f08e74430931ed4627d2f09dfe939d73a38d17df915b5d84e66c",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/05-virtual-time-learning/README.md"
+    },
+    {
+      "original": "docs/11-14/06-virtual-vgg5-main/README.md",
+      "sha256": "9536f2626d50c2bc084cd7f5ebeda488b254bfec55282321d1597990286e92a5",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/06-virtual-vgg5-main/README.md"
+    },
+    {
+      "original": "docs/11-14/07-v6-server-multiupdate/README.md",
+      "sha256": "12295cdba2a73e609c9e2b40e4a9ae1791b0432f390af1d763d91c36582857cc",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/07-v6-server-multiupdate/README.md"
+    },
+    {
+      "original": "docs/11-14/08-virtual-vgg5-comparison/README.md",
+      "sha256": "586bc4bd27c2439d2238708f01fb34e90b615b70cbeb794e2a000c0c005633d0",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/08-virtual-vgg5-comparison/README.md"
+    },
+    {
+      "original": "docs/11-14/09-network-heterogeneity-review/README.md",
+      "sha256": "f94377a05910bf792d937fed41613e60edac43ad65a71ec9c253996076f13f87",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/09-network-heterogeneity-review/README.md"
+    },
+    {
+      "original": "docs/11-14/10-heterogeneous-alpha01/README.md",
+      "sha256": "9afe69de4835f2662c8d0b699453f0306662465c72a2a72d6a1b40b0c8cbb059",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/10-heterogeneous-alpha01/README.md"
+    },
+    {
+      "original": "docs/11-14/11-heterogeneous-alpha01-results/README.md",
+      "sha256": "4b5d2e4867e94ec4dbdb465bc63b9d388a1ee17f9df3e5a9bc7093271cc87770",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/11-heterogeneous-alpha01-results/README.md"
+    },
+    {
+      "original": "docs/11-14/12-fedoptima-five-hours/README.md",
+      "sha256": "1342ec08443e2f3e9806f443bc366433618c7720c9c14a3807cf3ea1a60c841f",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/12-fedoptima-five-hours/README.md"
+    },
+    {
+      "original": "docs/11-14/13-pipesfl-environment/README.md",
+      "sha256": "02884168d13300d6d365fbe62fda961c4f411f8a1bb387d440fe3d1faec62512",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/13-pipesfl-environment/README.md"
+    },
+    {
+      "original": "docs/11-14/14-pipesfl-v2-gpu1/README.md",
+      "sha256": "5baa33db8ecbb39c1c74f68f5d3a26def369eae5934e4e5307682cdbbee6d169",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/14-pipesfl-v2-gpu1/README.md"
+    },
+    {
+      "original": "docs/11-15/01-gpu-results/README.md",
+      "sha256": "d6155283c2989c63bc1af62f0799cb6ab8ec2b0815905ac463e532d229b65fe9",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-15/01-gpu-results/README.md"
+    },
+    {
+      "original": "docs/11-15/02-phase1-aux-difficulty/README.md",
+      "sha256": "c5d42a98dd0c3198eb3715d70eabe68cbcaa902254825d619f50e21598e147ef",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-15/03-phase2-selective-sd/README.md",
+      "sha256": "fb0a0ff0297c99e52ea7a186207ec5b17a97cbdc17534a2b97a08df74afaa22e",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-15/04-phase25-entropy-mixing/README.md",
+      "sha256": "552a3e1d2999f7735135d258c9a3af57787f35dc2294c5d18ce9e6750f36160d",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-16/01-phase25-mix50-seeds/README.md",
+      "sha256": "273e3f474890908f551d9e313b56991a39078f906ea2f9051df47cda949b7500",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-18/01-adaptive-sd-v1/README.md",
+      "sha256": "9812640a32fc81a40662c0f09c7f6b32cd8478ca96832afcccb6932bcbe4c978",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-18/02-adaptive-sd-network/README.md",
+      "sha256": "c86b1a22c52f6c96c4d35aa3d0c3a1911d91885a7c8a8b0559793a6d22ef6d75",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-19/01-phase-d-budget/README.md",
+      "sha256": "9e1712c06e6c88069483594cf3b00f5ec7c1a1e903149f0ff9e5a91ae66f7352",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-19/02-hasfl-baseline-review/README.md",
+      "sha256": "86c5cc6eee17ba206e2e28dcb6a9f025207c035d3de6adb8b1a9daac164bc680",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-19/03-hasfl-paper-preparation/README.md",
+      "sha256": "dcdbb6703d1a2ff06d6e5f742ab08b11fb1eff26a74b9e569632efb684f5b498",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-20/01-mergesfl-hsfl-baselines/README.md",
+      "sha256": "7cae83778f0741d8f2b0171bf4dabc4f4f889bedd8fb1b9992c58cc908771bbd",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-20/02-code-first-paper-runs/README.md",
+      "sha256": "e6b12b35c47f3d8a4e9dbabc16bac34b91c6cda4d43e7a0ff51a1e223cb0aa85",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-20/03-max-sd-budget/README.md",
+      "sha256": "05da414140ecb5ac88fd78332dd2991c2fc48aa4981cf7c44538d0063a9b3e25",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-21/01-results-cleanup/README.md",
+      "sha256": "d0062e14d521297f2144bbf19778882b4fa43ec2c8c05be0a22f08a7d5fef978",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-21/02-native-baselines-alpha01/README.md",
+      "sha256": "8c78e2ce74abab0e6be104b34a4984ab77a0b027b750b1c987396e709d3eacce",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-21/03-paper-adaptive-baselines/README.md",
+      "sha256": "b4ec9addfae2f8cd6157a922b73fbe893abe5d70ca2937f4fbe5326d2c8f14b7",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-21/04-budget-straggler-mitigation/README.md",
+      "sha256": "788acc32b076b2cf5891b2ab07c1c07ece6e76c3daabd0ca5666741f1d0d39d1",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-22/01-cap10-gpu1-comparison/README.md",
+      "sha256": "75844d85b33e68f2c35635309ae7a2013296f43f86691158eeaa31dc124ec1c5",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-24/01-early-exit-new-d/README.md",
+      "sha256": "41d53841947fcb234be335311115f3fbe5f228e6f70bd05b68a4afb38c34eb69",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-25/01-a2-baseline-comparison/README.md",
+      "sha256": "a4df1a7639a25bfd2c3f4e915ca6c646e00895b443f7f8530373ea250d1fe956",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-25/02-aux-server-diagnostic/README.md",
+      "sha256": "6168a121c2e6706f085f13c5eef1b4107c0986caf1f8111c5f87f1d96826380b",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-25/03-lightweight-aux-gpu1/README.md",
+      "sha256": "9df92a920695da707b60ca5559ed0a31f62fddc4dacbdbed2aa8fefe4f1d5532",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-26/01-mlp128-inference-threshold/README.md",
+      "sha256": "8355f0ef0b5f23742c0bd0281c4b38bf3f02ea916fe88228d86133b7853f8309",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-26/02-mlp128-training-threshold/README.md",
+      "sha256": "ffed579f4854b5bb85fba9a08ead0ed7f825a1545b6d7c86b4df118d41455c28",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "docs/11-28/01-na-sfl-v2/README.md",
+      "sha256": "1d141bed7cbbed6baafc548caf13ea4c08975fb62fc5ffb756b873fbc5bec94d",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-28/01-na-sfl-v2/README.md"
+    },
+    {
+      "original": "docs/11-29/01-a0-diagnostics/README.md",
+      "sha256": "d70c8faf51869346aa2b666691dfa478f1a894c58d3c1a7516eb1debeb1ec4a2",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-29/01-a0-diagnostics/README.md"
+    },
+    {
+      "original": "docs/11-29/02-controller-audit/README.md",
+      "sha256": "1ce532a134563896ede75f13c4fae9c32a016ef24b6ae419be8724b013cde07e",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-29/02-controller-audit/README.md"
+    },
+    {
+      "original": "docs/README.md",
+      "sha256": "612f94501cd3c136c53f7f613a09407aba64a29e7b6bb38f9791c894626fc2a1",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/DOCS_README.before-cleanup.md"
+    },
+    {
+      "original": "src/README.md",
+      "sha256": "d2528fd9fb01015fe07baa93ec24d0d1728e906b0cdc194c34601687d3ca3134",
+      "unchanged": false,
+      "archive": "docs/11-30/02-documentation-cleanup/archive/SOURCE_README.before-cleanup.md"
+    },
+    {
+      "original": "src/adaptive_network/README.md",
+      "sha256": "0f00043e02543203fcd1933f784819c0a58f28436e9f7232c2e35fb495fa5f4e",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "src/adaptive_sd/README.md",
+      "sha256": "18d4f5c06a5ce1e8193f95a2d8728c110f033709472d1c1c525e89496a204625",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "src/adaptive_sd/user_spec.md",
+      "sha256": "237429b8de82732f60ae7b6fcb56fdba0ddf4fae67bd23448797eb02f5581e4f",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "src/budget_mitigation/user_spec.md",
+      "sha256": "1b56a1f9d12769c5abe324db7e7e4617f5874ff9dac198fc26e65e64cc22af24",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "src/lightweight_aux/user_spec.md",
+      "sha256": "9ed3635dd0a590691d2f760b6c7f6924bf03e29e096f61fe61fd47e27c7778dc",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "src/phase1_difficulty/user_spec.md",
+      "sha256": "6b04c9bd37cf0b39ad51886dec199bdf827f6d0443f6af0283349edee6a3c65f",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "src/phase25_selective/protocol.md",
+      "sha256": "6b0e3b656af5da8f603bda043196327aa5c569bbedb28e5ff4f60773150513cb",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "src/phase25_selective/user_spec.md",
+      "sha256": "0b6ed5d1627cb8407a1d662aed606a5b1119eb6b8525dc5b03037d14252ebc2c",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "src/phase2_selective/user_spec.md",
+      "sha256": "e943ae83e54c6626be26a5c0f9919ee148f12a60b699d64be31ecebf38a24796",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "src/phase_d/README.md",
+      "sha256": "cf01656c8390cdf13a120c5b4f1284b3d62832427b26b71174aa99c501f2724c",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "src/phase_d/user_spec.md",
+      "sha256": "38c80aa50ff8af2ee2f53fd4cfa657feb1779f2c93a3a3e7552f5ffb2a260ea4",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "src/reference_external/FedOptima/.hsfl_deps/nltk-3.10.4.dist-info/licenses/AUTHORS.md",
+      "sha256": "94f8667897c737fb3c078df3c4bb81d78f68d34a5441588fd4e1c19ffc457af3",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "src/reference_external/FedOptima/.hsfl_deps/nltk-3.10.4.dist-info/licenses/README.md",
+      "sha256": "53dfc73d06be2e5a9397aaa611d3bcf278f353e451a7656be9c6bbdb7806a181",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "src/reference_external/FedOptima/README.md",
+      "sha256": "c35604217056b4ee4e140b9f4e16b25551299ea277aa57299bc1c749cfcbd020",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "src/reference_external/HSFL_35b431ce/README.md",
+      "sha256": "0e4013ded1faca83224d28e12fcc2acd805b090f83c985019e1f0fe7a273f5df",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "src/reference_external/MergeSFL_89802ed4/README.md",
+      "sha256": "64fe1643be9351277ef3f8d3fde91ed5074aa3540a7584ac168d84a703661ba6",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "src/reference_external/PipeLearn/README.md",
+      "sha256": "e1ccd504f4ee8ad66add6818a2137b888348a82e5696f2e98234ceeee7f9b696",
+      "unchanged": true,
+      "archive": null
+    },
+    {
+      "original": "src/reference_external/amoayedikia_hasfl_a5032461/README.md",
+      "sha256": "44abd3c8db2bdfef3672e3036c8dcf63875b4605e7182dce0afc2434c9d5e435",
+      "unchanged": true,
+      "archive": null
+    }
+  ]
+}

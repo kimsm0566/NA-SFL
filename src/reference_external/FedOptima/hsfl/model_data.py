@@ -139,7 +139,7 @@ class EpochLoader:
             index += 1
 
 
-def make_loaders(seed=42, data_path='/workspace/HSFL/src/datasets', batch_size=128):
+def make_loaders(seed=42, data_path='/workspace/HSFL/src/datasets', batch_size=128, partition='dirichlet'):
     """Return ten training loaders, official Test loader and JSON-safe identity.
 
     CIFAR is loaded locally with download=False. The exact NA balanced
@@ -152,7 +152,9 @@ def make_loaders(seed=42, data_path='/workspace/HSFL/src/datasets', batch_size=1
     images, labels, test_images, test_labels = load_local_cifar10(Path(data_path))
     if len(images) != 50000 or len(test_images) != 10000:
         raise ValueError('canonical CIFAR10 train50000/test10000 splits required')
-    parts = balanced_partitions(labels, 10, 3000, .1, seed, 'dirichlet')
+    if partition not in ('iid', 'dirichlet'):
+        raise ValueError('partition must be iid or dirichlet')
+    parts = balanced_partitions(labels, 10, 3000, .1, seed, partition)
     ids = [part.tolist() for part in parts]
     training = []
     for client_id, part in enumerate(parts):
@@ -169,9 +171,10 @@ def make_loaders(seed=42, data_path='/workspace/HSFL/src/datasets', batch_size=1
     data_digest.update(str(ids).encode())
     metadata = {
         'seed': seed, 'batch_size': batch_size, 'n_clients': 10, 'samples_per_client': 3000,
+        'partition': partition, 'iid_allocation': 'seeded permutation of same30000 selected IDs into10 disjoint equal3000 subsets' if partition=='iid' else None,
         'samples_per_round': 30000, 'drop_last': False, 'num_workers': 0,
         'partition_ids': ids, 'train_labels': labels.tolist(),
-        'partition_metadata': partition_metadata(labels, parts, 'dirichlet', .1, seed),
+        'partition_metadata': partition_metadata(labels, parts, partition, .1, seed),
         'partition_sha256': hashlib.sha256(json.dumps(ids, separators=(',', ':')).encode()).hexdigest(),
         'data_sha256': data_digest.hexdigest(),
         'augmentation': 'NA RandomCrop32 padding4 + RandomHorizontalFlip + ToTensor + Normalize',

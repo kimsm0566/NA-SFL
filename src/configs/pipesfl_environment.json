@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "profile_id": "pipesfl_resnet50_cifar100_reference_v1",
+  "display_name": "PipeSFL 기준 실험환경",
+  "paper": {
+    "doi": "10.1109/TMC.2024.3489642",
+    "repository": "https://github.com/ZJU-CNLAB/PipeSFL",
+    "commit": "1ec2d46099df8a9f7b6d3e540ff4978cab495985",
+    "settings_source": "published paper VII-A/Table III/Table IV; not the demo's training defaults"
+  },
+  "model": {
+    "id": "resnet50_pipesfl",
+    "dataset": "cifar100",
+    "input_shape": [3, 32, 32],
+    "num_classes": 100,
+    "cut_layer_depth": 11,
+    "cut_shape": [256, 16, 16],
+    "implementation": "upstream BasicBlock, ResNet50_client_side and ResNet50_server_side, extracted without executing demo globals",
+    "other_paper_models": ["VGG16/CIFAR100", "MobileNet-v2/HAM10000", "BERT-Base/IMDb"],
+    "other_paper_models_implemented_in_this_bundle": false
+  },
+  "clients": {
+    "default_count": 64,
+    "counts": [4, 8, 16, 64],
+    "groups": 4,
+    "group_fraction": 0.25,
+    "assignment": "contiguous equal quarters by client ID; implementation choice",
+    "default_cluster": 4,
+    "cluster_lag_ratios": {
+      "1": [2.5, 2.5, 2.5, 2.5],
+      "2": [3, 3, 2, 2],
+      "3": [4, 2, 2, 2],
+      "4": [4, 3, 2, 1],
+      "5": [6, 2, 1, 1],
+      "6": [7, 1, 1, 1],
+      "7": [1, 1, 1, 1]
+    }
+  },
+  "data": {
+    "train_samples": 50000,
+    "test_samples": 10000,
+    "partition": "iid_without_replacement_equal_floor_quotas",
+    "remainder": "unused, matching the public dataset_iid quota policy",
+    "seed": 1234,
+    "seed_source": "public demo SEED; paper seed not specified",
+    "local_iterations_not_local_epochs": true,
+    "cycle_local_partition_if_exhausted": true,
+    "normalization_mean": [0.491, 0.482, 0.447],
+    "normalization_std": [0.247, 0.243, 0.262],
+    "augmentation": ["RandomCrop32_padding4", "RandomHorizontalFlip"],
+    "transform_source": "public demo; standard CIFAR100 Python files read directly without rewriting dataset"
+  },
+  "training": {
+    "batch_size": 32,
+    "local_iterations_per_round": 100,
+    "benchmark_rounds": 50,
+    "reported_metric": "per-round training time averaged over 50 rounds",
+    "optimizer": "Adam",
+    "lr": 0.01,
+    "betas": [0.9, 0.99],
+    "eps": 1e-8,
+    "weight_decay": 0,
+    "optimizer_lifetime_specified_by_paper": false,
+    "cuda_probe_optimizer_lifetime": "persistent across the short validation probe; not a claimed reproduction of an unspecified author policy",
+    "main_training_started": false
+  },
+  "network": {
+    "base_link_mbps": 230,
+    "ul_mbps": 230,
+    "dl_mbps": 230,
+    "direction_mapping": "same rate for both directions is our virtual adapter mapping; paper reports an undirected Client-server bandwidth",
+    "per_client_independent_full_duplex": true,
+    "shared_bottleneck": false,
+    "extra_rtt_ms": 0,
+    "jitter_ms": 0,
+    "loss_percent": 0,
+    "unpublished_network_details": "independent links, duplex, RTT/loss/header effects are implementation assumptions, not paper-stated values",
+    "base_link_fixed_across_rounds": true,
+    "temporal_variation": {
+      "enabled": false,
+      "paper_range_mbps": [40, 280],
+      "paper_change_interval_s": 20,
+      "paper_client_ghz_range": [0.8, 2.5],
+      "status": "paper reference only; no GHz-to-TFLOPS mapping or automatic bandwidth-variation experiment"
+    }
+  },
+  "lag": {
+    "definition": "gradient-send to next complete SD receipt: prior DL + client BP/optimizer + next FP + next UL; server service and queue excluded",
+    "group_multiplier_applies_to": "one common baseline client communication+computation cycle",
+    "added_delay": "(group_ratio - 1) * baseline_overall_lag_s",
+    "compute_share": 0.5,
+    "communication_share": 0.5,
+    "delay_split_source": "paper Fig.6 evaluation; compute-vs-network half allocation",
+    "within_compute_split": "proportional to baseline FP and BP/optimizer durations; adapter choice",
+    "within_communication_split": "proportional to baseline UL and DL durations; adapter choice",
+    "first_arrival": "first FP+UL only; never charge the prior DL/BP cycle before first SD",
+    "absolute_cpu_reference_lag_s": null,
+    "absolute_cpu_reference_status": "not found in accessed paper/public source; not inferred from GHz or plotted round time"
+  },
+  "compute": {
+    "clock": "virtual_flops_flops",
+    "server_tflops": 20,
+    "baseline_client_tflops": 1.5,
+    "time_scale": 1,
+    "source": "2026-11-14 explicit user choice; substitute timing model, not PipeSFL's measured CPU/GPU latency",
+    "mac_flops": 2,
+    "backward_forward_multiplier": 2,
+    "adam_flops_per_parameter": 14,
+    "server_resource": "one serialized logical service resource; not 8 GPU throughput summed together",
+    "training_aggregation_same_server": true,
+    "aggregation_and_model_exchange_in_main_time_axis": true,
+    "evaluation_reporting_in_main_time_axis": false,
+    "sleep_or_8192_padding": false,
+    "measured_gpu_time_used_to_advance_clock": false
+  },
+  "hardware": {
+    "paper": "8 RTX3090 GPUs (paper nominal 36TFLOPS each); 64 Xeon Gold6248R CPU clients at3GHz; Fed server colocated with cloud server",
+    "local_validation": "single available GPU in hsfl-keepalive; actual CUDA math, virtual resource clock separate",
+    "exact_hardware_reproduction": false,
+    "gpu0_active_run_must_be_preserved": true
+  },
+  "queue": {
+    "arrival": "complete SD payload receipt",
+    "waiting": "arrival to server service start; exclude transmitting or processing jobs",
+    "unit": "jobs",
+    "probe_policy": "FCFS",
+    "paper_priority_scheduler_implemented": false,
+    "metrics": ["mean_waiting_jobs", "nonempty_time_ratio", "mean_job_wait_s", "server_service_busy_ratio", "client_gradient_wait_s"]
+  },
+  "scope": {
+    "ready": "environment/config/data/model/timing adapter and short CUDA validation",
+    "not_claimed": ["full paper training reproduction", "PipeSFL algorithm implementation", "VGG16/MobileNet/BERT adapters", "energy reproduction", "guaranteed persistent queue congestion"],
+    "long_training_requires_separate_user_instruction": true
+  }
+}

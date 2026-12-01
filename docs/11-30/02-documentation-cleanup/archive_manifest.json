@@ -1,0 +1,22 @@
+{
+  "AGENTS.md": {
+    "archive": "docs/11-30/02-documentation-cleanup/archive/AGENTS.before-cleanup.md",
+    "sha256": "be7f32c20df09a6b570d0629e4aaad48142c2e0f5b1ddd8263a3f943f687467b"
+  },
+  "README.md": {
+    "archive": "docs/11-30/02-documentation-cleanup/archive/ROOT_README.before-cleanup.md",
+    "sha256": "3cea781869298b8152aed441ce33f610381e46ee9161442b6a53cd8aadaea2ed"
+  },
+  "docs/README.md": {
+    "archive": "docs/11-30/02-documentation-cleanup/archive/DOCS_README.before-cleanup.md",
+    "sha256": "612f94501cd3c136c53f7f613a09407aba64a29e7b6bb38f9791c894626fc2a1"
+  },
+  "src/README.md": {
+    "archive": "docs/11-30/02-documentation-cleanup/archive/SOURCE_README.before-cleanup.md",
+    "sha256": "d2528fd9fb01015fe07baa93ec24d0d1728e906b0cdc194c34601687d3ca3134"
+  },
+  ".superpowers": {
+    "archive": "docs/11-30/02-documentation-cleanup/archive/legacy-superpowers",
+    "markdown_files": 10
+  }
+}

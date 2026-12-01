@@ -1,0 +1,17 @@
+METHODS={
+    'SplitFed':dict(coupled=True,controller=False,selection='all',mkd=False),
+    'V2-A0':dict(coupled=False,controller=False,selection='all',mkd=False),
+    'V2-A1':dict(coupled=False,controller=False,selection='all',mkd=True),
+    'V2-A2':dict(coupled=False,controller=True,selection='random',mkd=False),
+    'V2-A3':dict(coupled=False,controller=True,selection='monitoring_hard_random',mkd=False),
+    'V2-A4':dict(coupled=False,controller=True,selection='monitoring_hard_random',mkd=True),
+}
+DEFAULTS=dict(seed=42,rounds=100,clients=10,samples_per_client=3000,batch_size=128,
+    server_tflops=20.,client_tflops=1.5,
+    mkd=dict(temperature=2.,lambda_a2s=.5,lambda_s2a=.3,start_round=3,teacher_correct_only=True,cache_ttl_rounds=1),
+    controller=dict(initial_minimum_budget=1.,warmup_rounds=2,ema_alpha=.3,observation_window=5,
+        budget_decrease_step=.05,gap_relative_tolerance=.05,server_ce_relative_tolerance=.05,
+        absolute_gap_threshold=.05,relative_epsilon=.01,min_monitor_samples=30),
+    slack=dict(enabled=True,search_step=.01,time_tolerance=0.,numerical_epsilon=1e-9),
+    selection=dict(entropy_threshold=.5,monitoring_ratio=.1,min_monitor_samples_per_round=30),
+    tta_targets=[50,60,65,70,75,80])

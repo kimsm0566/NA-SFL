@@ -17,6 +17,7 @@ from itertools import islice
 
 import torch
 from utils.na_sfl_batch import take_ready_batch, pace_phase, phase_targets
+from utils.na_sfl_config import PIPELINE_METHODS, PIPELINE_SD_ONLY_METHOD
 
 
 def _map_tensors(value, transform):
@@ -131,7 +132,7 @@ def run_async_round(owner, images, labels, partitions, round_id):
     """
     count = len(owner.clients)
     args = owner.args
-    pipeline = args.get('method') == 'na_sfl_trainer_sender_pipeline'
+    pipeline = args.get('method') in PIPELINE_METHODS
     device = torch.device(owner.device)
     if device.type != "cuda" or not torch.cuda.is_available():
         raise RuntimeError("live_async requires CUDA; CPU fallback is forbidden")
@@ -163,8 +164,10 @@ def run_async_round(owner, images, labels, partitions, round_id):
     server_batches = []
     transport = None
     threads, started_threads = [], []
-    client_streams = [torch.cuda.Stream(device=device) for _ in owner.clients]
-    server_stream = torch.cuda.Stream(device=device)
+    from utils.na_sfl_async_resources import get_async_resources
+    resources = get_async_resources(owner, device, count)
+    client_streams = resources.client_streams
+    server_stream = resources.server_stream
     main_stream = torch.cuda.current_stream(device)
     origin = torch.cuda.Event(enable_timing=True)
     alignment_before = time.perf_counter() - wall_origin if pipeline else None
@@ -265,7 +268,7 @@ def run_async_round(owner, images, labels, partitions, round_id):
             ready.synchronize()
             forward_done = ready
             gradient_mode = getattr(node, 'gradient_mode', 'server')
-            targets = phase_targets(args, len(sample_ids), gradient_mode)
+            targets = phase_targets(args, len(sample_ids), gradient_mode, client_id=cid)
             forward_padding = pace_phase(wall_origin + forward_started, targets['forward'], aborted)
             activation_ready = now()
             upload = None
@@ -438,7 +441,7 @@ def run_async_round(owner, images, labels, partitions, round_id):
             end.synchronize()
             forward_span, forward_scope = _pipeline_forward_span(begun, node.device, (start, end))
             compute_end = now()
-            targets = phase_targets(args, len(sample_ids), 'server')
+            targets = phase_targets(args, len(sample_ids), 'server', client_id=cid)
             padding = pace_phase(wall_origin + started, targets['forward'], aborted)
             activation_ready = now()
             upload = node.prepare_upload(job_id, begun, batch_labels)
@@ -485,6 +488,12 @@ def run_async_round(owner, images, labels, partitions, round_id):
                     selected_sd_count=upload['selected_sd'].shape[0],
                     selected_indices=upload['selected_indices'].tolist(),
                     sampling_compute_s=upload['sampling_compute_s'])
+            if args.get('method') == PIPELINE_SD_ONLY_METHOD:
+                sampled = 'selected_indices' in upload
+                row.update(server_samples=upload['activation'].shape[0], prototype_used=False, sd_loss_weight=1.,
+                    selected_indices=upload['selected_indices'].tolist() if sampled else list(range(len(sample_ids))),
+                    transmitted_labels=upload['labels'].tolist() if sampled else label_list,
+                    sample_ratio=upload.get('sample_ratio', 1.), sampling_compute_s=upload.get('sampling_compute_s', 0.))
             with condition:
                 check_abort()
                 if job_id in registry:
@@ -549,8 +558,15 @@ def run_async_round(owner, images, labels, partitions, round_id):
             if last:
                 deferred_padding[0] = record
             else:
+                target = record['targets']['backward']
+                if args.get('compute_model') is not None:
+                    from utils.na_sfl_compute import client_target
+                    # phase_targets includes one Adam; only the last consumed
+                    # graph actually owns the group's one optimizer Step.
+                    target = max(0., target - client_target(args['compute_model'], cid,
+                        'backward', 0, optimizer_steps=1))
                 row['client_phase_padding']['backward'] = pace_phase(
-                    wall_origin + row['client_backward_start_s'], record['targets']['backward'], aborted)
+                    wall_origin + row['client_backward_start_s'], target, aborted)
                 row['client_compute_done_s'] = now()
                 row['client_backward_update_s'] = row['client_compute_done_s'] - row['client_backward_start_s']
 
@@ -635,6 +651,17 @@ def run_async_round(owner, images, labels, partitions, round_id):
             server_start = event()
             batch = owner.server.process_batch(inputs)
             gradient_ready = event()
+            server_padding = None
+            if args.get('compute_model') is not None:
+                from utils.na_sfl_compute import server_target, server_work_samples
+                # The sole Server worker owns the total Server resource. Delay
+                # its next service and every reply until its own CUDA stream
+                # has completed and the target time has elapsed.
+                gradient_ready.synchronize()
+                compute_ended = now()
+                compute_samples = server_work_samples(batch)
+                server_padding = pace_phase(wall_origin + started,
+                    server_target(args['compute_model'], compute_samples, optimizer_steps=1), aborted)
             ended = now()
             batch_row = {'round': round_id, 'batch_id': batch['version_before'],
                 'server_version_before': batch['version_before'], 'server_version_after': batch['version_after'],
@@ -642,6 +669,10 @@ def run_async_round(owner, images, labels, partitions, round_id):
                 'sd_count': len(packets), 'server_start_s': started, 'server_end_s': ended,
                 'forward_cuda_s': batch['forward_cuda_s'], 'backward_cuda_s': batch['backward_cuda_s'],
                 'optimizer_cuda_s': batch['optimizer_cuda_s']}
+            if server_padding is not None:
+                batch_row.update(server_compute_end_s=compute_ended,
+                    server_wall_compute_s=compute_ended - started, server_phase_padding=server_padding,
+                    server_compute_samples=compute_samples)
             server_batches.append(batch_row)
             for packet, processed in zip(packets, batch['jobs']):
                 row = packet['row']
@@ -655,10 +686,14 @@ def run_async_round(owner, images, labels, partitions, round_id):
                 row['cuda_time_s'].update({name: batch[key] if len(packets) == 1 else None
                     for name, key in (('server_forward', 'forward_cuda_s'), ('server_backward', 'backward_cuda_s'),
                                       ('server_optimizer', 'optimizer_cuda_s'))})
+                if server_padding is not None:
+                    row.update(server_compute_end_s=compute_ended,
+                        server_wall_compute_s=compute_ended - started, server_phase_padding=dict(server_padding),
+                        server_compute_samples=compute_samples)
                 if 'job_kind' in packet:
                     row.update({key: value for key, value in processed.items() if key not in (
                         'cut_gradient', 'job_id', 'samples', 'version_before', 'version_after', 'prototype_compute_s')})
-                    row['server_prototype_compute_s'] = processed['prototype_compute_s']
+                    row['server_prototype_compute_s'] = processed.get('prototype_compute_s', 0.)
                     row['server_model_compute_s'] = sum(batch[key] for key in (
                         'forward_cuda_s', 'backward_cuda_s', 'optimizer_cuda_s'))
                 if len(packets) == 1:
@@ -714,9 +749,9 @@ def run_async_round(owner, images, labels, partitions, round_id):
                 last_progress[0] = time.perf_counter()
                 condition.notify_all()
 
-    threads.append(threading.Thread(target=worker, args=(server_stream,),
+    threads.append(resources.task(target=worker, args=(server_stream,),
         name=f"na-sfl-server-{round_id}", daemon=True))
-    threads.extend(threading.Thread(target=worker, args=(stream, cid),
+    threads.extend(resources.task(target=worker, args=(stream, cid),
         name=f"na-sfl-client-{round_id}-{cid}", daemon=True) for cid, stream in enumerate(client_streams))
     cleanup_deadline = None
     try:
@@ -802,6 +837,9 @@ def run_async_round(owner, images, labels, partitions, round_id):
             'server_batch_trace_sha256': async_trace_sha256(server_batches),
             "client_workers": count, "server_workers": 1,
             "client_streams": count, "server_streams": 1,
+            'persistent_resources': {
+                'thread_ids': [slot.thread.ident for slot in resources.slots],
+                'stream_ids': [s.cuda_stream for s in (*client_streams, server_stream)]},
             'transport': transport_stats,
         }
         if pipeline:

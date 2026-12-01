@@ -23,15 +23,18 @@ DEFAULTS = {
     'server_policy': 'individual', 'server_max_batch_samples': 512,
     'client_compute_seconds': {}, 'network': None,
     'slow_client_ids': [0, 5], 'prototype': {}, 'v4': {}, 'metrics': {}, 'smoke_test': False,
-    'bn_policy': 'shared_original', 'random_sd': {}, 'pipeline': {},
+    'bn_policy': 'shared_original', 'random_sd': {}, 'pipeline': {}, 'compute_model': None,
+    'sd_ratio_optimization': {}, 'class_aware_sampling': {},
 }
 
 HYBRID_METHOD = 'na_sfl_proto_random_sd'
 PIPELINE_METHOD = 'na_sfl_trainer_sender_pipeline'
+PIPELINE_SD_ONLY_METHOD = 'na_sfl_pipeline_sd_only'
+PIPELINE_METHODS = (PIPELINE_METHOD, PIPELINE_SD_ONLY_METHOD)
 HYBRID_METHODS = (HYBRID_METHOD, PIPELINE_METHOD)
 SD_ONLY_METHOD = 'na_sfl_random_sd_only'
 PROTO_METHODS = ('na_sfl_v3_proto', 'na_sfl_v4_residual', *HYBRID_METHODS)
-NO_AUX_METHODS = ('splitfedv2', SD_ONLY_METHOD, *PROTO_METHODS)
+NO_AUX_METHODS = ('splitfedv2', SD_ONLY_METHOD, PIPELINE_SD_ONLY_METHOD, *PROTO_METHODS)
 PIPELINE_DEFAULTS = dict(enabled=True, trainer_sender_decoupled=True,
     max_inflight_per_client=2, accumulation_batches=2, client_step_per_group=True,
     per_client_send_worker=1, sender_queue_max_jobs=2, completion_queue_max_jobs=2,
@@ -82,16 +85,19 @@ def _prototype_options(config):
     random_sd = config['random_sd']
     if not isinstance(random_sd, dict) or set(random_sd) - {'sample_ratio', 'sample_seed'}:
         raise ValueError('invalid random_sd configuration')
-    if config['method'] in (*HYBRID_METHODS, SD_ONLY_METHOD):
-        random_sd = {'sample_ratio': .1, 'sample_seed': 42, **random_sd}
+    if config['method'] in (*HYBRID_METHODS, SD_ONLY_METHOD, PIPELINE_SD_ONLY_METHOD):
+        random_sd = {'sample_ratio': 1. if config['method'] == PIPELINE_SD_ONLY_METHOD else .1,
+                     'sample_seed': 42, **random_sd}
         q = _positive(random_sd['sample_ratio'], 'sample_ratio', True)
         if q > 1 or type(random_sd['sample_seed']) is not int or not 0 <= random_sd['sample_seed'] < 2**32:
             raise ValueError('invalid sample ratio or sample seed')
         random_sd['sample_ratio'] = q
-        if config['method'] == SD_ONLY_METHOD:
+        if config['method'] in (SD_ONLY_METHOD, PIPELINE_SD_ONLY_METHOD):
             if q == 0 or (p['fast_sd_weight'], p['fast_proto_weight'],
                          p['slow_proto_weight'], p['alignment_weight_beta']) != (1., 0., 0., 0.):
                 raise ValueError('SD-only requires positive sampling and pure unit-weight SD CE')
+            if config['method'] == PIPELINE_SD_ONLY_METHOD and (q not in (.1, 1.) or random_sd['sample_seed'] != 42):
+                raise ValueError('SD-only pipeline requires sample_ratio=.1 or1 and sample_seed=42')
         elif (config['bn_policy'] != 'dual_running_stats_shared_affine'
                 or (p['fast_sd_weight'], p['fast_proto_weight'], p['slow_proto_weight']) != (.8, .2, 1.)):
             raise ValueError('Random SD Hybrid requires Dual BN and Fast0.8:0.2 / q0 Slow1.0 prototype')
@@ -101,20 +107,22 @@ def _prototype_options(config):
     raw_pipeline = config['pipeline']
     if not isinstance(raw_pipeline, dict):
         raise ValueError('pipeline must be a mapping')
-    if config['method'] == PIPELINE_METHOD:
+    if config['method'] in PIPELINE_METHODS:
         if set(raw_pipeline) - set(PIPELINE_DEFAULTS):
             raise ValueError('unknown pipeline settings')
         actual = {**PIPELINE_DEFAULTS, **raw_pipeline}
         if (actual != PIPELINE_DEFAULTS or any(type(actual[k]) is not type(v)
-                for k, v in PIPELINE_DEFAULTS.items())
-                or config['random_sd'] != {'sample_ratio': .1, 'sample_seed': 42}
+                for k, v in PIPELINE_DEFAULTS.items())):
+            raise ValueError('only authorized w2_accum2 pipeline is implemented')
+        if config['method'] == PIPELINE_METHOD and (
+                config['random_sd'] != {'sample_ratio': .1, 'sample_seed': 42}
                 or (p['alignment_weight_beta'], p['alignment_reduction']) != (.1, 'mse')):
             raise ValueError('only authorized C w2_accum2 / Random SD10% is implemented')
         config['pipeline'] = actual
     elif raw_pipeline:
         raise ValueError('pipeline settings require the C pipeline method')
     ids = config['slow_client_ids']
-    if config['method'] in (*PROTO_METHODS, SD_ONLY_METHOD):
+    if config['method'] in (*PROTO_METHODS, SD_ONLY_METHOD, PIPELINE_SD_ONLY_METHOD):
         if (not isinstance(ids, list) or len(set(ids)) != len(ids)
                 or any(type(i) is not int or not 0 <= i < config['n_clients'] for i in ids)):
             raise ValueError('invalid prototype Slow Client IDs')
@@ -184,12 +192,12 @@ def load_config(path=None, overrides=None):
     if raw.get('method') in HYBRID_METHODS:
         raw.setdefault('bn_policy', 'dual_running_stats_shared_affine')
         raw['prototype'] = {'fast_sd_weight': .8, 'fast_proto_weight': .2, **raw.get('prototype', {})}
-    if raw.get('method') == SD_ONLY_METHOD:
+    if raw.get('method') in (SD_ONLY_METHOD, PIPELINE_SD_ONLY_METHOD):
         raw['prototype'] = {'fast_sd_weight': 1., 'fast_proto_weight': 0.,
             'slow_proto_weight': 0., 'alignment_weight_beta': 0., **raw.get('prototype', {})}
     config = {**DEFAULTS, **raw}
-    if (config['mode'], config['model'], config['dataset']) != ('live_async', 'resnet18_cifar', 'cifar10'):
-        raise ValueError('NA initially requires live_async / CIFAR ResNet18 / CIFAR10')
+    if config['mode']!='live_async' or config['dataset']!='cifar10' or config['model'] not in ('resnet18_cifar','vgg5'):
+        raise ValueError('NA requires live_async / supported CIFAR model / CIFAR10')
     for name in ('n_clients', 'samples_per_client', 'batch_size', 'local_epochs', 'rounds',
                  'eval_batch_size', 'queue_capacity'):
         if type(config[name]) is not int or config[name] < 1:
@@ -201,6 +209,10 @@ def load_config(path=None, overrides=None):
         raise ValueError('seed or total sample budget out of range')
     if type(config['cut']) is not int or config['cut'] not in (1, 2, 3):
         raise ValueError('cut must be1,2 or3')
+    from models.model import model_layout
+    model_layout(config['model'], config['cut'])
+    if config['model']=='vgg5' and config['method'] not in ('splitfedv2',*PIPELINE_METHODS):
+        raise ValueError('VGG5 learning supports SplitFedV2 and W2 pipelines only')
     if config['partition'] not in ('iid', 'dirichlet') or type(config['augmentation']) is not bool:
         raise ValueError('invalid partition or augmentation')
     if type(config['num_workers']) is not int or config['num_workers'] != 0:
@@ -227,16 +239,26 @@ def load_config(path=None, overrides=None):
         raise ValueError('invalid Client phase targets')
     config['client_compute_seconds'] = {key: _positive(targets.get(key, 0.), key, True)
                                        for key in ('forward', 'backward', 'auxiliary')}
+    if config['compute_model'] is not None:
+        from utils.na_sfl_compute import validate_compute_config
+        config['compute_model'] = validate_compute_config(config['compute_model'], n_clients=config['n_clients'])
+        if config['compute_model']['model_id'] != config['model'] or config['compute_model']['cut'] != config['cut']:
+            raise ValueError('FLOPs profile must match the actual model and cut')
+        if any(config['client_compute_seconds'].values()):
+            raise ValueError('FLOPs compute_model requires zero legacy Client phase targets')
+        if config['method'] not in ('splitfedv2', *PIPELINE_METHODS):
+            raise ValueError('FLOPs compute_model supports SplitFedV2 and the W2 pipelines')
     if config['network'] is not None:
-        if config['n_clients'] != 10:
-            raise ValueError('current Mininet topology requires exactly10 Clients')
-        config['network'] = validate_network_config(config['network'])
+        config['network'] = validate_network_config(config['network'], n_clients=config['n_clients'])
     _prototype_options(config)
     config['aux_client_ids'] = select_aux_clients(config['seed'], config['n_clients'], config['aux_client_count'])
     if config['method'] == 'splitfedv2' and config['aux_client_count']:
         raise ValueError('splitfedv2 requires zero auxiliary-gradient clients')
     for role in ('client', 'server', 'aux'):
         config[role + '_optimizer'] = optimizer_config(config, role)
+    if config['compute_model'] is not None and any(
+            config[role + '_optimizer']['optimizer'] != 'adam' for role in ('client', 'server')):
+        raise ValueError('FLOPs optimizer profile requires Client and Server Adam')
     for name in ('data_path', 'result_path'):
         if not isinstance(config[name], str) or not config[name].strip():
             raise ValueError('invalid path: ' + name)
@@ -244,6 +266,8 @@ def load_config(path=None, overrides=None):
     config['training_subset'] = config['n_clients'] * config['samples_per_client']
     config['num_classes'] = 10
     config['auxiliary_fedavg'] = config['method'] in ('na_sfl_v1', 'na_sfl_v2')
+    from utils.na_sfl_ratio_runtime import validate_options
+    validate_options(config)
     return config
 
 

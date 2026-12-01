@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "original_markdown_files": 293,
+  "original_bytes_preserved": true,
+  "live_local_links": 4347,
+  "live_broken_links": 0,
+  "entry_AGENTS_lines": 45,
+  "archive_documents": 196,
+  "legacy_harness_files": 10,
+  "moved_analysis_scripts_exact": 3,
+  "frozen_sources_verified": {
+    "20261128_nasfl_v2_gpu0": 218,
+    "20261129_a0_diagnostics_gpu0": 190
+  },
+  "frozen_inputs_verified": 15,
+  "experiment_artifacts_verified": 181,
+  "no_new_training_or_model_inference": true,
+  "excluded": "immutable result snapshots, datasets and access-controlled metadata; archived original broken links retained"
+}

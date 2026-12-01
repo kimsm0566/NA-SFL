@@ -1,0 +1,23 @@
+{
+  "markdown_files": 489,
+  "by_kind": {
+    "entry": 4,
+    "spec_or_reference": 12,
+    "dated_record": 262,
+    "current_knowledge": 8,
+    "archive": 196,
+    "third_party": 7
+  },
+  "markdown_bytes": 5647087,
+  "local_links": 7193,
+  "broken_links": 2549,
+  "broken_by_kind": {
+    "archive": 2549
+  },
+  "excluded": [
+    "results/source snapshots (immutable)",
+    "datasets",
+    "third-party symlink traversal",
+    ".git/.agents/.codex/.aws access-controlled metadata"
+  ]
+}

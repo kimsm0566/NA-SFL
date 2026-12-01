@@ -1,0 +1,188 @@
+mode: live_async
+model: resnet18_cifar
+dataset: cifar10
+n_clients: 10
+samples_per_client: 3000
+partition: dirichlet
+dirichlet_alpha: 0.1
+batch_size: 128
+local_epochs: 1
+rounds: 5
+cut: 2
+optimizer: adam
+lr: 0.001
+weight_decay: 0.0005
+betas:
+- 0.9
+- 0.999
+eps: 1.0e-08
+momentum: 0.9
+client_optimizer:
+  betas:
+  - 0.9
+  - 0.999
+  momentum: 0.9
+  optimizer: adam
+  eps: 1.0e-08
+  lr: 0.001
+  weight_decay: 0.0005
+server_optimizer:
+  betas:
+  - 0.9
+  - 0.999
+  momentum: 0.9
+  optimizer: adam
+  eps: 1.0e-08
+  lr: 0.001
+  weight_decay: 0.0005
+aux_optimizer:
+  betas:
+  - 0.9
+  - 0.999
+  momentum: 0.9
+  optimizer: adam
+  eps: 1.0e-08
+  lr: 0.001
+  weight_decay: 0.0005
+method: na_sfl_trainer_sender_pipeline
+aux_client_count: 0
+seed: 42
+augmentation: true
+device: 0
+allow_unprofiled_gpu: false
+num_workers: 0
+eval_batch_size: 250
+worker_timeout_s: 300.0
+queue_capacity: 20
+max_batches_per_client: null
+target_accuracy: 70
+data_path: datasets
+result_path: results/20261108_na_sfl_v6_calibration_control
+server_policy: individual
+server_max_batch_samples: 512
+client_compute_seconds:
+  forward: 0.0
+  backward: 0.0
+  auxiliary: 0.0
+network:
+  slow_client_ids:
+  - 0
+  - 5
+  fast_uplink_mbps: 100
+  fast_downlink_mbps: 100
+  slow_uplink_mbps: 20
+  slow_downlink_mbps: 50
+  rtt_ms: 10
+  send_buffer_sd: 3
+  type: mininet
+  round_rate_variation: 0.1
+  rate_seed: 42
+slow_client_ids:
+- 0
+- 5
+prototype:
+  fast_sd_weight: 0.8
+  fast_proto_weight: 0.2
+  slow_proto_weight: 1.0
+  alignment_weight_beta: 0.1
+  alignment_reduction: mse
+  global_update: once_per_round
+  weighted_by_class_sample_count: true
+v4:
+  pseudo_loss_weight_gamma: 0.25
+  pseudo_gradient_to_client: true
+  pseudo_samples_per_class: 4
+  min_residuals_per_class: 2
+  max_residuals_per_class: 64
+  residual_source: previous_completed_round
+  residual_recenter: true
+  residual_scale: 1.0
+  residual_store_dtype: float32
+  fallback_when_missing: proto_only
+  enabled: false
+metrics:
+  target_accuracies:
+  - 70.0
+  - 65.0
+  - 72.0
+  - 74.0
+  save_per_job: true
+  save_per_round: true
+smoke_test: true
+bn_policy: dual_running_stats_shared_affine
+random_sd:
+  sample_ratio: 0.1
+  sample_seed: 42
+pipeline:
+  enabled: true
+  trainer_sender_decoupled: true
+  max_inflight_per_client: 2
+  accumulation_batches: 2
+  client_step_per_group: true
+  per_client_send_worker: 1
+  sender_queue_max_jobs: 2
+  completion_queue_max_jobs: 2
+  job_deduplication: true
+  group_loss_weighting: equal_batch
+compute_model:
+  type: hasfl_flops_flops
+  model_id: resnet18_cifar
+  cut: 2
+  seed: 42
+  client_tflops:
+  - 1.8233933514850964
+  - 1.4456374481070915
+  - 1.666933826398314
+  - 1.1899638958327443
+  - 1.6231889106482622
+  - 1.5248983742755016
+  - 1.0716207420892812
+  - 1.2257071939439657
+  - 1.5736030342887104
+  - 1.7410772345251253
+  server_tflops: 20.0
+  backward_multiplier: 2.0
+  adam_flops_per_param: 14.0
+  client_forward_flops_per_sample: 578060288
+  server_forward_flops_per_sample: 537896970
+  client_params: 675392
+  server_params: 10498570
+  flops_convention:
+    mac_flops: 2
+    conv_linear: 2 * output_elements * input_fan_in; one addition/output for bias
+    residual_add: one addition/output element
+    batchnorm: '7 operations/output element: approximate training reductions, normalization
+      and affine'
+    relu: one comparison/output element (included in scalar operation count)
+    maxpool: kernel_area-1 comparisons/output element (included in scalar operation
+      count)
+    average_pool: one operation/input element (reduction additions plus division,
+      disjoint bins)
+    backward: configurable multiplier * model forward; default 2.0, sensitivities
+      1.5/2/3
+    adam: 14 scalar operations/learned parameter/step by default, explicit approximation
+    prototype_mean_forward: 'B*D operations: (B-C)*D sum additions and C*D divisions'
+    prototype_mean_backward: B*D gradient scaling operations; scatter/branch accumulation
+      counted separately
+    linear_batch_scaling: all included forward formulas are linear in sample count
+    excluded:
+    - cross-entropy/softmax, weighted CE reductions and loss scalar arithmetic
+    - MSE prototype alignment and Global Prototype round-bank accumulation/update
+    - BN running-stat updates and per-channel scalar overhead
+    - unique/sort, class-mask comparisons, RNG/sample selection, integer/control operations
+    - copies, slicing, padding, flatten/view and tensor allocation/memory traffic
+    - autograd graph bookkeeping, optimizer state access, weight decay/bias-correction
+      details
+    - JSON/TCP framing, headers, packetization, congestion and retransmission
+  timing_policy: max(actual phase wall, FLOPs/FLOPS target); synchronize own stream;
+    report overruns
+  server_capacity_scope: one shared resource across all Server models/replicas
+  hardware_source: HASFL Table I assumptions; not measured Xavier or GPU throughput
+sd_ratio_optimization:
+  enabled: true
+  strategy: calibration_control
+  scenario_mode: finite_robust
+  scenario_random_count: 2
+class_aware_sampling:
+  enabled: false
+  loss_normalization: mean

@@ -20,7 +20,18 @@ def take_ready_batch(queue, max_samples, policy):
     return selected
 
 
-def phase_targets(config, samples, mode):
+def phase_targets(config, samples, mode, client_id=0):
+    if config.get('compute_model') is not None:
+        if any(config.get('client_compute_seconds', {}).values()):
+            raise ValueError('FLOPs/FLOPS targets cannot be combined with old fixed pacing')
+        from utils.na_sfl_compute import client_target
+        compute = config['compute_model']
+        targets = {'forward': client_target(compute, client_id, 'forward', samples),
+                   'backward': client_target(compute, client_id, 'backward', samples, optimizer_steps=1),
+                   'auxiliary': 0.}
+        if mode == 'aux':
+            raise ValueError('NA auxiliary mode has no opt-in FLOPs profile; use the FedOptima adapter')
+        return targets
     targets = {key: float(config.get('client_compute_seconds', {}).get(key, 0.)) * samples / config['batch_size']
                for key in ('forward', 'backward', 'auxiliary')}
     if mode == 'aux':

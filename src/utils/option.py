@@ -14,7 +14,8 @@ def build_parser():
     na.add_argument('--config', default=str(Path(__file__).resolve().parents[1] / 'configs' / 'na_sfl_v1.yaml'))
     na.add_argument('--method', choices=('splitfedv2', 'na_sfl_v1', 'na_sfl_v2', 'hybrid_no_aux_avg',
                     'na_sfl_v3_proto', 'na_sfl_v4_residual', 'na_sfl_proto_random_sd',
-                    'na_sfl_random_sd_only', 'na_sfl_trainer_sender_pipeline'), default=None)
+                    'na_sfl_random_sd_only', 'na_sfl_trainer_sender_pipeline',
+                    'na_sfl_pipeline_sd_only'), default=None)
     na.add_argument('--server-policy', choices=('individual', 'concat'), default=None)
     for flag in ('aux-client-count', 'rounds', 'seed', 'device', 'max-batches-per-client', 'server-max-batch-samples'):
         na.add_argument('--' + flag, type=int, default=None)

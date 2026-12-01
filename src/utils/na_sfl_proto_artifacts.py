@@ -218,7 +218,7 @@ def write_proto_artifacts(run_dir, rounds, jobs, aggregation_records, *, config,
             drain = _first(raw, 'worker_drain_elapsed_s', default=train)
             item = {'round': row['round'], 'client_id': cid,
                     'client_group': 'slow' if cid in slow_ids else 'fast',
-                    'sample_ratio': config.get('random_sd', {}).get('sample_ratio', 0.) if cid in slow_ids else 1.,
+                    'sample_ratio': raw.get('optimized_ratios', {}).get(cid, config.get('random_sd', {}).get('sample_ratio', 0.) if cid in slow_ids else 1.),
                     'samples': _sum(client_jobs, 'samples'), 'jobs': len(client_jobs),
                     **_totals(client_jobs),
                     **{key: _sum(client_jobs, key) if any(job.get(key) is not None for job in client_jobs)

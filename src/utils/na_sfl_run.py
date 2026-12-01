@@ -20,7 +20,7 @@ from data.na_sfl_data import balanced_partitions, load_local_cifar10
 from utils.deit_artifacts import csv_file, gpu_snapshot, json_file
 from utils.logger import get_logger
 from utils.na_sfl_config import (DEFAULTS, PROTO_METHODS, NO_AUX_METHODS, SD_ONLY_METHOD,
-    HYBRID_METHODS, PIPELINE_METHOD, comparison_configs)
+    HYBRID_METHODS, PIPELINE_METHOD, PIPELINE_METHODS, PIPELINE_SD_ONLY_METHOD, comparison_configs)
 from utils.na_sfl_artifacts import (register_checkpoint, render_run, render_suite, target_summary,
                                    discard_failed_checkpoint, sweep_status, render_comparison)
 from utils.na_sfl_train import NASFLTrainer, learning_contract
@@ -94,14 +94,15 @@ def run_na_sfl(args, comm):
             'allow_unprofiled_gpu': config['allow_unprofiled_gpu'],
             'network': config['network'] or 'none; memory tensors only', 'precision': 'FP32; TF32 off', 'pretrained': False,
             'client_phase_targets': config['client_compute_seconds'],
+            'compute_model': config.get('compute_model'),
             'partial_batch_pacing': 'target times scaled by samples/batch_size; assumed, not measured hardware',
             'server_policy': config['server_policy'], 'server_max_batch_samples': config['server_max_batch_samples'],
             'auxiliary_policy': 'no Aux heads for v3/v4 or bare SplitFedV2; all heads train/FedAvg for NA v1/v2',
             'prototype_policy': config['prototype'] if config['method'] in PROTO_METHODS else None,
             'server_bn_policy': config['bn_policy'],
-            'random_sd': config['random_sd'] if config['method'] in (*HYBRID_METHODS, SD_ONLY_METHOD) else None,
+            'random_sd': config['random_sd'] if config['method'] in (*HYBRID_METHODS, SD_ONLY_METHOD, PIPELINE_SD_ONLY_METHOD) else None,
             'pipeline': config['pipeline'],
-            'sd_loss_weight': 1. if config['method'] == SD_ONLY_METHOD else None,
+            'sd_loss_weight': 1. if config['method'] in (SD_ONLY_METHOD, PIPELINE_SD_ONLY_METHOD) else None,
             'residual_policy': config['v4'] if config['method'] == 'na_sfl_v4_residual' else None,
             'prototype_client_inflight': (2 if config['method'] == PIPELINE_METHOD else 1)
                 if config['method'] in PROTO_METHODS else None,
@@ -117,12 +118,23 @@ def run_na_sfl(args, comm):
         trainer = NASFLTrainer(config, root, sources, logger, resume=args.resume)
         if config['network'] is not None:
             from utils.na_sfl_network import MininetNetwork
-            network_context = MininetNetwork(config['network'], root / 'network', rounds=config['rounds'])
+            network_context = MininetNetwork(config['network'], root / 'network', rounds=config['rounds'],
+                                             n_clients=config['n_clients'])
         else:
             network_context = nullcontext(None)
         with network_context as network:
             trainer.network = network
-            trainer.run(*data, parts, stop_after_rounds=args.stop_after_rounds, max_wall_time_s=args.max_wall_time_s)
+            from utils.na_sfl_async_resources import close_async_resources
+            try:
+                trainer.run(*data, parts, stop_after_rounds=args.stop_after_rounds, max_wall_time_s=args.max_wall_time_s)
+            except BaseException:
+                try:
+                    close_async_resources(trainer)
+                except BaseException as cleanup_error:
+                    json_file(root / 'async_cleanup_error.json', {'error': str(cleanup_error)})
+                raise
+            else:
+                close_async_resources(trainer)
         if config['smoke_test']:
             saved = torch.load(trainer.last_checkpoint, map_location='cpu', weights_only=False)
             def finite_tree(value):
@@ -169,7 +181,7 @@ def run_na_sfl(args, comm):
             'training_scope': 'full local data' if config['max_batches_per_client'] is None else 'truncated requested training stage'}
         if config['method'] in PROTO_METHODS:
             summary['server_batchnorm'] = trainer.server.batchnorm.summary()
-        if config['method'] == SD_ONLY_METHOD:
+        if config['method'] in (SD_ONLY_METHOD, PIPELINE_SD_ONLY_METHOD):
             summary['server_batchnorm'] = {'policy': 'sd_only',
                 'running_counters': trainer.rounds[-1]['server_bn_counters'],
                 'proto_forward_calls': 0, 'global_prototype_updates': 0, 'sd_loss_weight': 1.}
@@ -177,10 +189,20 @@ def run_na_sfl(args, comm):
             from utils.na_sfl_proto_artifacts import write_proto_artifacts
             summary.update(write_proto_artifacts(root, trainer.rounds, trainer.job_records,
                 trainer.aggregation_records, config=config, initial_evaluation=trainer.initial_evaluation, render=True))
-        if config['method'] == PIPELINE_METHOD:
+        if config['method'] in PIPELINE_METHODS:
             from utils.na_sfl_pipeline_artifacts import write_pipeline_artifacts
             summary.update(write_pipeline_artifacts(root, trainer.rounds, trainer.job_records,
                 config=config, initial_evaluation=trainer.initial_evaluation, render=True))
+        from utils.na_sfl_standard_plots import render_standard_four
+        plot_jobs = trainer.job_records
+        plot_label = root.parent.name
+        if config['network'] is None:
+            # In-process runs have an admission timestamp, without a TCP receipt.
+            plot_jobs = [{**job, 'sd_receive_complete_s': job.get('sd_receive_complete_s', job['enqueue_s'])}
+                         for job in plot_jobs]
+            plot_label += ' (in-process queue arrivals)'
+        summary['standard_plots'] = render_standard_four(root, trainer.rounds, plot_jobs,
+            slow_client_ids=config['slow_client_ids'], method_label=plot_label)
         json_file(root / 'summary.json', summary)
         json_file(root / 'status.json', {'status': summary['status'], 'completed': summary['completed'], 'completed_segment': True})
         seal_manifest(root, sources, kind='na_sfl_live_async_convergence')

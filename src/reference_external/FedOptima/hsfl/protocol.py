@@ -181,6 +181,7 @@ class FrozenServerComm(OneToManyCommunicator):
         self.receive_queue = queue.Queue()
         self.receiver_errors = []
         self.on_receiver_error = None
+        self.on_train_received = None
 
     def send(self, message, client_index):
         message.content = freeze_payload(message.content)
@@ -194,6 +195,8 @@ class FrozenServerComm(OneToManyCommunicator):
                     message = Message(from_socket=self.sockets[cid],
                                       time_difference=self.time_differences[cid])
                     message.origin = cid
+                    if message.msg_type == 'train' and self.on_train_received is not None:
+                        self.on_train_received(cid, int(message.content[0].shape[0]))
                     self.receive_queue.put(message)
                     if message.close_comm:
                         closed = True
@@ -221,6 +224,8 @@ class StoppableScheduler(TaskScheduler):
         self.selected_samples = [0] * self.client_num
         self.received_jobs = [0] * self.client_num
         self.peak_buffered_samples = 0
+        self.trace_callback = None
+        self.trace_selected_index = 0
 
     def put_data(self, message_type, message=None):
         # Evaluation is globally triggered by completed visits, not asynchronous
@@ -232,9 +237,20 @@ class StoppableScheduler(TaskScheduler):
                 self.received_samples[message.origin] += int(message.content[0].shape[0])
                 self.received_jobs[message.origin] += 1
             super().put_data(message_type, message)
+            if message_type == 'train' and self.trace_callback is not None:
+                self.trace_callback('scheduler_admit', client_id=int(message.origin), samples=int(message.content[0].shape[0]), buffered_samples_by_client=[0 if x is None else int(x.shape[0]) for x in self.client_act_queues], buffered_samples=sum(int(x.shape[0]) for x in self.client_act_queues if x is not None))
             if message_type == 'train':
                 self.peak_buffered_samples = max(self.peak_buffered_samples,
                     sum(int(x.shape[0]) for x in self.client_act_queues if x is not None))
+
+    def get_data(self, batch_size):
+        with self.lock:
+            kind, content = super().get_data(batch_size)
+            if kind == 'train':
+                self.trace_selected_index += 1
+                if self.trace_callback is not None:
+                    self.trace_callback('scheduler_select', service_id=self.trace_selected_index, samples=sum(int(n) for n,cid in content[2]), origins=[dict(samples=int(n), client_id=int(cid)) for n,cid in content[2]], buffered_samples_by_client=[0 if x is None else int(x.shape[0]) for x in self.client_act_queues], buffered_samples=sum(int(x.shape[0]) for x in self.client_act_queues if x is not None))
+            return kind, content
 
     def get(self):
         while True:

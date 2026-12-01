@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "explicit_selection_required": true,
+  "environments": {
+    "network_heterogeneity": {
+      "display_name": "네트워크 이질성 실험환경",
+      "config": "configs/experiment_environment.json",
+      "original_profile_id": "heterogeneous_ul15_20_dl80_100_v1",
+      "config_sha256": "327da70d50dbd51aa1cecc8881ec752330f1a2ab995eeb604e646b97a144d30a",
+      "description": "2026-11-14 VGG5/cut2, 100 clients, Dirichlet alpha=0.1; 80 normal and 20 slow links",
+      "existing_runs_keep_frozen_inputs": true
+    },
+    "pipesfl_reference": {
+      "display_name": "PipeSFL 기준 실험환경",
+      "config": "configs/pipesfl_environment.json",
+      "description": "Paper ResNet50/CIFAR100, 4/8/16/64 clients, B32, Table III lag groups; user-selected virtual FLOPs/FLOPS substitute",
+      "entrypoint": "results/20261114_pipesfl_environment/source/run_exp_main.py",
+      "exact_paper_hardware_or_absolute_timing_reproduction": false
+    }
+  }
+}

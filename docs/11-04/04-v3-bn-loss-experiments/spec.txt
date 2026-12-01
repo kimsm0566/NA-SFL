@@ -1,0 +1,232 @@
+NA-SFLv3 정확도 저하 원인 분석 — Codex 실험 명세서
+문서 버전: 1.0 / 2026-11-04
+대상 프로젝트: /home/sunmin/HSFL (실제 경로는 Codex가 확인)
+대상: NA-SFLv3 (individual FCFS, Fast 8명 + Slow 2명)
+목적: Fast Client의 Loss 비중과 Server BatchNorm 통계 혼합이 정확도 저하에 기여하는지 독립적으로 검증한다.
+절대 실행 규칙: 먼저 Fast SD:Proto = 0.8:0.2, 공통 BN으로 100라운드 실험한다. 그 실험이 기존 v3의 마지막 10라운드 평균 정확도보다 높으면, BN 실험 1·2를 0.8:0.2로 실행한다. 높지 않으면 BN 실험 1·2를 0.5:0.5로 실행한다. BN 실험을 먼저 수행하지 않는다.
+
+1. 연구 배경 및 가설
+기존 NA-SFLv3에서는 빠른 클라이언트가 원본 SD를 서버에 업로드하고, 서버가 같은 SD에서 Class Prototype을 생성한다. 서버는 SD CE Loss와 Prototype 기반 Loss를 결합한다. 느린 클라이언트는 클래스별 Prototype만 전송하고 서버에서 Prototype Gradient를 받아 Client Model을 업데이트한다. 두 경로 모두 단일 Shared Server Model을 학습시키며, 추론·테스트에는 원본 SD만 입력한다. Auxiliary Network는 사용하지 않는다.
+
+기존 v3의 Fast Job Loss는
+\[
+L_{\mathrm{proto}}=L_{\mathrm{ProtoCE}}+\beta L_{\mathrm{Align}},\quad
+L_{\mathrm{fast}}=0.5L_{\mathrm{SD}}+0.5L_{\mathrm{proto}}
+\]
+이며 Slow Job Loss는 \(L_{\mathrm{slow}}=1.0L_{\mathrm{proto}}\)다.
+
+세 가설을 확인한다.
+1. Loss 비중: 실제 추론에 쓰는 개별 SD CE의 비중을 0.8로 늘리면 정확도가 좋아질 수 있다.
+2. BN Freeze: 원본 SD와 평균 Prototype이 같은 BN Running Statistics를 갱신하는 것이 문제일 수 있다. Prototype Forward에서만 Running Statistics 업데이트를 중단하면 개선될 수 있다.
+3. Dual BN: Server Model의 가중치와 BN affine은 공유하되 SD·Proto별 Running Statistics를 분리하면 개선될 수 있다.
+위 내용은 가설이며 성능 개선을 전제하지 않는다. v4의 Pseudo-SD, GroupNorm, 추가 Alignment 설계는 이번 실험에서 제외한다.
+2. 실험 순서 및 자동 분기 조건 — 최우선
+2.1. 기존 NA-SFLv3를 기준선으로 사용
+기존 100라운드, seed=42 실험 결과(대화에서 받은 값):
+지표	기존 NA-SFLv3
+최종 정확도	57.46%
+최고 정확도	62.83%
+마지막 10라운드 Test Accuracy 평균	57.54%
+소요시간(참고)	약 3시간 16분
+
+
+- 저장소의 기존 summary.json, Round별 Accuracy CSV, Config/Source Snapshot을 열어 기준선 원본 수치를 확인한다. 57.54%는 반올림 표시값이므로 원본의 더 높은 정밀도 값이 있다면 그것을 사용한다.
+- 기준선과 새 실험의 Seed, Partition, 초기화, 네트워크 변동 Trace, GPU가 동등한지 확인한다. 비교 불가능한 차이가 있으면 동등 조건의 기준선 재실행을 우선하되 기존 결과를 덮어쓰지 않는다.
+2.2. Stage A: Loss 비중 0.8:0.2만 변경해서 100라운드 수행
+실험 이름: v3_loss_08_02_shared_bn
+- BN: 기존 v3 공통 BN 그대로.
+- Fast Client: 0.8 * L_SD + 0.2 * (L_ProtoCE + beta * L_Align).
+- Slow Client: 기존의 1.0 * (L_ProtoCE + beta * L_Align) 그대로.
+- beta, Alignment Reduction, 기타 Optimizer/Network/Prototype 처리 모두 기존 v3 그대로.
+- 100라운드 전부 완료하고 정확도를 라운드별 기록한다. 중간 최고값만 보고 조기 종료하지 않는다.
+개선 여부의 판정 기준(이번 실험에서 고정):
+\[
+M(E)=\frac{1}{10}\sum_{r=91}^{100} A_r^{(E)}
+\]
+\[
+\mathrm{improved}=\big[M(\mathrm{v3\_loss\_08\_02\_shared\_bn})>M(\mathrm{v3\_original})\big].
+\]
+- 비교 대상은 마지막 10라운드(91~100라운드) Test Accuracy의 산술평균이다.
+- **엄격한 초과(>)**만 개선으로 판정한다. 같거나 작으면 개선 아님.
+- 최고 정확도, 최종 한 라운드 정확도, Elapsed Time은 보조 지표이고 자동 분기에 사용하지 않는다.
+- 단일 Seed의 개선은 통계적으로 입증된 우월성이 아닌 후속 BN 실험의 설정 선택으로만 해석한다.
+2.3. Stage B: Stage A 결과에 따라 BN 실험 두 개 수행
+Stage A 결과	실험 1: Proto BN Freeze	실험 2: Dual BN
+개선됨	SD:Proto = 0.8:0.2	SD:Proto = 0.8:0.2
+개선되지 않음	기존 0.5:0.5	기존 0.5:0.5
+
+
+- 두 BN 실험의 Fast Loss 비율은 항상 동일해야 한다.
+- 각각 별도 초기화로 100라운드 실행한다. 다른 실험의 가중치/Optimizer/BN State를 이어받지 않는다.
+- Stage A가 실패하거나 NaN·누락 등으로 판정 불가능하면 개선 실패로 단정하지 말고 원인 해결 후 재평가한다.
+Codex용 분기 의사코드
+baseline = load_original_v3_seed42()
+loss_only = run_100_rounds(
+    name="v3_loss_08_02_shared_bn",
+    fast_sd_weight=0.8,
+    fast_proto_weight=0.2,
+    bn_policy="shared_original",
+)
+
+improved = last10_mean(loss_only) > last10_mean(baseline)
+w_sd, w_proto = (0.8, 0.2) if improved else (0.5, 0.5)
+write_decision_json(improved, w_sd, w_proto, baseline, loss_only)
+
+bn1 = run_100_rounds(
+    name="v3_bn_freeze_proto",
+    fast_sd_weight=w_sd,
+    fast_proto_weight=w_proto,
+    bn_policy="sd_train_proto_eval_bn_only",
+)
+bn2 = run_100_rounds(
+    name="v3_bn_dual",
+    fast_sd_weight=w_sd,
+    fast_proto_weight=w_proto,
+    bn_policy="dual_running_stats_shared_affine",
+)
+3. 모든 실험에 공통으로 유지해야 하는 조건
+반드시 실제 완료된 v3 Config와 Source Snapshot을 최우선 기준으로 한다. 이전 v3/v4 Codex 명세서에 기록된 기본값은 다음과 같다.
+항목	조건
+데이터셋 / 모델	CIFAR-10 / CIFAR용 ResNet-18
+Cut	cut2, Full Batch SD [128,128,16,16]
+Client 및 데이터	10명 × 3,000장, Non-IID Dirichlet alpha=0.1, 기존 Partition 재사용
+Batch/Local Epoch	B128, 마지막 B56; Client당 24 Mini-batch/Round, E1
+Seed / Round	42 / 100
+Optimizer	Adam, LR 0.001, weight decay 0.0005, 기존 일정 유지
+Fast/Slow Client	Fast 8명, Slow Client ID 0, 5
+Fast UL/DL	독립 링크 100/100 Mbps
+Slow UL/DL	독립 링크 20/50 Mbps
+RTT/loss/jitter	10 ms / 0 / 0
+변동성	완료된 v3와 같은 라운드별 ±10% 네트워크 변동 및 가능하면 동일 Trace/Seed
+서버	Shared Server Model 하나, FCFS individual, SD Concat 없음
+Fast Gradient	서버 SD Gradient
+Slow Gradient	서버 Prototype Gradient
+Auxiliary Head	사용 금지 (v3의 정의대로)
+Global Prototype	기존 v3와 동일하게 라운드 종료 시 Class Count 가중 갱신
+추론	원본 SD 기반 Client Model + Shared Server Model
+GPU	가능하면 기존 v3와 같은 Quadro RTX 5000에 새 실험을 순차 수행
+
+
+절대 임의 변경하지 않을 항목: Dataset Split/Label Histogram, Model 초기화, Cut, 네트워크 통신 프로토콜, Global Prototype 정책, Job당 Optimizer Step 수, BN 이외의 모델 구조, Seed, DataLoader/증강 설정, Batch 구성, FCFS. 가능한 경우 학습 RNG와 네트워크 Trace RNG를 분리한다.
+4. Stage A: Loss만 변경하는 구현 규칙
+Fast Job의 기존 식:
+\[
+L_{\mathrm{fast}}^{0.5}=0.5L_{\mathrm{SD}}+0.5(L_{\mathrm{ProtoCE}}+\beta L_{\mathrm{Align}})
+\]
+Fast Job의 변경 식:
+\[
+\boxed{L_{\mathrm{fast}}^{0.8}=0.8L_{\mathrm{SD}}+0.2(L_{\mathrm{ProtoCE}}+\beta L_{\mathrm{Align}})}
+\]
+Slow Job은 모든 실험에서 기존 식을 유지한다.
+\[
+L_{\mathrm{slow}}=L_{\mathrm{ProtoCE}}+\beta L_{\mathrm{Align}}
+\]
+구현시 유의사항:
+1. Fast는 SD만 업로드하며 서버가 그 SD로 Prototype을 생성한다. 전송량/프로토콜은 바꾸지 않는다.
+2. Prototype CE는 기존과 같이 클래스별 샘플 수로 가중평균한다. Alignment Loss Reduction 및 beta는 고정한다.
+3. Server Job 하나에서 합쳐진 Loss를 Backward한 후 Optimizer Step 정확히 1회 수행한다. SD와 Proto에 별도 Optimizer Step을 하면 다른 실험이 된다.
+4. L_SD, L_ProtoCE, L_Align, L_proto, 가중된 L_fast, Fast/Slow Client 구분을 로그로 남긴다.
+5. 기존 v3와 비교해 Loss 가중치만 바뀐 상태인지 확인한다.
+5. 실험 1: Prototype Forward 시 BN 통계 갱신 중단
+실험명: v3_bn_freeze_proto
+적용 Loss 가중치: Stage A 결과에 따라 결정
+서버 경로	BN Forward Mode	Running Mean/Var 갱신
+원본 SD 경로	BN train	갱신
+Prototype 경로 (Fast와 Slow 모두)	BN eval	갱신 안 함
+최종 Test (SD)	BN eval	갱신 안 함
+
+
+- BN Layer만 모드 전환하고, 처리 직후 원래 모드로 복원한다. Server Model 전체의 eval()을 강제로 적용해 Dropout 등 다른 동작까지 바꾸지 않는다.
+- Proto Forward의 BN은 원본 SD로 학습된 Running Mean/Var를 사용한다.
+- torch.no_grad() 및 torch.inference_mode()를 Prototype 학습 Forward에 적용하지 않는다. Eval BN이어도 Conv/BN affine/입력 Prototype에 Gradient가 흘러야 한다.
+- 첫 SD보다 Proto Job이 먼저 들어오면 BN 초깃값(Mean=0, Var=1)이 사용될 수 있다. 서버 작업 순서는 바꾸지 않고 로그에 기록한다.
+- Prototype Alignment Loss는 BN과 무관한 기존 특징 거리식과 가중치를 유지한다.
+필수 테스트:
+- SD Forward 시 BN num_batches_tracked 및 Running Statistics 업데이트 확인.
+- Proto Forward 시 BN running_mean, running_var, num_batches_tracked 모두 불변 확인.
+- Proto Loss Backward에서 Prototype 입력 Gradient, Server Conv/Linear 및 BN affine Gradient 존재 확인.
+- SD → Proto → SD 순서로 Forward 후 BN 상태 전환이 올바르게 복원되는지 확인.
+6. 실험 2: Dual BN — Running Statistics만 분리
+실험명: v3_bn_dual
+적용 Loss 가중치: Stage A 결과에 따라 결정 (실험 1과 반드시 동일)
+
+서버 모델의 모든 Conv/Linear/Classifier와 BN affine weight(γ), bias(β)는 공유하고, 각 BN Layer의 다음 버퍼만 두 Domain으로 관리한다.
+- running_mean_sd, running_var_sd, num_batches_tracked_sd
+- running_mean_proto, running_var_proto, num_batches_tracked_proto
+입력	적용 BN Domain	Running 통계 갱신
+Fast Client 원본 SD	SD	SD 통계만
+Fast Client 서버 계산 Prototype	Proto	Proto 통계만
+Slow Client 수신 Prototype	Proto	Proto 통계만
+모든 Client의 실제 추론/평가 SD	SD	없음
+
+
+- SD/Proto Domain의 Train Forward는 각 Domain의 해당 통계를 계산하고 누적한다.
+- BN Layer를 통째로 복제하여 Affine 파라미터까지 따로 두지 않는다. 학습 가능한 서버 BN affine은 동일 Tensor/Optimizer State로 공유한다.
+- 같은 Fast Job에서 SD와 Proto의 Forward를 모두 실행해도 합산 Loss로 한 번만 Backward 및 Step한다.
+- 각 Domain의 버퍼가 Checkpoint 저장/복원에 반드시 포함되어야 한다. 평가 전에 SD Domain을 활성화한다.
+- Global Prototype 계산 및 Alignment Loss는 기존 경로 그대로 유지한다.
+필수 테스트:
+- Proto Forward: sd Running Statistics 불변, proto만 변경.
+- SD Forward: proto Running Statistics 불변, sd만 변경.
+- 학습 가능한 BN affine 파라미터가 복제되지 않았음 검증.
+- SD/Proto 모두 Gradient 전파가 정상임을 검증.
+- eval(domain="sd")에서 SD 통계만 사용해 결과가 재현되는지 검증.
+- 저장/재시작 후 양쪽 Domain Running Statistics와 실제 SD Test 출력이 동일한지 검증.
+7. 결과 판정 및 비교 원칙
+실험 구성:
+순서	이름	BN	Fast SD:Proto	실행 조건
+기준선	v3_original	기존 공통 BN	0.5:0.5	기존 100R 결과 활용
+1	v3_loss_08_02_shared_bn	기존 공통 BN	0.8:0.2	무조건 먼저 실행
+2	v3_bn_freeze_proto	Proto 통계 갱신 중단	0.8:0.2 또는 0.5:0.5	1번 완료 후 조건부
+3	v3_bn_dual	SD/Proto 통계 분리	2번과 동일	1번 완료 후 조건부
+
+
+성능 비교의 공정성을 위해:
+- Loss 변경 효과는 v3_original vs v3_loss_08_02_shared_bn으로 평가한다.
+- BN 효과는 같은 Loss 비율을 가진 공통 BN 기준선과 비교한다.
+  - Stage A 개선이면 BN1/2와 v3_loss_08_02_shared_bn을 비교한다.
+  - Stage A 개선 아니면 BN1/2와 v3_original을 비교한다.
+- last10_mean은 Round 91~100의 원시 Test Accuracy 10개의 평균으로 계산한다. Round 인덱스가 0-base인지 1-base인지 확인한다.
+- 70% Target Accuracy까지의 TTA는 부가 지표다. 목표에 못 도달하면 N/A로 처리하며 100R 경과시간을 TTA라고 부르지 않는다.
+- 단일 Seed 결과는 원인 규명용 초기 결과이며, 일반화/통계적 우월성으로 해석하지 않는다.
+최종 보고 표 최소 항목:
+실험	Fast Loss	BN	최종 정확도	최고 정확도	마지막 10R 평균	기준선 대비 변화(%p)	70% 도달 여부	총 시간
+
+
+추가 기록: seed, network_trace_id, GPU, Server Update 수, SD/Proto BN Forward/Running 업데이트 수, 실제 Model 평가 Domain, Client/Server Loss 항, Config Diff, 재현성 테스트 결과.
+8. 생성할 결과 파일과 분기 기록
+기존 결과는 삭제/덮어쓰기 금지. 새 전용 폴더를 만든다.
+src/results/na_sfl_network/v3_bn_loss_conditional_seed42_20261104/
+  baseline_reference.json
+  stage_a_loss_08_02/
+  decision.json
+  stage_b_bn_freeze_proto/
+  stage_b_bn_dual/
+  comparison.csv
+  accuracy_by_round.png
+  accuracy_by_elapsed.png
+  README.md
+decision.json에 반드시 다음 정보를 실제 숫자·Boolean으로 저장한다.
+{
+  "decision_metric": "mean(test_accuracy_rounds_91_to_100)",
+  "baseline_last10_mean": 57.54,
+  "loss_08_02_last10_mean": null,
+  "improved": null,
+  "selected_fast_sd_weight": null,
+  "selected_fast_proto_weight": null,
+  "gate_condition": "loss_08_02_last10_mean > baseline_last10_mean"
+}
+위는 스키마 예시일 뿐이며 null은 학습 완료 후 실제 결과로 채운다. baseline_last10_mean은 원본 JSON의 정확한 값으로 대체한다.
+
+Round별 Test Accuracy CSV, Train/Test Loss, Round Time/Elapsed, Source Snapshot, 실행 Command, Checkpoint를 보존한다. 두 BN 실험에서 BN Domain별 통계와 Update Counter도 저장한다.
+9. Codex 실행 절차 및 완료 조건
+1. 기존 na_sfl_v3 학습 코드를 분석하고 실제 Config/체크포인트/CSV·GPU·네트워크 Trace를 확인한다.
+2. fast_sd_weight, fast_proto_weight, bn_policy를 Config로 제어하도록 만든다. 기본 v3 동작은 0.5/0.5 공통 BN으로 보존한다.
+3. 수식과 Gradient 경로, BN 버퍼 동작, Eval/Checkpoint에 대한 단위 테스트를 수행한다.
+4. 짧은 Smoke Test로 모든 실행 경로가 정상인지 확인한다. Smoke 결과를 100R 본 실험과 혼동하지 않는다.
+5. Stage A 100R 실행 완료 후 마지막 10R 평균을 기존 v3와 비교하고 decision.json 저장.
+6. 결정된 동일한 Fast Loss 비율로 BN 실험 1, 2 각각 100R 수행.
+7. 동일 Loss에서의 BN 개선을 분리한 비교표와 Accuracy vs Round / Elapsed 그래프를 생성한다.
+8. 실험 결과와 코드 변경 사항, 모델 업데이트 횟수, BN Running Statistics 작동 확인, 조건 불일치 및 실패 사항을 보고한다.
+금지 사항: GroupNorm 도입, v4 Pseudo-SD 혼입, Fast/Slow Client 구성 변경, Server Concat 활성화, 임의적인 Loss/Optimizer/Beta Sweep, 실험 도중 성능을 보고 조건 임의 변경, 기존 로그·체크포인트 덮어쓰기.
+Codex 최종 요약 지시: 0.8 SD + 0.2 Proto / 공통 BN을 먼저 100R 학습한다. 마지막 10R 평균이 기존 v3보다 높으면 두 BN 실험 모두 0.8/0.2로, 그렇지 않으면 모두 0.5/0.5로 100R 학습한다. BN 실험은 SD 기준 평가를 유지하고, 모든 결과와 분기 근거를 저장한다.

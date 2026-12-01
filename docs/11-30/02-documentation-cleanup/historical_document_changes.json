@@ -1,0 +1,1402 @@
+[
+  {
+    "path": "docs/09-13/01-docker/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-13/01-docker/README.md",
+    "before_sha256": "e07bdd63459c50e46cbbce9c810d1f88729f34c22c07cc7e4ca45cee283b54d7",
+    "after_sha256": "f56bc54432a47f5ed3c8a421fc28aab9dc32bbde71158ac36733e395e7daf825",
+    "dead_links": 10,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-13/05-src-analysis/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-13/05-src-analysis/README.md",
+    "before_sha256": "53767e360645701bfa27ec3dc6b08caad1d1954ff88f02386913fe0deaad161f",
+    "after_sha256": "7ef9b168ec58cf4df6d0371a9344f20fa9fd8f629867fd5ba9f2d748a8f9b3c0",
+    "dead_links": 2,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-13/06-heterocut-pilot/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-13/06-heterocut-pilot/README.md",
+    "before_sha256": "f305324d2d2a5f9086f028de6cbd02e39b1c37d301b60be5d8e67987eda4e33c",
+    "after_sha256": "7ef349ce8512274833993b9a0f0abee26d9b215a18b1cf53ee346fd871ab02dd",
+    "dead_links": 7,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-14/04-lr-controls-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-14/04-lr-controls-results/README.md",
+    "before_sha256": "b211d2cb85cc99292d4eab79467d0e3564adea059cd83dfd58813dbcec463519",
+    "after_sha256": "74d32e0dde0b89955d1095dacd3042d6384289acd9161f863f0cfd91c47007e8",
+    "dead_links": 7,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-14/05-ready-schedule-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-14/05-ready-schedule-results/README.md",
+    "before_sha256": "b4655578afa7a0c4b14c71d8db0dd555298ca09f726ac4bcf332cfdb5f808639",
+    "after_sha256": "81b98bdad099eb2fa266b4171e098315eb1126c1ba3a11d24370fac0655b9a8f",
+    "dead_links": 10,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-14/06-tail-replay-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-14/06-tail-replay-results/README.md",
+    "before_sha256": "4026203014cac42a8dd4158e99ba10e318e0a7737e8228f9ba72d037981a5af8",
+    "after_sha256": "053f8fc7ddc048a151a3f14caf0b3d253a2f7daf2e30de6a989e6b0d1f9e6f61",
+    "dead_links": 8,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-14/07-mu-splitfed-fo-notes/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-14/07-mu-splitfed-fo-notes/README.md",
+    "before_sha256": "ce0b0090c5a64f6d8ba8a3a8f410ee014d72ace4e33fbab19ee22886935c5c12",
+    "after_sha256": "5c181f412b66bbfdd576450ab3831b92c4e98fc1dc5bb1d289e5b842883c11cd",
+    "dead_links": 1,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-15/03-vgg-pipeline-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-15/03-vgg-pipeline-results/README.md",
+    "before_sha256": "b08d0047e4797a0cd2a96eee113ef8edb748d01507665be2a7381ca82a89d006",
+    "after_sha256": "da01cd0a967c8dc9d792bb21a5b3a422d4e6c73c2dc2a9e931177c15481024b7",
+    "dead_links": 15,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-16/01-experiment-inventory/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/01-experiment-inventory/README.md",
+    "before_sha256": "4adec5e6561985eead188aab04596d079875c64ed396840219844df66f33dd84",
+    "after_sha256": "ca0d6840082d8277ca0e106c6236d6c2eeaf736b8474c289178386f69c205a22",
+    "dead_links": 35,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-16/03-research-progress/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/03-research-progress/README.md",
+    "before_sha256": "683f7145794b243fff178809e478b884077d42c93b753612b5f657cbdf79f923",
+    "after_sha256": "bcf690297b05bbb9a9b5abacb8c7c678bec5573f64fd5d5e5824b6d6bfa5538f",
+    "dead_links": 13,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-16/04-compute-transport/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/04-compute-transport/README.md",
+    "before_sha256": "554be5a506b6b4f99780d252c8ba68268549f7410d2ab45acab86cf14a0fc7bd",
+    "after_sha256": "eca4b5ce10253846e4f4048e5e688adc5566ffab42037b6497da3d7e9eaea841",
+    "dead_links": 8,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-16/08-fedfc-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/08-fedfc-results/README.md",
+    "before_sha256": "56ead1901a838798936728b04684395a14ef92fa3a27adc6e07d45b373205036",
+    "after_sha256": "70df42e07a93001ea39de4b3b05c71be3bf7150f1973062cfad355a0ffb8a136",
+    "dead_links": 9,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-16/09-granularity-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/09-granularity-results/README.md",
+    "before_sha256": "906514c421a200f7581992d405fed46e1c5f24e6cb647cbf6ff0d808bb574b38",
+    "after_sha256": "cc012489008479c71f1c2a54195ef8ddd0f70c7845942f834a181369a902cc7e",
+    "dead_links": 7,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-16/10-stage-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/10-stage-results/README.md",
+    "before_sha256": "56d4827fba74b31beb1b30d471bf58496aa745fbafaf089e6058421219411ac9",
+    "after_sha256": "1bbbdb4cc63c85f7bc7c16a19badbf5282566348dccf1c8e06e44285fe0aefa5",
+    "dead_links": 8,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-16/16-bottleneck-implementation/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/16-bottleneck-implementation/README.md",
+    "before_sha256": "c44a304f7bdc84a8bfa685cff21c9743cd8597609c04631eb7fa6a199576e7c1",
+    "after_sha256": "4a74ec00403c7ff1f7dd07d6e94911cabe4ff0a2fad9fa9cb970c3e1f3507efd",
+    "dead_links": 10,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-16/17-bottleneck-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/17-bottleneck-results/README.md",
+    "before_sha256": "8e67a767e2cbfbfdb60412cec08f32ff07fad08400f6b7ea52326c65aadd3684",
+    "after_sha256": "76c931f2559d750679e3fbbbe1720165fa23f6df2411202dba0b87f0529ec103",
+    "dead_links": 7,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-16/18-independent-requests/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/18-independent-requests/README.md",
+    "before_sha256": "450e309ffc40e431344758c8757264ccff86d0aed5901bc62f079500bbc33a3e",
+    "after_sha256": "d174cf02e2fd692c45959b9a26159e3befa0fbfcc04f9ca01b3c5205c1cbdc7c",
+    "dead_links": 12,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-16/19-independent-timing/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-16/19-independent-timing/README.md",
+    "before_sha256": "fea96808d1740d3d59fb8a752410902116941728ed72acc7462fb5f6743359b1",
+    "after_sha256": "37f9ccd73e31f8bd9d19cf8a4c229797743cb2a6a4f0436bc5904ddbf8886d79",
+    "dead_links": 8,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-17/01-microsfl-fidelity/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-17/01-microsfl-fidelity/README.md",
+    "before_sha256": "c370c9c5dd1be4c8b10a71f1c07fe5bc59eecd892ddd3318db5999cd6d741922",
+    "after_sha256": "8e471200dde06fcffa239be6782adcd05df00fe142da8f8150a46ab2bbd3012e",
+    "dead_links": 4,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-19/01-microsfl-implementation/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-19/01-microsfl-implementation/README.md",
+    "before_sha256": "ad41bb9b2969b15272346e58eb5aded8514b1054191c017ae8d61ec5d754a7c7",
+    "after_sha256": "a5164550072ab2804af56fad304c57f4bce4b131e5d811c6c71a1184f12bc418",
+    "dead_links": 15,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-19/02-image100-approx/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-19/02-image100-approx/README.md",
+    "before_sha256": "94155ab72ccf5eb6f6f50027e142237eb4a84cd887b809272c80c81292175a97",
+    "after_sha256": "c41f6dd4078cd56d025a0bcc7589ddaa76499607e0e703bb2da0f2dae5307d35",
+    "dead_links": 14,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-20/01-ten-client-launch/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-20/01-ten-client-launch/README.md",
+    "before_sha256": "c178a42de53ce7dff565e4f0c9cd257336f1c7dc01651d1fc7492c4dd111ca3b",
+    "after_sha256": "6154ecc5da6720106e785caa16fef0dac7e12bd11fbd7d8f9500bab7cc578042",
+    "dead_links": 5,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-20/02-nan-diagnosis/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-20/02-nan-diagnosis/README.md",
+    "before_sha256": "a823b38c50d6911c79428ff026af575a8fd47b83f6f89e3479c826b579d57aa5",
+    "after_sha256": "76d4274228cf9f55f9d5e614ed6535e2b1a343c62f47c5d55a49f4999721fa50",
+    "dead_links": 4,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-20/03-eight-client-b64/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-20/03-eight-client-b64/README.md",
+    "before_sha256": "db0291fa20524ccc41e9c6e27b4cc311f863b3817084701a356178dc55df58b4",
+    "after_sha256": "161dbf7b7fca06ed79930bd7c3a075a107e34d014a68dac88d7720be12adb1be",
+    "dead_links": 2,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-20/04-batch64-capacity-ladder/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-20/04-batch64-capacity-ladder/README.md",
+    "before_sha256": "897d516ad21b6b8e4927e4fb528a79a3ce6c07adbe20aac426c72075a35e6ddd",
+    "after_sha256": "c39fcae6d1480476a7ac34e51338220572fe9e33432e4db9cfab1d2aa695e26c",
+    "dead_links": 7,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-20/05-vgg11-capacity/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-20/05-vgg11-capacity/README.md",
+    "before_sha256": "dacb2c373c4cc40e1d499a1a35bfc1c7b41386b7438d2b8292c6c82e7af07feb",
+    "after_sha256": "2fbe04b5dd09d777591420a508d9ace4577fff9e938cf6ae2b0c18c2041ad5ca",
+    "dead_links": 4,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-20/06-vgg11-250round/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-20/06-vgg11-250round/README.md",
+    "before_sha256": "309077ed4c18134a7980035c5c9e0e31113a7c1a1a303026a9d304911404bdde",
+    "after_sha256": "af27f518445cbeff1f5ec1e248fd1cae5422eb1c3bff4b1f38a121e2f21eda4c",
+    "dead_links": 2,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-20/07-cifar10-lr/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-20/07-cifar10-lr/README.md",
+    "before_sha256": "f912e1fe910335dfa969565f24cb96e98bfcd8406d5017bb6f27193a49b1dbe8",
+    "after_sha256": "83a52b560ae5a933d44cf3e8a7e136a6602233e3047f75853f03447ab06e5cb6",
+    "dead_links": 11,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-20/08-microsfl-update-network-audit/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-20/08-microsfl-update-network-audit/README.md",
+    "before_sha256": "f785c486b94ef50374100fb6d24c369e17f2eac9e107e1d91fc68de4971a8821",
+    "after_sha256": "6f6f4cca15361036d1ccd5636ef793dc385d3c9a64b6cbb6fd0237c7035f19a0",
+    "dead_links": 11,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-21/01-agent-handoff/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-21/01-agent-handoff/README.md",
+    "before_sha256": "a84b3a3068024a4014e2e5595392c6afcd4604f806699ef83fe274f0b5a745bc",
+    "after_sha256": "6892f15f7fd83646286509746f4681b55be6c664543b8cb166d03c4eb5892407",
+    "dead_links": 17,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-22/01-cifar10-worker-dirichlet/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-22/01-cifar10-worker-dirichlet/README.md",
+    "before_sha256": "b2d1c563653f88d70cabd711e757b9bad8433c7f99b65c455fffdd7ff3ab0abb",
+    "after_sha256": "79c9a290f7cca28656d4a773a12fb09bfdc5baaddb8338c48cd559c86b3f8b3f",
+    "dead_links": 6,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-22/02-round-metrics/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-22/02-round-metrics/README.md",
+    "before_sha256": "fceaee363eeb99661d89716600661c6b1b8edea3630fb6cc618a64f2b69b863f",
+    "after_sha256": "576c6a4878ffc94490ea1a93ab255a4094edbefe3d10bca7b353def97635c450",
+    "dead_links": 4,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-22/03-cifar10-50round/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-22/03-cifar10-50round/README.md",
+    "before_sha256": "17cdcda1671e6938822d34664c3bc933ac8ef0dac1805ba250606058da71b8df",
+    "after_sha256": "6f09043656cd669a857c83dd14a573b37662360e96f28539a139e9e36df7181a",
+    "dead_links": 1,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-27/01-microsfl-stability/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-27/01-microsfl-stability/README.md",
+    "before_sha256": "d5b4f5bfceb00768b3e087a48c7b0da0fefb8fca0cbbdb512199293fe7b70997",
+    "after_sha256": "c92a56fc73d1a98a7e894e881ef330f91d5a20da5eaeadae9b0627761d2872ac",
+    "dead_links": 8,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-27/02-cifar10-iid-screen/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-27/02-cifar10-iid-screen/README.md",
+    "before_sha256": "164b8ca7b8ee956046a234f145538ad2b9db85f21cbfc7b862dd54f5361f0ddf",
+    "after_sha256": "df33f68f3702dd5ae7202156adfb4e1e4c4b39304dd70d013caac437c6e4abdb",
+    "dead_links": 6,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-27/03-cifar10-iid-controls/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-27/03-cifar10-iid-controls/README.md",
+    "before_sha256": "750fae0530c896faa0edef4650c09e09acc10c61c6d0dae602dff216a358c06d",
+    "after_sha256": "be48079f22fa30414ba82889827e1e4e92f97437acde240706eea62e39d041d3",
+    "dead_links": 5,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-27/04-cifar10-iid-3000-adam/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-27/04-cifar10-iid-3000-adam/README.md",
+    "before_sha256": "274af5993253223440810823e294309f6a337e33945534c365ecbf24b4c14783",
+    "after_sha256": "0822e7bfb2fcc9e0215203a4e0a66b4c05cdb3d40186ee666df2a6565dafad41",
+    "dead_links": 2,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-28/02-code-refactor/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-28/02-code-refactor/README.md",
+    "before_sha256": "07708c8ad2af848c1d2daae1ecae57ab201761e2be156d85c5714e5966f68496",
+    "after_sha256": "156a7cb20c1ff89e1b992ef28c8183f5a03078eb8037894af77e2d3928b4607f",
+    "dead_links": 7,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-30/01-dirichlet01-gates/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-30/01-dirichlet01-gates/README.md",
+    "before_sha256": "bcfc1a700c13f1e3cb3b7dd25eab4987847ef9588770485e0ba967b2fb8a5676",
+    "after_sha256": "4e844c13938f626413e8ebd79f42ecfb8779a5eab8d8cd3125092613bd3c2d1f",
+    "dead_links": 3,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-30/02-microsfl-g100/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-30/02-microsfl-g100/README.md",
+    "before_sha256": "b4d3bf1839a3ceba1bcbab10e3cd45adebd396c889f2722daa93ef6abdaadb17",
+    "after_sha256": "8f7c7fbfb71a49865abda00c9cd7839c11a52176f71c036f09c17d693b26b0e0",
+    "dead_links": 3,
+    "plan_label": false
+  },
+  {
+    "path": "docs/09-30/03-microsfl-g100-50round/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-30/03-microsfl-g100-50round/README.md",
+    "before_sha256": "17fe1c764d706d99dd7d130b478925cc253262a07fdb0092ce50dd48d719c2b2",
+    "after_sha256": "8f2945bfbaba41881b08d8d8604fc9eb8b9896f9ae9ef65c1487aa47d64e7090",
+    "dead_links": 4,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-01/01-actual-label-kl/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-01/01-actual-label-kl/README.md",
+    "before_sha256": "a7f2a3473a027896e9d0a351b39f4061216c20ec6195eedb69519f789e491bdc",
+    "after_sha256": "cd8cf80cc2379f41a4cbdc2598417ea30d7e1dafc41c83c655d44a92c03a957a",
+    "dead_links": 8,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-01/02-microsfl-actual-label-50round/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-01/02-microsfl-actual-label-50round/README.md",
+    "before_sha256": "41d3daf930e1ffd96d5d1617df2ece2d28f16e3d3db3a38966f05e011b7cf751",
+    "after_sha256": "a4e0761351b9910dd47200212e409d0682c89eabe7b81c08176263894ede5fd9",
+    "dead_links": 5,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-01/03-microsfl-fidelity-audit/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-01/03-microsfl-fidelity-audit/README.md",
+    "before_sha256": "2e626a52b306b4bfc460ea3725cd1449f98e7a36a7f83683d940ad92e1783c41",
+    "after_sha256": "d4db88e5fdd44cc731fb2bf9d8b698fffb3c427ae6cf2ce446c6f0db3ead77b8",
+    "dead_links": 11,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-02/01-image100-selection/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-02/01-image100-selection/README.md",
+    "before_sha256": "235a6b29658fa94ebe410d3bc1a0bdbb737cd64578cef9218400f4709b3fcc3d",
+    "after_sha256": "11ea7f5cef1f80c3914eee557d5ceb78af4559db718bcb2b94fb246711aecee5",
+    "dead_links": 3,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-03/01-image100-vgg16/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-03/01-image100-vgg16/README.md",
+    "before_sha256": "18de58b4dcc321b82fb88250b56b6f77ea7e043358f0a8fba3716808630d5ea9",
+    "after_sha256": "b2ea195ea2be005d7d2739e6cfe008969bcd0f390305569c32250094d73e26aa",
+    "dead_links": 3,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-03/02-merge-partition/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-03/02-merge-partition/README.md",
+    "before_sha256": "6c5f982f542b2730ca818f8317375c5e92fed8fbf4f5b1b60c1ef7b6ee6801b9",
+    "after_sha256": "3864726cb8675bfd8b70c2b7387f77875927aa67ac15f5f91bafefb976c849f5",
+    "dead_links": 3,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-03/03-paper-hparams/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-03/03-paper-hparams/README.md",
+    "before_sha256": "8af7662ecea9f503bd4d9b5ca3a1979a4434b341d75e5528d2a6bb1cb4ee810f",
+    "after_sha256": "577399e5d0f5620cf0d135578fd277fd94f5b3c608522c16e9c8861ba30ede51",
+    "dead_links": 1,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-03/04-six-client-capacity/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-03/04-six-client-capacity/README.md",
+    "before_sha256": "ac21ad15c987ac975c2748ed83a50a8d3a2dc4e7cab7822dc395c4ded93f5611",
+    "after_sha256": "890d5605aeb19bd74a47b3f14dddc4686aff02f90b7c92b25b85227ce88aa762",
+    "dead_links": 3,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-03/05-six-client-50round/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-03/05-six-client-50round/README.md",
+    "before_sha256": "bfb17de71bb29fef74d4dd5f0c46b347c6b0b55ecab1d280faaa3f473d8b3886",
+    "after_sha256": "23b69951cb1499b9b842e2a9e3419c0fae37ce09f3720c301d7bfe13b845ea04",
+    "dead_links": 1,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-06/01-microsfl-flow/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-06/01-microsfl-flow/README.md",
+    "before_sha256": "e06ddcf214dee9904bcb0067eaac272dbe48d7fa21694c10a62366199e7d07f9",
+    "after_sha256": "72be880da338c6e3dd7207d3fbff38694eded827ff349fc3e44607d899f612f6",
+    "dead_links": 4,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-19/03-sflv2-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-19/03-sflv2-results/README.md",
+    "before_sha256": "7326b7a8a1e09dd1fa0a3d6f14925a6c518467f91e063d8bff335247d5adb29a",
+    "after_sha256": "64360fd2ef3bd9d95f3c22cb35dda78796228fcdef53897561cb2e16fefc5b28",
+    "dead_links": 36,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-19/04-sflv2-bottlenecks/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-19/04-sflv2-bottlenecks/README.md",
+    "before_sha256": "040609d916b85775c42a58fc8ecb79e976d3d0da6de463cbe31f38b8334389fb",
+    "after_sha256": "6014a439fcf7086c0c18f855e3eda6225c15db73506268106072195d74db9eaa",
+    "dead_links": 16,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-19/05-microsfl-threaded/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-19/05-microsfl-threaded/README.md",
+    "before_sha256": "b1736a04eaffc39a2cfe75a76f19fec5a960ee5a89ccab93e7dec27cee778f8b",
+    "after_sha256": "b94b6aceca6648ff91371a768c542773657e0df1effa1a7f35e187244d400e99",
+    "dead_links": 9,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-19/07-virtual-jetson-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-19/07-virtual-jetson-results/README.md",
+    "before_sha256": "2a4f6f5da97189b964963e9dd78da6028fe447082804e4ebe840065f224445e1",
+    "after_sha256": "956ab3ab8b36525da30c0911dbfe06a5f3c0ac4a790ada36db1789544ff661eb",
+    "dead_links": 26,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-19/08-xavier-client-profile/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-19/08-xavier-client-profile/README.md",
+    "before_sha256": "8e677712dd883bd9216bf71e122fb86984941d7f9d36ae541a1cf35e94356b6c",
+    "after_sha256": "8091d47cbf16276bcd8d862b0b34a0857e57aed2b85538f529859a3abf057855",
+    "dead_links": 7,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-19/09-measured-nx-sfl/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-19/09-measured-nx-sfl/README.md",
+    "before_sha256": "cc55519f4fc516806f425d7b8c9b7ef36e205481dd97919ad2b9264ed3357c25",
+    "after_sha256": "c0df2c190fbdf6552ab08defdcfaeb0f570407bf1925049fa11babc1f723a719",
+    "dead_links": 20,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-19/10-nx-network-reference/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-19/10-nx-network-reference/README.md",
+    "before_sha256": "09469423feb599ef6e859299bbd2654527dabdfa8dc23d9e4f522232ded607f6",
+    "after_sha256": "6c48633914b4a9f9ee5a9794cd67f3e6d2f9a2e58245e5bc70a5cfb6ae0ccc9e",
+    "dead_links": 6,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-19/11-server-timing-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-19/11-server-timing-results/README.md",
+    "before_sha256": "5f48f2abc8de6ccbc3d1b85248d7b4ed15b84b6b387c00649073fb46e613b35d",
+    "after_sha256": "aa7f7f55fd818660cdffef5f131a5cf98bdb3b7f559d365032ddb933c651e94e",
+    "dead_links": 7,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-20/01-vit-small-memory/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-20/01-vit-small-memory/README.md",
+    "before_sha256": "44a0a7de9e30160fe95461039e6ae30fe2052ce534916e2d41c2e8f8cbdd0ecf",
+    "after_sha256": "5ce2618b637aebdc4601ed09ca66df80718f2609098f1dfba94ca23e550a0b1f",
+    "dead_links": 12,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-21/01-chatgpt-memory-report/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/01-chatgpt-memory-report/README.md",
+    "before_sha256": "adc0fa1a3634be05dfc9772c382b570d303423db257462efa6cfc47090da4e16",
+    "after_sha256": "eb67df7e3ac5ef22fc807dd2350250ebfb0266de851351db1e96140c36b03639",
+    "dead_links": 6,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-21/02-deit-baseline/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/02-deit-baseline/README.md",
+    "before_sha256": "d0d53fd2eb46df8d6c61c25d51ec7ff2c217cf10471b97770e915c071b62427f",
+    "after_sha256": "425c5b0dc32b36e3cd4264973bf826de117f3ac52ec159213e9352ceb8696552",
+    "dead_links": 9,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-21/03-deit-baseline-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/03-deit-baseline-results/README.md",
+    "before_sha256": "6b2ecaf1cc40fd15943dd09f1bb4f3eb7a933a36d53cce5e6bb2e4dc8a50da89",
+    "after_sha256": "5ce411a70b1ed0d56b3899b8d3fc65fb435ffa8216212a6de6418b60b29083ed",
+    "dead_links": 22,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-21/04-deit-noniid/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/04-deit-noniid/README.md",
+    "before_sha256": "3fbc7dffe4973891f6caf1af7171e78e0eebfe52cda644099a715acba8036a5f",
+    "after_sha256": "96dc7ba40ed40f1db9cf0e9c0e0d9efccd6f926df870cd7dcabac9942b1eac8b",
+    "dead_links": 24,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-21/05-mpi-execution-review/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/05-mpi-execution-review/README.md",
+    "before_sha256": "4132550cde05b6ef390483629f7468608d803e95fdbbcfc5405204a38b29dd2d",
+    "after_sha256": "12d4525d29cb756a4eb68324df5da896236b1a367f20998ba7d01aef806c1f5a",
+    "dead_links": 6,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-21/06-live-async/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/06-live-async/README.md",
+    "before_sha256": "cd6e58ad9115e543d64730435b2e618033362aae8b7ef0454125ed919181790e",
+    "after_sha256": "020291832050b8254ed8f5f6f593e64bf861f38ee1f1ca1bf9271492c6bc58df",
+    "dead_links": 13,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-21/07-client-count-idle/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/07-client-count-idle/README.md",
+    "before_sha256": "96dbb3b7715b518a9bca2015f49ee639bbc2abe801f59a449c1eff43de848afa",
+    "after_sha256": "b1a8f04cf687695557eccff43285e385bd95e36e01ea2b9969d93fd4a3c2818e",
+    "dead_links": 13,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-21/08-context-handoff/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/08-context-handoff/README.md",
+    "before_sha256": "9720b33e7da702bd6441fe1658e064d26a4029792531a4ff0f2f22e636a01000",
+    "after_sha256": "6263f1362be79d07634df1e4148a1f0771b1bdfd00159d3a635e984b93a23f21",
+    "dead_links": 2,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-21/10-code-context/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/10-code-context/README.md",
+    "before_sha256": "a155f1f5c502fbf7c3f6f5fa461e3d2f4ecd1fc9624666ed345fe4bd2e5dc1e6",
+    "after_sha256": "98485da66c34ea6e61f8fa03df6af9b11af71ce0c1e6b22273beda1c692d690a",
+    "dead_links": 16,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-21/12-results-context/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/12-results-context/README.md",
+    "before_sha256": "4ff2adf0c864a1c1a7e723cf54b1f30f99a85d95dcd8e6381417d3ec18cbfa95",
+    "after_sha256": "b7705a603343b37b17018709180e8be0efedd17b22f3b5e6967ca06528a43f0d",
+    "dead_links": 17,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-21/13-next-context/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-21/13-next-context/README.md",
+    "before_sha256": "5003c3e0766337775f670740daf92920aa4a5a297aa3566818939c38c1ae70b9",
+    "after_sha256": "18ed56bde537b9ea789c89c208d586363a69176c725a7e73abca3ed8dea9f71f",
+    "dead_links": 1,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-24/01-mininet-wifi/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-24/01-mininet-wifi/README.md",
+    "before_sha256": "db1090001de66b2219542758d8d1275ffaa886dabcb9837e3c305aee0325364a",
+    "after_sha256": "a02145a8a6b83c1a54ed6afc10219c683b226b9c140bbd2d63a5be0d1316c202",
+    "dead_links": 9,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-24/01-storage-policy/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-24/01-storage-policy/README.md",
+    "before_sha256": "b647d8d755845ad4b13fdccc530a33e4698ca705db2c409819c902dffa4b159f",
+    "after_sha256": "70666dceebea2b29de49139e3ecc0993aed92d065ee42c0e8e40a226aa79ecfb",
+    "dead_links": 15,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-24/02-wifi-container/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-24/02-wifi-container/README.md",
+    "before_sha256": "c0b516843e7c2f77687504eaf33d1fe82269b85631dee0589ebf7fc6172250a3",
+    "after_sha256": "67e2766073e7c9ccc835ffc28d918fe21d9a25d9768ab81448c8fa5e2ebb09e9",
+    "dead_links": 15,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-24/03-mininet-tcp/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-24/03-mininet-tcp/README.md",
+    "before_sha256": "2e041842b7aff2a54e86091951c4075e738f9f88817f608fdc1cf1290c69f444",
+    "after_sha256": "92ea01e11a93d737c141ae13ec73eba909fe288b0abf919c3a4211278ee2e962",
+    "dead_links": 16,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-26/01-wifi-sfl/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-26/01-wifi-sfl/README.md",
+    "before_sha256": "85e17ec6820bb12539c0374f94708205049ff566fcbca1daa0945de05f20f2e9",
+    "after_sha256": "4db8a9cdfa9b0d5879a48e600ba8d10c3520035f712846d5659d3c9c288ae0d5",
+    "dead_links": 22,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-26/02-mininet-wired/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-26/02-mininet-wired/README.md",
+    "before_sha256": "4af4f594118384600cf4a65d6347ee0204d2d62335913185f5dc7bf925c36a91",
+    "after_sha256": "fb309c15eb771c5634d8ac103bf0accbd96b1ada5bb576cdf1e14b0398fc85d5",
+    "dead_links": 49,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-26/03-mininet-wired-plan/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-26/03-mininet-wired-plan/README.md",
+    "before_sha256": "f9e26c4c93b19e1b7b161f50aefd7e5635a143934644c511ff105c3c2a90ca07",
+    "after_sha256": "8cdc0bfe7949d6412a5be7e50338bc77c3ae59eeb3d60fb314e7d6bdca4a7077",
+    "dead_links": 2,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-27/01-resnet18-mininet/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-27/01-resnet18-mininet/README.md",
+    "before_sha256": "a05392a02b21bcf49aeceff50359c09c67106388ebe683aeef828560a31af99d",
+    "after_sha256": "4ef77c6f60d9a5e80fa7ca11f7d8b6ebe22c1c308efc95d916a7ab419fb3570a",
+    "dead_links": 6,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-27/02-resnet-jetson-specs/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-27/02-resnet-jetson-specs/README.md",
+    "before_sha256": "f66eb3f323178bb767e897e5b20a733699e6a14ec7fc8fa6555192ed824694d7",
+    "after_sha256": "ae7a585e0c6af09c103c9a5b9508401db95de96b66facb1669c44fa74bdf6415",
+    "dead_links": 18,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-30/01-na-sfl/PLAN.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-30/01-na-sfl/PLAN.md",
+    "before_sha256": "5ed90c957fccc1998eb40bf014e021b54af4b166dd3d02bf45cc56a9aba4546c",
+    "after_sha256": "6fdc8acd931210363b2cbd7ab20c4cf6c15136e969476ce023b1a791fc2363c8",
+    "dead_links": 0,
+    "plan_label": true
+  },
+  {
+    "path": "docs/10-30/01-na-sfl/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-30/01-na-sfl/README.md",
+    "before_sha256": "473987dc3166e37d8617d8e8d8ac31c49b88a7ad427c129c206cf79a26114a01",
+    "after_sha256": "5bbcaf2a14228479464b13d7df9e019fa5a2100e51fde4b44698f6d268f8d8d9",
+    "dead_links": 7,
+    "plan_label": false
+  },
+  {
+    "path": "docs/10-31/02-na-sfl-r100/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/10-31/02-na-sfl-r100/README.md",
+    "before_sha256": "55664b608fe72088766b92c516dd4c66b8bcf2d05de72cde57c507856a446a28",
+    "after_sha256": "5f36051376fc799598f4346bd96a39bb691abcdfe9177e5bf68f34cc3f95c4c7",
+    "dead_links": 9,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-01/01-na-sfl-v2/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-01/01-na-sfl-v2/README.md",
+    "before_sha256": "940fe78fb7e4aec2091bcc0dac9b228a6e0364389445c1fe914f72e831515af1",
+    "after_sha256": "d0ad6c9eb52b34d815e48acfc7229fc892ef559f7f09ffa6a41179587c9ad78b",
+    "dead_links": 4,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-01/01-na-sfl-v2/plan.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-01/01-na-sfl-v2/plan.md",
+    "before_sha256": "e42e6bb9afab59037a828743734a367cfb6fb87ed5a5e6e29e227325711513c4",
+    "after_sha256": "0e01e2b27767ffcb55c8a863134162220ab8b7102dd7becd89cd01f541aec75d",
+    "dead_links": 0,
+    "plan_label": true
+  },
+  {
+    "path": "docs/11-01/02-na-sfl-dual-gpu/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-01/02-na-sfl-dual-gpu/README.md",
+    "before_sha256": "2e013ed1a569466c7d5c47465c6d759ac93b9e81fc77216c58064804e7545554",
+    "after_sha256": "e7951297bfc1f6b96ccfd98ee37c9cbccdbbf026735d4b77f5fa3d14c2135a93",
+    "dead_links": 5,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-01/03-round-network/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-01/03-round-network/README.md",
+    "before_sha256": "545f611a576a2682776bc6110f35c518c8c658d47b379a3514614302d1110b82",
+    "after_sha256": "09b3248d48b0c53fa088eea4dc6ee355fa1eefc956e50c1d255d603f8bddd155",
+    "dead_links": 4,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-01/04-na-sfl-v3v4/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-01/04-na-sfl-v3v4/README.md",
+    "before_sha256": "045879bf02f7f34fefea6c66a42a0acdf6d69a4794fec961c14733f68b44d0e7",
+    "after_sha256": "c4b239965df08f6cd7fc95750a052e94c3fe066a24cd0614452639c31b5469f0",
+    "dead_links": 9,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-02/01-github-release/previous-root-readme.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-02/01-github-release/previous-root-readme.md",
+    "before_sha256": "7ef19c7214c9c8b726268ef6ae25867c0e19b5550e230ff7563388bc4f5d07f1",
+    "after_sha256": "3dc41b1e10f98de53a436f398159cf8f5e0413deb40fc183ec3e8d697a79df59",
+    "dead_links": 22,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-02/01-github-release/previous-src-readme.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-02/01-github-release/previous-src-readme.md",
+    "before_sha256": "11fc75aa83a6995b653f9229c58503d1019667c0fbd4a55cc36e41de64d1f08e",
+    "after_sha256": "8564f569f486e289f82395050bb4b84b5b610536663c8f943e3747e07ce00196",
+    "dead_links": 6,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-03/01-na-sfl-v3-v4-gpu1/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-03/01-na-sfl-v3-v4-gpu1/README.md",
+    "before_sha256": "40359431a025f6566a1a1bc6eba8b9e9bd293acef1e9a265fb938692bcd1162d",
+    "after_sha256": "60266e1b134811cf4722af7ea0c7db573364db74e955fe0d671ad3b0930ea6cc",
+    "dead_links": 16,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-04/01-na-sfl-all-methods/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-04/01-na-sfl-all-methods/README.md",
+    "before_sha256": "ba646195dcc88ecad8a4af2733cc35bb779512bcdc1a5c689e509a710e5d907a",
+    "after_sha256": "d3463ec3caa14c6e4d9a0ab50fb91156f9ac71f4d371fd7284e4f1680ec6753b",
+    "dead_links": 8,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-04/02-prototype-diagnosis/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-04/02-prototype-diagnosis/README.md",
+    "before_sha256": "856bc5641fce1ba2dca0911e54be60cbe8b2a97581f8afbc2a506ed339dab62a",
+    "after_sha256": "270c59bdbdaae9a4321a20f1f8e16174ed4e0a85d5e5ec23b13c204e1d2fb692",
+    "dead_links": 2,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-04/03-protosfl-improvements/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-04/03-protosfl-improvements/README.md",
+    "before_sha256": "8d882d21ea5f0f492048a1fe5669b016558e80af48cd36026148008be0b22d10",
+    "after_sha256": "c5c3f99ec5693dcc88cb9592af692988f5d20ff7c32ea4d185f46803ad792005",
+    "dead_links": 1,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-04/04-v3-bn-loss-experiments/PLAN.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-04/04-v3-bn-loss-experiments/PLAN.md",
+    "before_sha256": "ac76e4c2bdd6ef7a7f118f1184c905faba554ed9ad90363d38e05fdcfcee7490",
+    "after_sha256": "a11f2df66d1fad6bfe4cb945fc1ab584bb0745cb80e4854eb80bc3a3f3eb0856",
+    "dead_links": 0,
+    "plan_label": true
+  },
+  {
+    "path": "docs/11-04/04-v3-bn-loss-experiments/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-04/04-v3-bn-loss-experiments/README.md",
+    "before_sha256": "0642f2cf0a9f6231ef63f18b2d6e60d82b63308f70ecc96d63cb5b11bd3308ba",
+    "after_sha256": "1b3ef3ffb2d183fba78fc50edb9cbd32d3e62bad0e0d3c6db3373f49d61fb908",
+    "dead_links": 10,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-04/05-proto-random-sd/PLAN.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-04/05-proto-random-sd/PLAN.md",
+    "before_sha256": "d0574d902ba27e4a8492c5ea47390f33c1bd818631d9953869299c088b157390",
+    "after_sha256": "f3d5177261ec6819417716c46d5ebc50bfbd0c9c7992a207a9e42ab37e7e5cc9",
+    "dead_links": 0,
+    "plan_label": true
+  },
+  {
+    "path": "docs/11-04/05-proto-random-sd/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-04/05-proto-random-sd/README.md",
+    "before_sha256": "5fcb78786c5674f33184b055ae39b6130798f68c13274509a3d1c1a083a1ccae",
+    "after_sha256": "6520555ca063e461e7ff196a50ba85d81ae4013765754490dc2b8745c1abdbc0",
+    "dead_links": 14,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-04/06-fedoptima/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-04/06-fedoptima/README.md",
+    "before_sha256": "ffda8fe9dafd12d9693da910d611600a7ea7a86aa6d00dfbcbcc4388039d4574",
+    "after_sha256": "6471d40c2eab46647bf63bd0b5912c21caddb80acd06ebde1544cdce3987d57a",
+    "dead_links": 13,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-05/01-na-sfl-v1-v5-comparison/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-05/01-na-sfl-v1-v5-comparison/README.md",
+    "before_sha256": "52989e1c63e8b547c1db84353a8fbd59418a3d6e2ef8636f7e3cdb8054550f45",
+    "after_sha256": "71562e76dced23e49a5bd60cb06eadaba2ebb999e977c606963e9163affe6503",
+    "dead_links": 14,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-05/02-fedoptima-matched/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-05/02-fedoptima-matched/README.md",
+    "before_sha256": "49c63165af086f7428fc29fccf3bc0cd91b2984a0688774ff6ccce912989d711",
+    "after_sha256": "b4493dcafcb02d6d84fad123567db2b45438294ad8600fc491ccb645563de417",
+    "dead_links": 13,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-05/02-fedoptima-matched/plan.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-05/02-fedoptima-matched/plan.md",
+    "before_sha256": "0c2ca6d311686808eca07ca5e10843869c2c1834fb6b3bf8abbb31c0b742d61c",
+    "after_sha256": "1c992fb944d6baaec706f33b5bf2bbe2dd2d30e7cb7a3b5319d851882571f4d7",
+    "dead_links": 0,
+    "plan_label": true
+  },
+  {
+    "path": "docs/11-05/03-v5-no-prototype/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-05/03-v5-no-prototype/README.md",
+    "before_sha256": "36ed68e41562b7c3b47a992ec6784e3d87abad454b69743d0c45a675d721602d",
+    "after_sha256": "ee916f4e778e13382635fd2eb0caeb0766a860a5fff22afa27e148866a3be2f2",
+    "dead_links": 9,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-05/04-v5-idle/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-05/04-v5-idle/README.md",
+    "before_sha256": "39280e3f27a42e1152120702d42ef418308bafa66b6b3b5830ab03e0c1924af0",
+    "after_sha256": "7f9b58fff2cd9187bdb2e3f6fee503b767ad2f87ee9a9aa1009600f7dbf6e521",
+    "dead_links": 11,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-05/05-na-sfl-idle/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-05/05-na-sfl-idle/README.md",
+    "before_sha256": "28481bc18dd63cef9261685b7637846afe8ea3279f55f2ab43d6b752d67d3588",
+    "after_sha256": "e8d7afb90116b462d088e708b95ac79d52e6255b8386444d045b59e97bc12c10",
+    "dead_links": 12,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-05/05-trainer-sender-pipeline-c/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-05/05-trainer-sender-pipeline-c/README.md",
+    "before_sha256": "e694451a62af34e1a090d51ac9558776f46b696cffaa5abe4e57655d8204227a",
+    "after_sha256": "563ab4b656cb75b84e55c4cc50dc8552c2fd98fdfc1455a9b79018d9b303bc2f",
+    "dead_links": 9,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-05/06-github-update/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-05/06-github-update/README.md",
+    "before_sha256": "044b6b26d25e70eac67f540548a8dc3da52f20c991341e736811bd2c42ba72b3",
+    "after_sha256": "e43b863312e4cf3d0c0fc8d3b98c2d80b39f18d1ac1f82cb25ff668154ce4cbe",
+    "dead_links": 5,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-06/01-pipeline-c-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-06/01-pipeline-c-results/README.md",
+    "before_sha256": "00a553d806f6c5c42574edfa924616aead3f7cc019b0f57400dd688d7a26525a",
+    "after_sha256": "b25fd2a5717aa1919f8586d6d9374ec256fbc5440383f09b96039ec769499797",
+    "dead_links": 9,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-06/02-all-experiments/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-06/02-all-experiments/README.md",
+    "before_sha256": "a4a5f13348c8d16b508545eaf1187a5023483ff9617edf25d08fd1c97ff6772a",
+    "after_sha256": "000dcc6955d6105ad87633264f301a7c235e99632a1d64f354ace99b7b871fc7",
+    "dead_links": 8,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-06/03-v6-queue/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-06/03-v6-queue/README.md",
+    "before_sha256": "2906163df4dcffde282a3b1c4518dc53c8943014ac5ccc8aa2f335c391625978",
+    "after_sha256": "8990c7e63289d87b464a39a4327bbf5b20c2bf9ba2088edef9cfb96106e48679",
+    "dead_links": 12,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-06/04-hasfl-flops-simulation/PLAN.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-06/04-hasfl-flops-simulation/PLAN.md",
+    "before_sha256": "7ceba94ce259c812fb0429d98d1b73d397ce9f642d82ee81bc147b02b27113dc",
+    "after_sha256": "85f810f0e25486289e8728a912a0ef7f995c384d7de2ba8060e6d1781a2a68cc",
+    "dead_links": 0,
+    "plan_label": true
+  },
+  {
+    "path": "docs/11-06/04-hasfl-flops-simulation/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-06/04-hasfl-flops-simulation/README.md",
+    "before_sha256": "71beac40d03b8996b5ffd6879e40c7986211c5ff8f9074dede075276a6f289ab",
+    "after_sha256": "f169e5041239f21da56210150afb12d8c6aef4543cda08221214e20d0a1f6da6",
+    "dead_links": 32,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-06/05-four-methods-gpu0/PLAN.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-06/05-four-methods-gpu0/PLAN.md",
+    "before_sha256": "0be3a4e3808c104febf5a354398194894b700042d7e4c97d6a3527ffab5769e7",
+    "after_sha256": "7a193a263dc570e1cf81087d3fb1684aacbb40102e24d67fbb51e31ec03fa9d1",
+    "dead_links": 0,
+    "plan_label": true
+  },
+  {
+    "path": "docs/11-06/05-four-methods-gpu0/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-06/05-four-methods-gpu0/README.md",
+    "before_sha256": "8fffd840e3302dea8ab3dd7d6b0485860575ed31b02e0f1ad49caaa38e2bc0bb",
+    "after_sha256": "c4d904e3e31951fee9c42200e5e278bbacb10317ccfdeab2995b304d687ea81d",
+    "dead_links": 11,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-07/01-na-sfl-v7/PLAN.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/01-na-sfl-v7/PLAN.md",
+    "before_sha256": "e805a459fa883e327519db8ce647389966117b1e64ecb36d61bed3b0b626d566",
+    "after_sha256": "34fb4f51aac0094997fbdd508225e1acd62fda776a525336605fd57f2d726ecb",
+    "dead_links": 1,
+    "plan_label": true
+  },
+  {
+    "path": "docs/11-07/01-na-sfl-v7/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/01-na-sfl-v7/README.md",
+    "before_sha256": "df9a705efeede6958cf17a54c4bd46f2b81d9e60e54e425d08352eb43bb2d26d",
+    "after_sha256": "8008955f30099dbb5b94cc88e0b81a53f00c8d1eca8e5554b756fd3d89de7126",
+    "dead_links": 4,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-07/02-v7-probe-gpu1/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/02-v7-probe-gpu1/README.md",
+    "before_sha256": "7c43120b8af163b5828fc7269254c85f6a56370455a64e454115e77104398e7e",
+    "after_sha256": "0567cd94fe9199af4b2ce63e7174fe66e0ea55fd435b34dff7a3f5e95ec5d2c1",
+    "dead_links": 12,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-07/03-v7-fixed-lambda/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/03-v7-fixed-lambda/README.md",
+    "before_sha256": "447bb6b7150ac0a74e58b4bedbac1cb85349122f1788ced28090cd26547ab6b7",
+    "after_sha256": "b649fcdc91ff89a189cdd74b773cccea6578ff884fd1532ce1c069a6ae3a73d6",
+    "dead_links": 6,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-07/04-v7-small-lambda-warmup/PLAN.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/04-v7-small-lambda-warmup/PLAN.md",
+    "before_sha256": "25c737b8e80c7df979f7bbd88f41f95f3bc150fd006cd25cd3571119c727e293",
+    "after_sha256": "a62420750c23bcc747c1a7fb534c6d727b18eff6ad793b7bc62cb7368321fb0d",
+    "dead_links": 0,
+    "plan_label": true
+  },
+  {
+    "path": "docs/11-07/04-v7-small-lambda-warmup/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/04-v7-small-lambda-warmup/README.md",
+    "before_sha256": "bbc4fb657645d62d212632b79d9aecb47f4f84642fe81a7ddee658db57efd163",
+    "after_sha256": "074f25e421c6928b8adf224cef597d12bf16dbaf4009948205b926c9a8fe9dc3",
+    "dead_links": 12,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-07/05-v7-gradient-conflict/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/05-v7-gradient-conflict/README.md",
+    "before_sha256": "85292177738a04d1a54c948d2c7a6e2da765d42d26b8e3bd6618347664219d1d",
+    "after_sha256": "a687faf9f8808abd0683faed282ecb54ce3434d3e63fbce71073e4490ec04309",
+    "dead_links": 7,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-07/06-v7-online-gradient/PLAN.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/06-v7-online-gradient/PLAN.md",
+    "before_sha256": "7dc7ee4b7060cd8afac7db116ad6db49858c09e00a240e6fecc259d5a08ebada",
+    "after_sha256": "c9d7b2d75277af59f24ae6f362bb000186169b93a7374ef9bb9d0f29435ff685",
+    "dead_links": 0,
+    "plan_label": true
+  },
+  {
+    "path": "docs/11-07/06-v7-online-gradient/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/06-v7-online-gradient/README.md",
+    "before_sha256": "be7039c1eb72a41f010bbbd26daa500c33c316690a2be226cbeca7d662e43afa",
+    "after_sha256": "4f289094db70bc97b0e4eac84b749a9a4896e79c6f2f75f9d248ac8044845fcd",
+    "dead_links": 12,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-07/07-v7-feature-representation/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/07-v7-feature-representation/README.md",
+    "before_sha256": "f0dd3e1fcd5df0fed69f663992ad8b1f81c83f0b6898d1eb23aec840c938685a",
+    "after_sha256": "957897b103883e75c10b8a1994b760a02ae1fff00a26946179770d24f0b54888",
+    "dead_links": 14,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-07/08-v7-server-adaptation/PLAN.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/08-v7-server-adaptation/PLAN.md",
+    "before_sha256": "b6f924ceba145dc923f028bb3f03b427847955f0fd59854d13593e5c809c6508",
+    "after_sha256": "979baeea5a64e96e3869d2111be24fdc705191ecbc6ad927c1318e0abc52fb92",
+    "dead_links": 0,
+    "plan_label": true
+  },
+  {
+    "path": "docs/11-07/08-v7-server-adaptation/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/08-v7-server-adaptation/README.md",
+    "before_sha256": "35b9841bcc57d1a5b6e52015af9a02d992b29c0a1a89a9b87580a5a46e523acd",
+    "after_sha256": "3f1e49130dbd6535d4bbbad1c98cc62a8a17508c59e0c4c1b8eb68a3d023b252",
+    "dead_links": 11,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-07/09-v6-sd10-retest/PLAN.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/09-v6-sd10-retest/PLAN.md",
+    "before_sha256": "79e5bce553ae05f89395565862f92b5c4054715922f45b18893c45d59603da24",
+    "after_sha256": "bd3ea270c559ca0bc8645eef5ab6450d75f29ed22417a188886b0790876a82d0",
+    "dead_links": 0,
+    "plan_label": true
+  },
+  {
+    "path": "docs/11-07/09-v6-sd10-retest/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/09-v6-sd10-retest/README.md",
+    "before_sha256": "530dc75451fd82256ce1480dee7ed19767c8eb6bccdec915f89e4150e7add407",
+    "after_sha256": "a854f4116db2c0c2427a16c9ca77c26f72002886b430f31130ff267d25152e6e",
+    "dead_links": 8,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-07/10-sd-ratio-optimization/PLAN.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/10-sd-ratio-optimization/PLAN.md",
+    "before_sha256": "a05017e8ee1f207882d7f49654300bd08603f1ca013ffaa5322d454ad0593b20",
+    "after_sha256": "bdcbf9916901be724655b263a6199bdf30b124206b85f4d1ec72a0b38fb0a271",
+    "dead_links": 0,
+    "plan_label": true
+  },
+  {
+    "path": "docs/11-07/10-sd-ratio-optimization/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-07/10-sd-ratio-optimization/README.md",
+    "before_sha256": "7783ec98a7243cb1ed2202c8f807eacac584d074694049486fddc5fda3635d4f",
+    "after_sha256": "3b01ab8a9a6013f50d4f9f74d0cb6434a6c4b7cbabcbb4ebc25dd44f1511d454",
+    "dead_links": 3,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-08/01-v6-ratioopt/PLAN.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/01-v6-ratioopt/PLAN.md",
+    "before_sha256": "8422e0ada9b94c0dddb78fdbb2617044d2f29189b6603f0d1c70c284c755b1a2",
+    "after_sha256": "8ec5929870a040b87535f708d0f0b9786aff9e6c8c54a7d189416741c07560da",
+    "dead_links": 0,
+    "plan_label": true
+  },
+  {
+    "path": "docs/11-08/01-v6-ratioopt/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/01-v6-ratioopt/README.md",
+    "before_sha256": "460380582f48503a3dca3d136a478a4d4c74be3808c1ede785e42c78ff483be6",
+    "after_sha256": "37be1ca349df998807789a045cb6f3812775a47e32500a49bd8d176bc8cf44c5",
+    "dead_links": 39,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-08/02-fedoptima-iid/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/02-fedoptima-iid/README.md",
+    "before_sha256": "da743d954e0b60c7b3ec8f127a24a05c9bc88f09cd03e0d350cd4079292aae78",
+    "after_sha256": "c3e1066ad4ddc5a38f46b23afd4826b9b3ecee37310fade37ef78800280a73e7",
+    "dead_links": 12,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-08/03-v6-iid/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/03-v6-iid/README.md",
+    "before_sha256": "8e62ab4e46e45f83e1030919cc946de857863c6cc83df148e86a4c36b92c5783",
+    "after_sha256": "43c1f5ff2e4886c4d95f40dd6e5cf285c7be4339b75d0d13c30eb66083729b41",
+    "dead_links": 17,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-08/04-v7-gradient-estimation/PLAN.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/04-v7-gradient-estimation/PLAN.md",
+    "before_sha256": "a4e6ab852d907e22ee9177ce72e5adaa8f8ce91986f6d2d5f8655e90993904ee",
+    "after_sha256": "5625a3c746e0e4dd36a73e892076a10ede180c4d12e8f5c31d616d8a5eca0bbf",
+    "dead_links": 0,
+    "plan_label": true
+  },
+  {
+    "path": "docs/11-08/04-v7-gradient-estimation/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/04-v7-gradient-estimation/README.md",
+    "before_sha256": "26147a162229e97e4fe329e391c1793845937f58348d6a96203145b7830f4ab1",
+    "after_sha256": "1ae6292f904f3520c9c7fd0f748169201bb56e5d0a55f40c5bcb6834d3c5d4b0",
+    "dead_links": 35,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-08/05-prototype-only/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/05-prototype-only/README.md",
+    "before_sha256": "86c2e0e6fbdbd39effd8f819b360212521c87fa31b2048c72fb9e4c892f6c1f4",
+    "after_sha256": "96e1260a05715497eee4f21f19490d76bfdb17d605588ebf6716308c5e3b3fcd",
+    "dead_links": 10,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-08/06-fedoptima-original-alpha05/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/06-fedoptima-original-alpha05/README.md",
+    "before_sha256": "e04763c1f9f4bb668181e0dba841e9bad93b283b0c51e68958b2b78daf56077e",
+    "after_sha256": "5137b4d07b910f92aff39f2599efc9075387658a393d825d7bd13e4831a1fd05",
+    "dead_links": 21,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-08/07-protosfl-loss-audit/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/07-protosfl-loss-audit/README.md",
+    "before_sha256": "e7761a9e4d14b56d4d6944e781dde175c04862a95de7374e42681b43a80942db",
+    "after_sha256": "13d633c5144a7c328d3589b45a1812ddbc300bfd56ad29e0d7be6a6e2129ba68",
+    "dead_links": 11,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-08/08-vgg5-100-clients/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-08/08-vgg5-100-clients/README.md",
+    "before_sha256": "ce7d78a967c06421343a5b01e4599305344f7b2268aeb44acf06db2b92bbee5f",
+    "after_sha256": "0942fc1f6b692ee9787b5de465a6cf187e919866e11939c15b33fc21243dd8f9",
+    "dead_links": 7,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-09/01-vgg5-100-target75/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-09/01-vgg5-100-target75/README.md",
+    "before_sha256": "b58a4aceddb021c660b9b92a85ffca663df932f6bf81f38fddc522162fca7a56",
+    "after_sha256": "20d48ca97c76215c64baa3795a2193148e0995f001d5d2f9f69fe143b77bca7c",
+    "dead_links": 4,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-10/01-vgg5-100-partial-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-10/01-vgg5-100-partial-results/README.md",
+    "before_sha256": "4da937e9dd7620c4df474912c4495270d58f4a74ea71628f55985b17e0ac32af",
+    "after_sha256": "abd933ff4521d5c101331c9dad2c9d9ff6c25c7ebfacd9b64ca4ae89a9dfa997",
+    "dead_links": 16,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-10/02-vgg5-memory-root-cause/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-10/02-vgg5-memory-root-cause/README.md",
+    "before_sha256": "2da8cf46e9fdf04412b64b861a857b6c8e88ae1de562faf5db0a5cc1c1602f93",
+    "after_sha256": "7f372af7f4e907bed1c46d96aa9f37e3f562c2be02b39a9d19e52512582c2f36",
+    "dead_links": 8,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-10/03-persistent-workers-restart/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-10/03-persistent-workers-restart/README.md",
+    "before_sha256": "7550efcec8f78261f627fdafd50d06050b1f5ee56210b70aed2b103c3caa1cd2",
+    "after_sha256": "1e376b5369706aa369c43ac8a071c41d405052f4033684f3e026011f9b896376",
+    "dead_links": 24,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-10/04-early-stopping/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-10/04-early-stopping/README.md",
+    "before_sha256": "0ee4794b4dc86cf4996778778be7f1402c06a57113d6db4e2b85035ebbca176a",
+    "after_sha256": "309b9a98188b0b66d996e7f116c1c934811731c9aef671c88ab36a353e8698d1",
+    "dead_links": 23,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-11/01-distribution-comparison/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-11/01-distribution-comparison/README.md",
+    "before_sha256": "00a8f42efcaafcc815c3c791deff91a7b6fc36382539df978f4aead2ac03453f",
+    "after_sha256": "41ecec5b85322a3000448ba913456cfcafa53b1f78ab12c93fd98d477e2bcffa",
+    "dead_links": 18,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-12/01-distribution-resume/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/01-distribution-resume/README.md",
+    "before_sha256": "a786890541e0a6d6c1e30fd77c2648a2402386d262281df68b55385ed85f6056",
+    "after_sha256": "573cc3fa32f4b616f82116c2172b4cfd4b0a242e64063bb9f9149ad0522eb586",
+    "dead_links": 13,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-12/02-algorithm-comparison/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/02-algorithm-comparison/README.md",
+    "before_sha256": "30f5492f5b4353eaf438d2374d881bae2af4ab8edc3d222280406dd21dc4c40e",
+    "after_sha256": "d8ab452d3ed89914bf79ec38e2509bc619435baac0449d9b086d9c7dff1d5826",
+    "dead_links": 12,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-12/03-timing-audit/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/03-timing-audit/README.md",
+    "before_sha256": "5c13e23bd802b61088f09415a4cf5c612aee577b142237f2993abebb25849fbc",
+    "after_sha256": "17570c2ec92d9ce0d8c91f752cc2f2611d563d8b46f5882a0811ac390056d479",
+    "dead_links": 4,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-12/04-round-queue-comparison/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/04-round-queue-comparison/README.md",
+    "before_sha256": "a9c5b6d22113285ce594fdf2a8c00f0473fba943137ebd80125954465c6a2556",
+    "after_sha256": "53e617a6014431fd03d3c151442cc515ab38916beebe2cc48532596a869848a8",
+    "dead_links": 17,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-12/04-training-fedavg-time/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/04-training-fedavg-time/README.md",
+    "before_sha256": "e44f0866cdce46dcd7facb7b4572fd9d866f56f631b789214a06bd5c1277a840",
+    "after_sha256": "0cc7da109e56e4b45ade11aadcae5fc24d9d9f53c6b67bb428a09e7e401b695f",
+    "dead_links": 14,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-12/05-fedoptima-vgg5-alignment/PLAN.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/05-fedoptima-vgg5-alignment/PLAN.md",
+    "before_sha256": "dd2fc270f0f034ea662c2608349d7d1b22c561d007374e5063948744e8bbddb2",
+    "after_sha256": "7a70141f558f500dd619de7fe89eda0eefc3656327ef4f518da6caff789fbc11",
+    "dead_links": 0,
+    "plan_label": true
+  },
+  {
+    "path": "docs/11-12/05-fedoptima-vgg5-alignment/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/05-fedoptima-vgg5-alignment/README.md",
+    "before_sha256": "9cebc4124eea14b9b92962c04569324a1c0d306f38fac0d3202780cf8411d54d",
+    "after_sha256": "7990dcf354ca1e1e17ede513ca88e30992eeee96b1c5de72325e1a95c5f56302",
+    "dead_links": 14,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-12/05-vgg5-bottleneck-audit/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/05-vgg5-bottleneck-audit/README.md",
+    "before_sha256": "da2f3ef62b39637531959896f35bf82b8c1174a2333b3ee4aff62f24623d57ea",
+    "after_sha256": "5e2b6ac117f07d18aae4d75cf4e4b7e70ecabdf5fab8132e1b859f76b403f788",
+    "dead_links": 5,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-12/06-compute-target-audit/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/06-compute-target-audit/README.md",
+    "before_sha256": "a11d1260dc759f1443beb9d2926a61c80debc3da3b8dc08f6a12e920f70f06e1",
+    "after_sha256": "0318e8ea767797e58f28fec2def4f90cbcf8c812a65ed15d96315365382c4a74",
+    "dead_links": 4,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-12/07-vgg5-iid-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/07-vgg5-iid-results/README.md",
+    "before_sha256": "3af6d5409fb5dba3418c44d8a7d247edde8ec9fb648ba2612df30019bc335a6a",
+    "after_sha256": "8cdbbd718fabdd3e20bb9c53e0bb34f95ecd628527845c79b5c982cc7329854f",
+    "dead_links": 14,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-12/08-fedoptima-paper8-rerun/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/08-fedoptima-paper8-rerun/README.md",
+    "before_sha256": "61c6defa1c51ad9499d5eed6dda8a1c9eaf68340195dc8f6e01f179280f57ace",
+    "after_sha256": "f5e2e5d3d375d36b80ae6182a4d7b02c6ef3e420f0e0705ca06f5fc0c45fcfb2",
+    "dead_links": 12,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-12/09-compute-capacity-calibration/PLAN.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/09-compute-capacity-calibration/PLAN.md",
+    "before_sha256": "687aac9d03bdef5b91287aafca679ead41aa8eeb7d61bf1166b98b6651193471",
+    "after_sha256": "ceab2d8cdd5477f23bbeee16b1a8e720df3a2a6d24cd95d8a5f443cbbd55ca21",
+    "dead_links": 0,
+    "plan_label": true
+  },
+  {
+    "path": "docs/11-12/09-compute-capacity-calibration/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-12/09-compute-capacity-calibration/README.md",
+    "before_sha256": "96b5c638663b84443d73000cd2ce16a4e01df32615a40e0d3ba8590fbaaee5b5",
+    "after_sha256": "f782b5ae78093dbc5fba1f880d53b9d82ea3dda4a7d12c78d60b75fa7db58453",
+    "dead_links": 21,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-13/01-calibrated-vgg5-training/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-13/01-calibrated-vgg5-training/README.md",
+    "before_sha256": "7bea55cec4c5254fdf797c9da665246b7fc7f408b99edf2bd53efc22d8b8f719",
+    "after_sha256": "8cc68d37fd1a659ec28650597868b82d48d53ee4bf0db64ebc7259e6f44141f5",
+    "dead_links": 2,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-14/01-calibrated-vgg5-partial-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/01-calibrated-vgg5-partial-results/README.md",
+    "before_sha256": "a7bac419a48eb20b84b55a27a9d72a4617330388c9c0ee64f0221fdb7715e997",
+    "after_sha256": "da7f4e81ab58be842a8351acb78e2a23cc662a5a137a0b291a0208f8b09bcb05",
+    "dead_links": 15,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-14/02-common-compute-acceleration/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/02-common-compute-acceleration/README.md",
+    "before_sha256": "9b5c2747864ec021086a4c89724f30e3eb3c112e49675d7a0a3f2667b6b6e5ba",
+    "after_sha256": "4b888cc79451d5b4ac0894b8addeab7fb193ba74f881f6938fe053a34b1ab0aa",
+    "dead_links": 2,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-14/03-hasfl-network-a5000-basis/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/03-hasfl-network-a5000-basis/README.md",
+    "before_sha256": "fc4c73e623040cc7a9a43bfa607dac85e4b48ca19cbc02244d5733754754d4a8",
+    "after_sha256": "bfb4881e9cc6ab0175326c02cba0aea7e913025fb1b33384bfcd48bfe66bbecd",
+    "dead_links": 1,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-14/04-a5000-server-timing/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/04-a5000-server-timing/README.md",
+    "before_sha256": "d101fa41be016551abbd79c6bc103c17d7f4a1c6b12c3cee457f6048ce8508ac",
+    "after_sha256": "c2318170da2b5a8efa6145f9ac8740286db6178fe613828c29ebf99c157f3e93",
+    "dead_links": 11,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-14/05-virtual-time-learning/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/05-virtual-time-learning/README.md",
+    "before_sha256": "edc3d3dbb2c3f08e74430931ed4627d2f09dfe939d73a38d17df915b5d84e66c",
+    "after_sha256": "2cd83402df4b56da84dcb44e842c75ca2ee4e9d49f7224f35231ce75e3c5440d",
+    "dead_links": 22,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-14/06-virtual-vgg5-main/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/06-virtual-vgg5-main/README.md",
+    "before_sha256": "9536f2626d50c2bc084cd7f5ebeda488b254bfec55282321d1597990286e92a5",
+    "after_sha256": "3d53aeeac0fa4726c2bb8e7042f9ef6a2267a55add5ae28063d2c77baa0301f7",
+    "dead_links": 14,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-14/07-v6-server-multiupdate/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/07-v6-server-multiupdate/README.md",
+    "before_sha256": "12295cdba2a73e609c9e2b40e4a9ae1791b0432f390af1d763d91c36582857cc",
+    "after_sha256": "7f6e21a47d20f057aff8c0f501d3050f4677a8b293f430e252e511ea36b37773",
+    "dead_links": 34,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-14/08-virtual-vgg5-comparison/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/08-virtual-vgg5-comparison/README.md",
+    "before_sha256": "586bc4bd27c2439d2238708f01fb34e90b615b70cbeb794e2a000c0c005633d0",
+    "after_sha256": "1ac1d5274e817424414f305f7e0a10d47772dc07a116c43c1cd740d4f91a4a88",
+    "dead_links": 25,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-14/09-network-heterogeneity-review/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/09-network-heterogeneity-review/README.md",
+    "before_sha256": "f94377a05910bf792d937fed41613e60edac43ad65a71ec9c253996076f13f87",
+    "after_sha256": "420388ff22f18160a61aad784a19c8a3e12f6b1b77c4c6b812b2c0299df2b17f",
+    "dead_links": 3,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-14/10-heterogeneous-alpha01/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/10-heterogeneous-alpha01/README.md",
+    "before_sha256": "9afe69de4835f2662c8d0b699453f0306662465c72a2a72d6a1b40b0c8cbb059",
+    "after_sha256": "cb213553f0cc9c157a954712593e234c0c3bc86cee23c9ee3fe6032f4c5666e3",
+    "dead_links": 18,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-14/11-heterogeneous-alpha01-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/11-heterogeneous-alpha01-results/README.md",
+    "before_sha256": "4b5d2e4867e94ec4dbdb465bc63b9d388a1ee17f9df3e5a9bc7093271cc87770",
+    "after_sha256": "eaf6ac6d02673c538f3ec927995a5bc07eb2ee64ae55e6cb9b7cd8d5ac23648a",
+    "dead_links": 24,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-14/12-fedoptima-five-hours/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/12-fedoptima-five-hours/README.md",
+    "before_sha256": "1342ec08443e2f3e9806f443bc366433618c7720c9c14a3807cf3ea1a60c841f",
+    "after_sha256": "fb0d4d2c38c8197533aeb2ac2705bda6385c714b5022155cb77328ffa63b5d6a",
+    "dead_links": 16,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-14/13-pipesfl-environment/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/13-pipesfl-environment/README.md",
+    "before_sha256": "02884168d13300d6d365fbe62fda961c4f411f8a1bb387d440fe3d1faec62512",
+    "after_sha256": "6a6372c7e19a88f7e30bf3c8128ce481fd584a941085122e50e495712890e3d5",
+    "dead_links": 20,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-14/14-pipesfl-v2-gpu1/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-14/14-pipesfl-v2-gpu1/README.md",
+    "before_sha256": "5baa33db8ecbb39c1c74f68f5d3a26def369eae5934e4e5307682cdbbee6d169",
+    "after_sha256": "bd47d32a16321215a0375c48e8b91c1be2854a2b1276e240cdfdda365a44723e",
+    "dead_links": 19,
+    "plan_label": false
+  },
+  {
+    "path": "docs/11-15/01-gpu-results/README.md",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/11-15/01-gpu-results/README.md",
+    "before_sha256": "d6155283c2989c63bc1af62f0799cb6ab8ec2b0815905ac463e532d229b65fe9",
+    "after_sha256": "deb6a2625026005abddc204e18356a245321e8187756434f7830c2569d9b22ac",
+    "dead_links": 9,
+    "plan_label": false
+  }
+]

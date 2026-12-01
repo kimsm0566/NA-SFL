@@ -1,0 +1,294 @@
+path,kind,lines,bytes,sha256,title
+.superpowers/sdd/03-code-refactor-plan/progress.md,stale_harness,72,15320,19089a9c1a60cb9be76f65bef80c8692a6030c4d2acea0628e17f7e4f4e581e6,SDD ledger — plan: docs/09-28/03-code-refactor-plan/README.md
+.superpowers/sdd/03-code-refactor-plan/task-1-brief.md,stale_harness,49,2184,100e9067298cae6461557245b2e10e61ad0c6849a099af2352e17c7dac7d4a7d,Task 1: Preserve the pre-refactor source and verify the execution environment
+.superpowers/sdd/03-code-refactor-plan/task-2-brief.md,stale_harness,86,3863,43a84dfafd533773e858fc0d1da46722a7936626c758560524f6513369368aeb,Task 2: Replace the option surface with two subcommands
+.superpowers/sdd/03-code-refactor-plan/task-3-brief.md,stale_harness,67,3836,c3ff920f7db4278dfd6c29774d8c0ef21019d2bc3d373c276a1903097c23d7df,Task 3: Reduce data handling to CIFAR-10 and two fixed-size partitions
+.superpowers/sdd/03-code-refactor-plan/task-4-brief.md,stale_harness,66,3715,d05436fd4287b338a1a4dadf33272158c26541f7ea763c295590e2a4f0310f20,Task 4: Implement the two five-block VGG11-BN models and split ownership
+.superpowers/sdd/03-code-refactor-plan/task-5-brief.md,stale_harness,75,3761,45559476b54a8e279658812bb90af581336bccd75a23161c7e1d3d9931ed60c8,Task 5: Build one strict metrics and artifact layer
+.superpowers/sdd/03-code-refactor-plan/task-6-brief.md,stale_harness,48,2721,e6b0ed13034609722241bd081a46ea64e3360188a09d293b7610de9cae673232,Task 6: Implement standard full-model FedAvg
+.superpowers/sdd/03-code-refactor-plan/task-7-brief.md,stale_harness,31,1621,2637d8c5d986ce0d8e445891fcc3200a599283d61b9e688f27e0fbe018ac717f,Task 7: Extract the MicroSFL-only transport
+.superpowers/sdd/03-code-refactor-plan/task-8-brief.md,stale_harness,55,3384,2e1e7ae8406af99a876ba8ebc69440e331881dc829a0f9181427e1fdae4fdabe,Task 8: Rewrite adaptive MicroSFL as a common-cut trainer
+.superpowers/sdd/cifar10-fedavg-3000/progress.md,stale_harness,23,2801,81cf31ff2d12b5f10259cffd2ae4d5c9bdf088aefdf081d4a0f6bd887df54b71,SDD ledger — plan: docs/09-27/05-cifar10-fedavg-3000/README.md
+AGENTS.md,entry,596,244626,be7f32c20df09a6b570d0629e4aaad48142c2e0f5b1ddd8263a3f943f687467b,프로젝트 작업 지침
+README.md,entry,76,5070,3cea781869298b8152aed441ce33f610381e46ee9161442b6a53cd8aadaea2ed,NA-SFL — Network-Aware Split Federated Learning
+THIRD_PARTY_NOTICES.md,spec_or_reference,31,1897,e5b1195f4c5e4b3526b9b8f869b690a5ca045c0d3c4cfdc3e434f49c334a08dc,Dependencies and research inputs
+docs/09-13/01-docker/README.md,dated_record,387,38042,e07bdd63459c50e46cbbce9c810d1f88729f34c22c07cc7e4ca45cee283b54d7,HSFL Docker 실행 환경
+docs/09-13/02-archive-guide/README.md,dated_record,11,915,fff3cc99bbc1fab2cd8ab36d5004026f0d70af6fea61d6fb510806424e4ed828,정리 전 코드 보존
+docs/09-13/03-plan-20260913-heterocut/README.md,dated_record,54,5285,87970e7cb43a50f51c44e47c957b9365ee63026e3cad4edb6e8e6f87e622f6d0,Hetero-cut SFL Implementation Plan
+docs/09-13/04-spec-20260913-heterocut/README.md,dated_record,17,3538,60de767b9874fa9697d65f71c4508e9f2d36496614878863adde4a24846047d6,Fixed hetero-cut SFL pilot
+docs/09-13/05-src-analysis/README.md,dated_record,102,12245,53767e360645701bfa27ec3dc6b08caad1d1954ff88f02386913fe0deaad161f,현재 SFL 코드 구조
+docs/09-13/06-heterocut-pilot/README.md,dated_record,110,10729,f305324d2d2a5f9086f028de6cbd02e39b1c37d301b60be5d8e67987eda4e33c,Hetero-cut SFL 첫 GPU 실험
+docs/09-13/07-novelty-scope-with-scala/README.md,dated_record,125,18240,c158f8fdb3e73e6709494360f0b47af6a720de3365af08d8d16a1ff4f4daa132,Hetero-cut SFL 학습시간 단축: SCALA를 포함한 신규성 재검토
+docs/09-13/08-research-review/README.md,dated_record,242,41949,e429c0c2c4c8eba72de3688b1d41332d839c8ef7bb6cd0ad3d1cd4c4996f3cad,서로 다른 cut layer를 사용하는 SFL의 학습 파이프라인 연구 검토
+docs/09-13/09-validation/README.md,dated_record,7,354,38f28d9933bdb4a1407ff8085df98b6bbab409d09b08e3b52f0092824fc1ed05,validation — 2026-09-13
+docs/09-13/10-archives/README.md,dated_record,6,295,2b80c4d6a16691bada0b1afbf848116e82012ed9582a7d6b63eab932b6eb413e,archives — 2026-09-13
+docs/09-14/01-lr-controls-plan/README.md,dated_record,44,4265,655d57b4babafcf1026ea0907d7ed205379eb16242a070687a1a28fa496c7307,앞단 학습률·feature 재사용 대조 계획
+docs/09-14/02-ready-schedule-plan/README.md,dated_record,31,5019,839d9e92a1b26623f65ec170629870dcc42c069f17895abec670727ccae1e9c7,Cut-ready scheduling and first-order server replay
+docs/09-14/03-tail-replay-plan/README.md,dated_record,41,4168,199bdeff4e3c57287a481a29cdd9e2f7525580f8666bc6425c8bcf40ed582427,공통 tail 반복 업데이트 검증 계획
+docs/09-14/04-lr-controls-results/README.md,dated_record,94,10419,b211d2cb85cc99292d4eab79467d0e3564adea059cd83dfd58813dbcec463519,앞단 학습률·feature 재사용 대조 결과
+docs/09-14/05-ready-schedule-results/README.md,dated_record,122,12980,b4655578afa7a0c4b14c71d8db0dd555298ca09f726ac4bcf332cfdb5f808639,Cut-ready scheduling과 MU-SplitFed 기반 FO replay 실험
+docs/09-14/06-tail-replay-results/README.md,dated_record,101,11416,4026203014cac42a8dd4158e99ba10e318e0a7737e8228f9ba72d037981a5af8,공통 tail 반복 업데이트 결과 — 2026-09-14
+docs/09-14/07-mu-splitfed-fo-notes/README.md,dated_record,61,9141,ce0b0090c5a64f6d8ba8a3a8f410ee014d72ace4e33fbab19ee22886935c5c12,MU-SplitFed의 서버 반복 업데이트를 hetero-cut FO SFL에 적용할 때
+docs/09-14/08-validation/README.md,dated_record,19,1346,02d4fe0336ca7d6eadd9d61abcec2915f0ea7b8796c1a86fbf2f753e0784f534,validation — 2026-09-14
+docs/09-14/09-archives/README.md,dated_record,7,388,b7a44b67d277d9ae899246679789aae0b32b92c3bbd5aceaf0c8629bf6ce4da3,archives — 2026-09-14
+docs/09-15/01-vgg-link-emulation-plan/README.md,dated_record,50,3251,b91fbfc4799ebccd378a5c00feb2e7f7e99b140d269bca010215df7737e4b1b1,Untitled
+docs/09-15/02-vgg-pipeline-plan/README.md,dated_record,58,3524,542ff0216d546c62ec8b553e9d0f765b8b54614249a2692bd0f6c5e5d1ad9168,Untitled
+docs/09-15/03-vgg-pipeline-results/README.md,dated_record,221,16662,b08d0047e4797a0cd2a96eee113ef8edb748d01507665be2a7381ca82a89d006,Untitled
+docs/09-15/04-heterogeneous-cut-sfl-survey-20260915/README.md,dated_record,98,16792,3625426dc4367378f8747003d17e50b8d6504ad3575ee29e646c66616feb3785,클라이언트별 cut이 다른 SFL의 학습속도 개선 연구
+docs/09-15/05-review/README.md,dated_record,117,21452,9fbe1a6ec75561627cf95d03818c8f02bbc4a64febd4b9d139f1e22472354ded,Untitled
+docs/09-15/06-validation/README.md,dated_record,7,384,7501f5d6b11c4d030269f06b4699c988f80593692a9e40832f94930fcf8b27ab,validation — 2026-09-15
+docs/09-15/07-archives/README.md,dated_record,5,218,371311ea7eb314f294262647ffa56b6a0fd6a8efa320f8a263ded41365cbeff2,archives — 2026-09-15
+docs/09-16/01-experiment-inventory/README.md,dated_record,55,5925,4adec5e6561985eead188aab04596d079875c64ed396840219844df66f33dd84,실험 결과 폴더 목록 — 2026-09-16
+docs/09-16/02-project-structure/README.md,dated_record,62,4387,964c4fef3a2c6fe74fa22f46232759d0220f6c33209c36a79f33b26ef30e6f92,프로젝트 구조 변경 — 2026-09-16
+docs/09-16/03-research-progress/README.md,dated_record,325,23576,683f7145794b243fff178809e478b884077d42c93b753612b5f657cbdf79f923,Hetero-cut SFL 학습 파이프라인 연구 중간 정리
+docs/09-16/04-compute-transport/README.md,dated_record,303,19664,554be5a506b6b4f99780d252c8ba68268549f7410d2ab45acab86cf14a0fc7bd,Hetero-cut SFL의 client 계산 batch와 전송 microbatch 분리
+docs/09-16/05-fedfc-reproduction-plan/README.md,dated_record,59,4451,8f6c699febdb6503bcb3455617e2b56724fa78e4f65a4a9973b8affce05b473d,FedFC 구현 및 실험 계획
+docs/09-16/06-granularity-plan/README.md,dated_record,72,5116,4d11345fa346f67346de589503c02fb19fb7892e9faacf99a395142787657e87,Hetero-cut 계산·통신 단위 분리 연구
+docs/09-16/07-stage-plan/README.md,dated_record,48,3630,5bccdc2dece05c775d9f1e0b8db82344a6539c631df9bba2ab7eaabb70510310,서버 구간별 계산 그룹 후속 실험 계획
+docs/09-16/08-fedfc-results/README.md,dated_record,127,8734,56ead1901a838798936728b04684395a14ef92fa3a27adc6e07d45b373205036,FedFC 구현·비교 실험 기록
+docs/09-16/09-granularity-results/README.md,dated_record,158,11862,906514c421a200f7581992d405fed46e1c5f24e6cb647cbf6ff0d808bb574b38,Hetero-cut 파이프라인의 계산·통신 단위 분리
+docs/09-16/10-stage-results/README.md,dated_record,158,10496,56d4827fba74b31beb1b30d471bf58496aa745fbafaf089e6058421219411ac9,서버 구간별 grouping·gradient 반환 순서 후속 실험
+docs/09-16/11-validation/README.md,dated_record,33,2214,5ab536b1ee43025275a3ff27dc19ea9357c95e24940c745f2448fe85ac7b57ac,validation — 2026-09-16
+docs/09-16/12-archives/README.md,dated_record,5,214,133ef1868b1e3092a231cceeaecd60a92b5f2cc96600f19e6e4c4c177885e432,archives — 2026-09-16
+docs/09-16/13-structure-migration/README.md,dated_record,3,145,f782bb02dc4202941ad3429621fb6cb0ef12164df9bfe98ffed0014eca47b2fa,이전 구조 변경 기록
+docs/09-16/14-dated-layout/README.md,dated_record,28,1946,05ba85c416fcb6833f17defc178872e044ddbe58206a6d77f0a45a9c7aef817f,날짜별 문서·src 통합 정리
+docs/09-16/15-bottleneck-plan/README.md,dated_record,388,31998,f7c8f16b28f8591a62b321cae302462f7d9136dbaade7a54f7c7562dc8b21867,Hetero-cut SFL 병목 진단과 후속 실험 설계
+docs/09-16/16-bottleneck-implementation/README.md,dated_record,200,12968,c44a304f7bdc84a8bfa685cff21c9743cd8597609c04631eb7fa6a199576e7c1,Hetero-cut SFL 병목 계측 구현
+docs/09-16/17-bottleneck-results/README.md,dated_record,202,13864,8e67a767e2cbfbfdb60412cec08f32ff07fad08400f6b7ea52326c65aadd3684,현재 계측에서 확인한 병목
+docs/09-16/18-independent-requests/README.md,dated_record,181,14694,450e309ffc40e431344758c8757264ccff86d0aed5901bc62f079500bbc33a3e,MicroSFL 독립 요청 구현과 원문 차이 점검
+docs/09-16/19-independent-timing/README.md,dated_record,265,17788,fea96808d1740d3d59fb8a752410902116941728ed72acc7462fb5f6743359b1,독립 요청 SFL의 구간별 시간 측정
+docs/09-17/01-microsfl-fidelity/README.md,dated_record,80,7748,c370c9c5dd1be4c8b10a71f1c07fe5bc59eecd892ddd3318db5999cd6d741922,MicroSFL 재현 검증을 선행하는 연구 기준
+docs/09-19/01-microsfl-implementation/README.md,dated_record,170,14285,ad41bb9b2969b15272346e58eb5aded8514b1054191c017ae8d61ec5d754a7c7,MicroSFL 원문 명세 기반 구현과 검증
+docs/09-19/02-image100-approx/README.md,dated_record,214,14186,94155ab72ccf5eb6f6f50027e142237eb4a84cd887b809272c80c81292175a97,MicroSFL IMAGE-100 근사 재현 데이터와 모델
+docs/09-20/01-ten-client-launch/README.md,dated_record,84,4599,c178a42de53ce7dff565e4f0c9cd257336f1c7dc01651d1fc7492c4dd111ca3b,MicroSFL IMAGE-100 실제 MPI client 10개 기동 결과
+docs/09-20/02-nan-diagnosis/README.md,dated_record,110,7191,a823b38c50d6911c79428ff026af575a8fd47b83f6f89e3479c826b579d57aa5,"MicroSFL client당 2,000장 설정의 NaN 발생 지점"
+docs/09-20/03-eight-client-b64/README.md,dated_record,48,2578,db0291fa20524ccc41e9c6e27b4cc311f863b3817084701a356178dc55df58b4,MicroSFL client 8개 × batch64 실행 결과
+docs/09-20/04-batch64-capacity-ladder/README.md,dated_record,76,4826,897d516ad21b6b8e4927e4fb528a79a3ce6c07adbe20aac426c72075a35e6ddd,MicroSFL batch64 client 수 용량 검사
+docs/09-20/05-vgg11-capacity/README.md,dated_record,98,5395,dacb2c373c4cc40e1d499a1a35bfc1c7b41386b7438d2b8292c6c82e7af07feb,IMAGE-100 VGG11의 MicroSFL batch64 용량 검사
+docs/09-20/06-vgg11-250round/README.md,dated_record,134,7495,309077ed4c18134a7980035c5c9e0e31113a7c1a1a303026a9d304911404bdde,0.5폭 VGG11 MicroSFL 250라운드 실행 결과
+docs/09-20/07-cifar10-lr/README.md,dated_record,151,9044,f912e1fe910335dfa969565f24cb96e98bfcd8406d5017bb6f27193a49b1dbe8,CIFAR-10 MicroSFL 학습 정체 원인 진단
+docs/09-20/08-microsfl-update-network-audit/README.md,dated_record,298,18448,f785c486b94ef50374100fb6d24c369e17f2eac9e107e1d91fc68de4971a8821,MicroSFL 갱신·네트워크 구성 재점검
+docs/09-21/01-agent-handoff/README.md,dated_record,283,25794,a84b3a3068024a4014e2e5595392c6afcd4604f806699ef83fe274f0b5a745bc,HSFL 연구 전체 인계: 대화·결정·구현·실험·다음 작업
+docs/09-21/02-migration-recovery/README.md,dated_record,99,5332,db2803ae3a0d8601318529ab7a8c6fdc9507d2eb126ca4d84fa4f52b68d36351,서버 이전 무결성 점검과 실행 환경 복구
+docs/09-22/01-cifar10-worker-dirichlet/README.md,dated_record,157,8386,b2d1c563653f88d70cabd711e757b9bad8433c7f99b65c455fffdd7ff3ab0abb,CIFAR-10 논문식 worker Dirichlet MicroSFL 10-client 실험
+docs/09-22/02-round-metrics/README.md,dated_record,117,7145,fceaee363eeb99661d89716600661c6b1b8edea3630fb6cc618a64f2b69b863f,라운드별 학습·통신·계산 지표 저장
+docs/09-22/03-cifar10-50round/README.md,dated_record,72,3582,17cdcda1671e6938822d34664c3bc933ac8ef0dac1805ba250606058da71b8df,CIFAR-10 MicroSFL 10-client 50라운드 실행
+docs/09-27/01-microsfl-stability/README.md,dated_record,163,9765,d5b4f5bfceb00768b3e087a48c7b0da0fefb8fca0cbbdb512199293fe7b70997,CIFAR-10 MicroSFL 안정성·수렴 진단
+docs/09-27/02-cifar10-iid-screen/README.md,dated_record,91,5633,164b8ca7b8ee956046a234f145538ad2b9db85f21cbfc7b862dd54f5361f0ddf,CIFAR-10 MicroSFL 10-client IID 진단
+docs/09-27/03-cifar10-iid-controls/README.md,dated_record,93,6078,750fae0530c896faa0edef4650c09e09acc10c61c6d0dae602dff216a358c06d,CIFAR-10 IID 중앙·동기식 SFL 학습 대조
+docs/09-27/04-cifar10-iid-3000-adam/README.md,dated_record,88,4889,274af5993253223440810823e294309f6a337e33945534c365ecbf24b4c14783,"CIFAR-10 IID client당3,000장 Adam 대조"
+docs/09-27/05-cifar10-fedavg-3000/README.md,dated_record,291,15532,45f765a48016df91d28bd01edf1d87b47745a3e5c793b72fdd5f814b82b5f7eb,CIFAR-10 VGG16 FedAvg Implementation Plan
+docs/09-28/01-fedavg-failure-audit/README.md,dated_record,161,10148,09452be0c2423d9eb2174d1313e8b360c3f839192c6fb3f1a97a7d53c1855760,CIFAR-10 VGG16 FedAvg 학습 실패 재점검
+docs/09-28/02-code-refactor/README.md,dated_record,450,21633,07708c8ad2af848c1d2daae1ecae57ab201761e2be156d85c5714e5966f68496,CIFAR-10 VGG11-BN FedAvg·MicroSFL 코드 단순화 설계
+docs/09-28/03-code-refactor-plan/README.md,dated_record,742,39054,b4a8c8ccdfa5744216ffaae36f4d6c2d11d73d06e92bb1a7369c71bd35b5379c,CIFAR-10 VGG11-BN FedAvg·MicroSFL Refactor Implementation Plan
+docs/09-30/01-dirichlet01-gates/README.md,dated_record,117,7735,bcfc1a700c13f1e3cb3b7dd25eab4987847ef9588770485e0ba967b2fb8a5676,CIFAR-10 class-wise Dirichlet 0.1 FedAvg·MicroSFL gate
+docs/09-30/02-microsfl-g100/README.md,dated_record,89,5459,b4d3bf1839a3ceba1bcbab10e3cd45adebd396c889f2722daa93ef6abdaadb17,CIFAR-10 MicroSFL total local iterations 100 gate
+docs/09-30/03-microsfl-g100-50round/README.md,dated_record,99,5685,17fe1c764d706d99dd7d130b478925cc253262a07fdb0092ce50dd48d719c2b2,CIFAR-10 MicroSFL G100 min1 50라운드
+docs/10-01/01-actual-label-kl/README.md,dated_record,110,6360,a7f2a3473a027896e9d0a351b39f4061216c20ec6195eedb69519f789e491bdc,MicroSFL 실제 누적 label KL gate 수정
+docs/10-01/02-microsfl-actual-label-50round/README.md,dated_record,112,6811,41d3daf930e1ffd96d5d1617df2ece2d28f16e3d3db3a38966f05e011b7cf751,MicroSFL actual-label KL G100 min1 50라운드
+docs/10-01/03-microsfl-fidelity-audit/README.md,dated_record,212,19034,2e626a52b306b4bfc460ea3725cd1449f98e7a36a7f83683d940ad92e1783c41,MicroSFL 원문 대조: 서버 시간 예측과 남은 차이
+docs/10-02/01-image100-selection/README.md,dated_record,54,3621,235a6b29658fa94ebe410d3bc1a0bdbb737cd64578cef9218400f4709b3fcc3d,Diverse ImageNet-100 선정과 다운로드 준비
+docs/10-03/01-image100-vgg16/README.md,dated_record,94,6066,18de58b4dcc321b82fb88250b56b6f77ea7e043358f0a8fba3716808630d5ea9,Diverse ImageNet-100과 MergeSFL VGG16 연결
+docs/10-03/02-merge-partition/README.md,dated_record,36,3520,6c5f982f542b2730ca818f8317375c5e92fed8fbf4f5b1b60c1ef7b6ee6801b9,MergeSFL 공개 코드 분할 경로
+docs/10-03/03-paper-hparams/README.md,dated_record,29,2108,8af7662ecea9f503bd4d9b5ca3a1979a4434b341d75e5528d2a6bb1cb4ee810f,MicroSFL VGG 하이퍼파라미터 설정
+docs/10-03/04-six-client-capacity/README.md,dated_record,19,2126,ac21ad15c987ac975c2748ed83a50a8d3a2dc4e7cab7822dc395c4ded93f5611,IMAGE-100 VGG16 6-client batch64 용량 확인
+docs/10-03/05-six-client-50round/README.md,dated_record,17,2086,bfb17de71bb29fef74d4dd5f0c46b347c6b0b55ecab1d280faaa3f473d8b3886,IMAGE-100 VGG16 6-client 50round 실행
+docs/10-04/01-sfl-survey/README.md,dated_record,155,27333,a574e759a80c8e1ba7ac8ea24bd1a057cae039da5f73e487fb486a0892a7cd2d,최근 3개년 SFL 연구 조사와 연구 방향
+docs/10-06/01-microsfl-flow/README.md,dated_record,55,5206,e06ddcf214dee9904bcb0067eaac272dbe48d7fa21694c10a62366199e7d07f9,MicroSFL 학습·통신 흐름
+docs/10-08/01-microsfl-recheck/README.md,dated_record,66,6502,e7a64e4fbeaea56dc3a6be83d4dbe2e5b22ed8d2bc3f0bc57e29cce9b1df6f3b,현재 MicroSFL 코드의 원문 재대조
+docs/10-08/02-merge-lr-decay/README.md,dated_record,31,3258,9d767af40d73d0ebac6231b3d47f8e699e81657ca78896c11d8cbfdc49382d64,MergeSFL LR decay 적용
+docs/10-08/03-gradient-carry/README.md,dated_record,46,4478,55bf38b05d09fb4dae2a7deb4ff5fb9200c5cdc8adbcaff77a6a726758a99a59,잔여 server gradient carry
+docs/10-08/04-g840-5h/README.md,dated_record,27,4072,6ee1b8ed5cd4dcb12da57d810add5dd7943ae3cc3b41360d7fc4485ce58e9f79,G840 IMAGE100 약 5시간 실행
+docs/10-08/05-max-bandwidth/README.md,dated_record,11,1597,e44fceaf688d0de550758e29a3261e72f7da945e4caa4152b378ed616e2efa21,최대 대역폭 설정
+docs/10-19/01-sflv2-design/README.md,dated_record,198,14871,05ec89a91f35560b07b35f27473df027c6143d71e2024e8599b1bac083590861,SFLV2 Sync / AsyncArrival 학습·병목 분석 설계
+docs/10-19/02-sflv2-plan/README.md,dated_record,146,12348,a1a817aa9079890e57fa5c24549113b50665e28b126c102e069317b342cf4b18,SFLV2 Profiling Framework 구현 계획
+docs/10-19/03-sflv2-results/README.md,dated_record,267,21158,7326b7a8a1e09dd1fa0a3d6f14925a6c518467f91e063d8bff335247d5adb29a,SFLV2 실제 CIFAR 단계별 실행·독립 profile
+docs/10-19/04-sflv2-bottlenecks/README.md,dated_record,404,24307,040609d916b85775c42a58fc8ecb79e976d3d0da6de463cbe31f38b8334389fb,SFLV2 요소별 시간과 Client Idle·통신 병목 분석
+docs/10-19/05-microsfl-threaded/README.md,dated_record,150,10182,b1736a04eaffc39a2cfe75a76f19fec5a960ee5a89ccab93e7dec27cee778f8b,업로드 MicroSFL GPU 연결과 IMAGE-100 실행
+docs/10-19/06-virtual-jetson-plan/README.md,dated_record,66,6013,36dce4b845b276cea0a4e49308de3ca462b47cfabef06ab2b7c2478ff032d8f5,Virtual Jetson SFLV2 구현 계획
+docs/10-19/07-virtual-jetson-results/README.md,dated_record,323,23871,2a4f6f5da97189b964963e9dd78da6028fe447082804e4ebe840065f224445e1,Virtual Jetson ViT SFLV2 구현·Profiling·검증
+docs/10-19/08-xavier-client-profile/README.md,dated_record,259,17559,8e677712dd883bd9216bf71e122fb86984941d7f9d36ae541a1cf35e94356b6c,Xavier NX 독립 ViT-Tiny Client Profiler
+docs/10-19/09-measured-nx-sfl/README.md,dated_record,398,27516,cc55519f4fc516806f425d7b8c9b7ef36e205481dd97919ad2b9264ed3357c25,Xavier NX 실측–A5000 ViT 비동기 SFL 병목 분석
+docs/10-19/10-nx-network-reference/README.md,dated_record,82,4975,09469423feb599ef6e859299bbd2654527dabdfa8dc23d9e4f522232ded607f6,Xavier NX 네트워크 참고값 갱신
+docs/10-19/11-server-timing-results/README.md,dated_record,175,10610,5f48f2abc8de6ccbc3d1b85248d7b4ed15b84b6b387c00649073fb46e613b35d,ViT-Tiny SFLV2 서버 실행시간 결과
+docs/10-19/12-fl-client-efficiency/README.md,dated_record,285,26704,681d59273cabaa88ab9ec20caeee6e201838138d4cfa1926df2bcc213d17a534,FL 클라이언트 연산과 학습 메모리 효율 연구 현황
+docs/10-20/01-vit-small-memory/README.md,dated_record,279,20350,44a0a7de9e30160fe95461039e6ae30fe2052ce534916e2d41c2e8f8cbdd0ecf,Pretrained DeiT Small SFL 메모리 검증 계획과 결과
+docs/10-21/01-chatgpt-memory-report/README.md,dated_record,218,19632,adc0fa1a3634be05dfc9772c382b570d303423db257462efa6cfc47090da4e16,ChatGPT 전달용 DeiT Small SFL 학습 메모리 검증 보고서
+docs/10-21/02-deit-baseline/README.md,dated_record,121,13130,d0d53fd2eb46df8d6c61c25d51ec7ff2c217cf10471b97770e915c071b62427f,Pretrained DeiT Small SplitFedV2 Baseline 구현과 실험
+docs/10-21/03-deit-baseline-results/README.md,dated_record,188,15080,6b2ecaf1cc40fd15943dd09f1bb4f3eb7a933a36d53cce5e6bb2e4dc8a50da89,DeiT-Small SplitFedV2 / CIFAR-100 실제 학습 보고서
+docs/10-21/04-deit-noniid/README.md,dated_record,184,16768,3fbc7dffe4973891f6caf1af7171e78e0eebfe52cda644099a715acba8036a5f,DeiT-Small Dirichlet0.1 확장과 Client/Batch 용량 검사
+docs/10-21/05-mpi-execution-review/README.md,dated_record,93,8663,4132550cde05b6ef390483629f7468608d803e95fdbbcfc5405204a38b29dd2d,현재 Client 관리 구조와 MPI 전환 검토
+docs/10-21/06-live-async/README.md,dated_record,170,16927,cd6e58ad9115e543d64730435b2e618033362aae8b7ef0454125ed919181790e,Client·Server 독립 작업자와 실시간 FCFS 실행
+docs/10-21/07-client-count-idle/README.md,dated_record,173,15803,96dbb3b7715b518a9bca2015f49ee639bbc2abe801f59a449c1eff43de848afa,동일 성능 NX Client 수에 따른 Server Idle·Queue Waiting
+docs/10-21/08-context-handoff/README.md,dated_record,53,4789,9720b33e7da702bd6441fe1658e064d26a4029792531a4ff0f2f22e636a01000,현재 프로젝트 문맥 인계
+docs/10-21/09-research-context/README.md,dated_record,61,6610,6d9484ff84ec9978015d116c2ca7cc05c37a8209101d45edb48a399c8811010c,연구 배경과 사용자 결정
+docs/10-21/10-code-context/README.md,dated_record,92,10432,a155f1f5c502fbf7c3f6f5fa461e3d2f4ecd1fc9624666ed345fe4bd2e5dc1e6,현재 코드 구조와 Client/Server 실행 흐름
+docs/10-21/11-workflow-context/README.md,dated_record,97,9626,97fa0fa8f262f2a990be04deeae1caba2d79ef70a89cc6ed549685ec5646617c,작업 방식과 실행·검증 원칙
+docs/10-21/12-results-context/README.md,dated_record,139,13084,4ff2adf0c864a1c1a7e723cf54b1f30f99a85d95dcd8e6381417d3ec18cbfa95,완료 실험과 원시 근거
+docs/10-21/13-next-context/README.md,dated_record,64,6854,5003c3e0766337775f670740daf92920aa4a5a297aa3566818939c38c1ae70b9,미완료 작업과 다음 작업의 경계
+docs/10-24/01-mininet-wifi/README.md,dated_record,125,13847,db1090001de66b2219542758d8d1275ffaa886dabcb9837e3c305aee0325364a,Mininet-WiFi 적용 준비와 기존 컨테이너 제약
+docs/10-24/01-storage-policy/README.md,dated_record,116,14221,b647d8d755845ad4b13fdccc530a33e4698ca705db2c409819c902dffa4b159f,저장공간·GPU 검사·체크포인트 관리
+docs/10-24/02-wifi-container/README.md,dated_record,106,12166,c0b516843e7c2f77687504eaf33d1fe82269b85631dee0589ebf7fc6172250a3,Mininet-WiFi 이미지 생성과 컨테이너 교체
+docs/10-24/03-mininet-tcp/README.md,dated_record,78,11248,2e041842b7aff2a54e86091951c4075e738f9f88817f608fdc1cf1290c69f444,Mininet TCP adapter — 통신·종료 관리 검증 완료
+docs/10-26/01-wifi-sfl/README.md,dated_record,146,16531,85e17ec6820bb12539c0374f94708205049ff566fcbca1daa0945de05f20f2e9,Mininet-WiFi 실제 SFL 연결·소수 배치 결과
+docs/10-26/02-mininet-wired/README.md,dated_record,224,25956,4af4f594118384600cf4a65d6347ee0204d2d62335913185f5dc7bf925c36a91,일반 Mininet 독립 100Mbps SplitFedV2 — 실제 5라운드 결과
+docs/10-26/03-mininet-wired-plan/README.md,dated_record,73,7150,f9e26c4c93b19e1b7b161f50aefd7e5635a143934644c511ff105c3c2a90ca07,Mininet Ethernet SFL Implementation Plan
+docs/10-27/01-resnet18-mininet/README.md,dated_record,65,8509,a05392a02b21bcf49aeceff50359c09c67106388ebe683aeef828560a31af99d,ResNet-18 Mininet SplitFedV2 실험
+docs/10-27/02-resnet-jetson-specs/README.md,dated_record,100,13541,f66eb3f323178bb767e897e5b20a733699e6a14ec7fc8fa6555192ed824694d7,ResNet-18 이기종 Jetson 사양 기반 시간 모델
+docs/10-30/01-na-sfl/PLAN.md,dated_record,39,4212,5ed90c957fccc1998eb40bf014e021b54af4b166dd3d02bf45cc56a9aba4546c,NA-SFLv1 live_async implementation plan
+docs/10-30/01-na-sfl/README.md,dated_record,78,10388,473987dc3166e37d8617d8e8d8ac31c49b88a7ad427c129c206cf79a26114a01,NA-SFLv1 — CIFAR10 ResNet18 live_async
+docs/10-30/01-na-sfl/progress.md,dated_record,23,4605,667bab79307a30d4a06f7590a247e8b19a31f1f5bcb951d29f4e5f172aac4be0,Execution ledger — plan: docs/10-30/01-na-sfl/PLAN.md
+docs/10-31/01-na-sfl-cleanup/README.md,dated_record,35,5030,623581468a54e6b0075bae22c45b21ba24259db551c072cd6b55132610b19d12,NA-SFL 소스 정리 — 2026-10-31
+docs/10-31/02-na-sfl-r100/README.md,dated_record,68,7101,55664b608fe72088766b92c516dd4c66b8bcf2d05de72cde57c507856a446a28,NA-SFL 11조건 × 100round — 2026-10-31
+docs/11-01/01-na-sfl-v2/README.md,dated_record,69,7434,940fe78fb7e4aec2091bcc0dac9b228a6e0364389445c1fe914f72e831515af1,NA-SFLv2 / Mininet 네 가지 비교 준비
+docs/11-01/01-na-sfl-v2/design.md,dated_record,22,3623,9792a5778685e3116d12f27e5818bded7dccac89b64fcd547a343eee9f909c51,NA-SFLv2와 Mininet 4조건 준비
+docs/11-01/01-na-sfl-v2/plan.md,dated_record,31,3850,e42e6bb9afab59037a828743734a367cfb6fb87ed5a5e6e29e227325711513c4,NA-SFLv2 Implementation Plan
+docs/11-01/02-na-sfl-dual-gpu/README.md,dated_record,48,4166,2e013ed1a569466c7d5c47465c6d759ac93b9e81fc77216c58064804e7545554,Mininet 네 조건 ×100round / 두 GPU
+docs/11-01/03-round-network/README.md,dated_record,54,6447,545f611a576a2682776bc6110f35c518c8c658d47b379a3514614302d1110b82,라운드별 네트워크 전송률 변동
+docs/11-01/04-na-sfl-v3v4/README.md,dated_record,134,19804,045879bf02f7f34fefea6c66a42a0acdf6d69a4794fec961c14733f68b44d0e7,NA-SFLv3 / v4 구현·검증 완료
+docs/11-01/04-na-sfl-v3v4/artifacts-report.md,dated_record,59,6221,d21e4bf9ea3e2c13f8e03c670e8a6bf166a526e827114fd86770bd5efd97de9b,v3/v4 결과 기록 모듈
+docs/11-01/04-na-sfl-v3v4/final-code-review.md,dated_record,15,2271,5f3c998a39407345ad19f6e96148b2689f40091e3466e10faacd770a869a89d6,독립 최종 코드 검토
+docs/11-01/04-na-sfl-v3v4/v3-math-report.md,dated_record,34,5540,b5659eec6a06bf33b03b52e0a7df5387d3c9870a99df008ba2578180b60ae903,NA-SFLv3 수학·Shared Server 확인
+docs/11-01/04-na-sfl-v3v4/v4-math-report.md,dated_record,37,7318,d4b6820c7efcef18195a309765f8b4f5d0628a710269b80fe2ced0999a86b4cc,NA-SFLv4 Residual / Pseudo-SD 수학 검사
+docs/11-02/01-github-release/README.md,dated_record,36,4450,02f7328aa19c7d1874566932442c0326a10a13a5ba32a74e2fa96d8d7ea202eb,NA-SFL 공개 저장소와 다른 서버의 환경 재현
+docs/11-02/01-github-release/previous-root-readme.md,dated_record,102,6823,7ef19c7214c9c8b726268ef6ae25867c0e19b5550e230ff7563388bc4f5d07f1,Hetero-cut SFL 연구
+docs/11-02/01-github-release/previous-src-readme.md,dated_record,88,8020,11fc75aa83a6995b653f9229c58503d1019667c0fbd4a55cc36e41de64d1f08e,NA-SFLv1 / v2 / v3 / v4
+docs/11-02/02-portable-setup/README.md,dated_record,186,12946,31d23c8a8220a93cd762f88eb1dd28ffa61ab9d67e064d201652a03537936bab,새 서버에서 환경 재현하기
+docs/11-02/03-experiments/README.md,dated_record,87,8499,bfb5b27b5d7200c7d801ec14d23bd27b191200ee00bf0cb3ccb3e87365ec003f,실행 방법과 실험 설정
+docs/11-02/04-architecture/README.md,dated_record,66,6793,32087454cc8923809e797e039a02f257f3249590ee7c5df5c7d0f1617f9847ec,코드 구조와 gradient 흐름
+docs/11-02/05-reproducibility/README.md,dated_record,42,4678,3ca20beff8baa10ef687521467996f77d35e8ba600cd2dacd41e3fc870c69a8c,실제 검증과 재현 범위
+docs/11-03/01-na-sfl-v3-v4-gpu1/README.md,dated_record,81,8691,40359431a025f6566a1a1bc6eba8b9e9bd293acef1e9a265fb938692bcd1162d,NA-SFLv3 → v4 / GPU1 / 각 100round
+docs/11-04/01-na-sfl-all-methods/README.md,dated_record,70,7154,ba646195dcc88ecad8a4af2733cc35bb779512bcdc1a5c689e509a710e5d907a,SplitFedV2 계열과 NA-SFLv1–v4 / 완료된100round 결과 비교
+docs/11-04/02-prototype-diagnosis/README.md,dated_record,45,6454,856bc5641fce1ba2dca0911e54be60cbe8b2a97581f8afbc2a506ed339dab62a,v3/v4 정확도 저하: 확인된 동작과 원인 후보
+docs/11-04/03-protosfl-improvements/README.md,dated_record,28,4622,8d882d21ea5f0f492048a1fe5669b016558e80af48cd36026148008be0b22d10,ProtoSFL 논문 대조와 프레임워크 개선 방향
+docs/11-04/04-v3-bn-loss-experiments/PLAN.md,dated_record,35,4463,ac76e4c2bdd6ef7a7f118f1184c905faba554ed9ad90363d38e05fdcfcee7490,v3 Loss/BN 조건부 실험 구현 계획
+docs/11-04/04-v3-bn-loss-experiments/README.md,dated_record,97,11757,0642f2cf0a9f6231ef63f18b2d6e60d82b63308f70ecc96d63cb5b11bd3308ba,NA-SFLv3 조건부 Loss / BN 실험
+docs/11-04/05-proto-random-sd/PLAN.md,dated_record,33,5507,d0574d902ba27e4a8492c5ea47390f33c1bd818631d9953869299c088b157390,Prototype + Random SD 10% 구현·실행 계획
+docs/11-04/05-proto-random-sd/README.md,dated_record,98,13135,5fcb78786c5674f33184b055ae39b6130798f68c13274509a3d1c1a083a1ccae,NA-SFLv5 — Prototype + Random SD10% Hybrid
+docs/11-04/06-fedoptima/README.md,dated_record,66,8619,ffda8fe9dafd12d9693da910d611600a7ea7a86aa6d00dfbcbcc4388039d4574,FedOptima 원본 실행과 baseline 코드 조사
+docs/11-05/01-na-sfl-v1-v5-comparison/README.md,dated_record,55,5495,52989e1c63e8b547c1db84353a8fbd59418a3d6e2ef8636f7e3cdb8054550f45,SplitFedV2와 NA-SFLv1~v5 비교 그래프
+docs/11-05/02-fedoptima-matched/README.md,dated_record,81,13809,49c63165af086f7428fc29fccf3bc0cd91b2984a0688774ff6ccce912989d711,FedOptima 환경 일치 실험
+docs/11-05/02-fedoptima-matched/control_report.md,dated_record,35,4650,89470b2af3471f58720c777392adeb3bb7db7310e7260bbc8bad1a302c74527c,FedOptima stopping/accounting policy
+docs/11-05/02-fedoptima-matched/model_data_report.md,dated_record,27,4543,827161a43c9ea00bb36c344f2defed3d3568dec9ac0159759f78b2980a16f6f2,FedOptima model/data adapter
+docs/11-05/02-fedoptima-matched/network_report.md,dated_record,41,5098,255877e7a1e82b5ab6fe6af13ea741a8bc072791576152c7630f59c42d285e31,FedOptima streaming network adapter
+docs/11-05/02-fedoptima-matched/plan.md,dated_record,59,5556,0c2ca6d311686808eca07ca5e10843869c2c1834fb6b3bf8abbb31c0b742d61c,FedOptima Matched Environment Implementation Plan
+docs/11-05/02-fedoptima-matched/runtime_review.md,dated_record,47,8756,ad6bb016e5c346969f5d095ee4060d3153eacc749fa1b5ac09d1f767838c66e1,Independent runtime review — initial prelaunch implementation
+docs/11-05/03-v5-no-prototype/README.md,dated_record,146,9775,36ed68e41562b7c3b47a992ec6784e3d87abad454b69743d0c45a675d721602d,v5 Prototype 제거 비교 실험
+docs/11-05/04-v5-idle/README.md,dated_record,98,6120,39280e3f27a42e1152120702d42ef418308bafa66b6b3b5830ab03e0c1924af0,NA-SFLv5 Client·Server idle 분석
+docs/11-05/05-na-sfl-idle/README.md,dated_record,88,8650,28481bc18dd63cef9261685b7637846afe8ea3279f55f2ab43d6b752d67d3588,NA-SFLv1~v5 라운드별 idle·시간 비교
+docs/11-05/05-trainer-sender-pipeline-c/README.md,dated_record,237,17620,e694451a62af34e1a090d51ac9558776f46b696cffaa5abe4e57655d8204227a,Trainer–Sender 2 in-flight Pipeline — C only
+docs/11-05/06-github-update/README.md,dated_record,66,5768,044b6b26d25e70eac67f540548a8dc3da52f20c991341e736811bd2c42ba72b3,NA-SFL GitHub 최신 소스·연구 결과 배포
+docs/11-06/01-pipeline-c-results/README.md,dated_record,121,7493,00a553d806f6c5c42574edfa924616aead3f7cc019b0f57400dd688d7a26525a,v5 대비 Trainer–Sender Pipeline C 완료 결과
+docs/11-06/02-all-experiments/README.md,dated_record,125,8756,a4a5f13348c8d16b508545eaf1187a5023483ff9617edf25d08fd1c97ff6772a,현재까지의 NA-SFL 완료 실험 통합 비교
+docs/11-06/03-v6-queue/README.md,dated_record,138,9195,2906163df4dcffde282a3b1c4518dc53c8943014ac5ccc8aa2f335c391625978,NA-SFLv5.5/v6 명칭과 v6 서버 큐·라운드 흐름
+docs/11-06/04-hasfl-flops-simulation/PLAN.md,dated_record,103,12473,7ceba94ce259c812fb0429d98d1b73d397ce9f642d82ee81bc147b02b27113dc,HASFL FLOPs/FLOPS Timing Simulation Implementation Plan
+docs/11-06/04-hasfl-flops-simulation/README.md,dated_record,193,20311,71beac40d03b8996b5ffd6879e40c7986211c5ff8f9074dede075276a6f289ab,HASFL 기반 FLOPs/FLOPS 시간 시뮬레이션 — 구현·검증 보고서
+docs/11-06/05-four-methods-gpu0/PLAN.md,dated_record,65,7833,0be3a4e3808c104febf5a354398194894b700042d7e4c97d6a3527ffab5769e7,Four methods on GPU0 under FLOPs/FLOPS timing Implementation Plan
+docs/11-06/05-four-methods-gpu0/README.md,dated_record,84,9338,8fffd840e3302dea8ab3dd7d6b0485860575ed31b02e0f1ad49caaa38e2bc0bb,GPU0 네 방법 재학습 — FLOPs/FLOPS + 변동 링크
+docs/11-07/01-na-sfl-v7/PLAN.md,dated_record,37,5556,e805a459fa883e327519db8ce647389966117b1e64ecb36d61bed3b0b626d566,NA-SFLv7 Implementation Plan
+docs/11-07/01-na-sfl-v7/README.md,dated_record,92,10567,df9a705efeede6958cf17a54c4bd46f2b81d9e60e54e425d08352eb43bb2d26d,NA-SFLv7 구현 준비
+docs/11-07/02-v7-probe-gpu1/README.md,dated_record,69,7200,7c43120b8af163b5828fc7269254c85f6a56370455a64e454115e77104398e7e,NA-SFLv7 GPU1 5round Gradient Probe
+docs/11-07/03-v7-fixed-lambda/README.md,dated_record,57,5507,447bb6b7150ac0a74e58b4bedbac1cb85349122f1788ced28090cd26547ab6b7,NA-SFLv7 고정 λ Sweep — GPU1
+docs/11-07/04-v7-small-lambda-warmup/PLAN.md,dated_record,36,3515,25c737b8e80c7df979f7bbd88f41f95f3bc150fd006cd25cd3571119c727e293,Small lambda and delayed contrastive implementation plan
+docs/11-07/04-v7-small-lambda-warmup/README.md,dated_record,77,8255,bbc4fb657645d62d212632b79d9aecb47f4f84642fe81a7ddee658db57efd163,v7 Small Lambda와 10round Warmup 비교
+docs/11-07/05-v7-gradient-conflict/README.md,dated_record,54,5582,85292177738a04d1a54c948d2c7a6e2da765d42d26b8e3bd6618347664219d1d,v7 MSE와 Local Contrastive Gradient 분리 진단
+docs/11-07/06-v7-online-gradient/PLAN.md,dated_record,25,3690,7dc7ee4b7060cd8afac7db116ad6db49858c09e00a240e6fecc259d5a08ebada,Online loss-gradient measurement plan
+docs/11-07/06-v7-online-gradient/README.md,dated_record,90,11102,be7039c1eb72a41f010bbbd26daa500c33c316690a2be226cbeca7d662e43afa,v7 실제 학습 중 Con–SD CE / Proto CE Gradient 진단
+docs/11-07/07-v7-feature-representation/README.md,dated_record,76,9554,f0dd3e1fcd5df0fed69f663992ad8b1f81c83f0b6898d1eb23aec840c938685a,v7 Feature Representation 진단
+docs/11-07/08-v7-server-adaptation/PLAN.md,dated_record,36,3780,b6f924ceba145dc923f028bb3f03b427847955f0fd59854d13593e5c809c6508,v7 Server Adaptation Implementation Plan
+docs/11-07/08-v7-server-adaptation/README.md,dated_record,63,9006,35b9841bcc57d1a5b6e52015af9a02d992b29c0a1a89a9b87580a5a46e523acd,v7 Client 고정·Server BN/Weight 적응 진단
+docs/11-07/09-v6-sd10-retest/PLAN.md,dated_record,24,3087,79e5bce553ae05f89395565862f92b5c4054715922f45b18893c45d59603da24,원래 v6·SD10% 재실험 계획
+docs/11-07/09-v6-sd10-retest/README.md,dated_record,51,6154,530dc75451fd82256ce1480dee7ed19767c8eb6bccdec915f89e4150e7add407,원래 v6·SD10% 두 조건 GPU0 재실험
+docs/11-07/10-sd-ratio-optimization/PLAN.md,dated_record,22,3000,a05017e8ee1f207882d7f49654300bd08603f1ca013ffaa5322d454ad0593b20,SD Ratio Optimization Implementation Plan
+docs/11-07/10-sd-ratio-optimization/README.md,dated_record,71,10044,7783ec98a7243cb1ed2202c8f807eacac584d074694049486fddc5fda3635d4f,Network-aware SD ratio optimization
+docs/11-08/01-v6-ratioopt/PLAN.md,dated_record,11,1412,8422e0ada9b94c0dddb78fdbb2617044d2f29189b6603f0d1c70c284c755b1a2,NA-SFLv6-RatioOpt Implementation Plan
+docs/11-08/01-v6-ratioopt/README.md,dated_record,88,16800,460380582f48503a3dca3d136a478a4d4c74be3808c1ede785e42c78ff483be6,NA-SFLv6-RatioOpt: GPU0 짧은 실험과 표준 그래프
+docs/11-08/02-fedoptima-iid/README.md,dated_record,84,11585,da743d954e0b60c7b3ec8f127a24a05c9bc88f09cd03e0d350cd4079292aae78,FedOptima IID GPU1 진단
+docs/11-08/03-v6-iid/README.md,dated_record,97,13895,8e62ab4e46e45f83e1030919cc946de857863c6cc83df148e86a4c36b92c5783,Original NA-SFLv6 IID GPU1 — 약2시간 비교
+docs/11-08/04-v7-gradient-estimation/PLAN.md,dated_record,39,2977,a4e6ab852d907e22ee9177ce72e5adaa8f8ce91986f6d2d5f8655e90993904ee,Gradient Estimation Implementation Plan
+docs/11-08/04-v7-gradient-estimation/README.md,dated_record,144,21942,26147a162229e97e4fe329e391c1793845937f58348d6a96203145b7830f4ab1,NA-SFL Gradient Estimation: Prototype 2×2 비교
+docs/11-08/05-prototype-only/README.md,dated_record,99,12302,86c2e0e6fbdbd39effd8f819b360212521c87fa31b2048c72fb9e4c892f6c1f4,All-client Prototype-only — 2026-11-08
+docs/11-08/06-fedoptima-original-alpha05/README.md,dated_record,85,14812,e04763c1f9f4bb668181e0dba841e9bad93b283b0c51e68958b2b78daf56077e,FedOptima 원본 실행과 α=0.5 비교
+docs/11-08/07-protosfl-loss-audit/README.md,dated_record,96,12403,e7761a9e4d14b56d4d6944e781dde175c04862a95de7374e42681b43a80942db,ProtoSFL Loss 대조와 E 정확도 저하 분석
+docs/11-08/08-vgg5-100-clients/README.md,dated_record,95,9731,ce7d78a967c06421343a5b01e4599305344f7b2268aeb44acf06db2b92bbee5f,VGG5·100 Client Mininet 확장
+docs/11-09/01-vgg5-100-target75/README.md,dated_record,70,8829,b58a4aceddb021c660b9b92a85ffca663df932f6bf81f38fddc522162fca7a56,VGG5·100 Client 세 방법: 최근10 평균75%·방법별 최대10시간
+docs/11-10/01-vgg5-100-partial-results/README.md,dated_record,49,6028,4da937e9dd7620c4df474912c4495270d58f4a74ea71628f55985b17e0ac32af,VGG5·100 Client target75: 본학습 실패와 부분 결과
+docs/11-10/02-vgg5-memory-root-cause/README.md,dated_record,95,9456,2da8cf46e9fdf04412b64b861a857b6c8e88ae1de562faf5db0a5cc1c1602f93,VGG5 라운드별 GPU 메모리 증가 원인
+docs/11-10/03-persistent-workers-restart/README.md,dated_record,107,13503,7550efcec8f78261f627fdafd50d06050b1f5ee56210b70aed2b103c3caa1cd2,Persistent CUDA workers 수정 및 100명 재실행 계획
+docs/11-10/04-early-stopping/README.md,dated_record,65,9946,0ee4794b4dc86cf4996778778be7f1402c06a57113d6db4e2b85035ebbca176a,100명 실험 Early Stopping 추가
+docs/11-11/01-distribution-comparison/README.md,dated_record,79,10559,00a8f42efcaafcc815c3c791deff91a7b6fc36382539df978f4aead2ac03453f,VGG5·100명 데이터 분포 비교 실행 계획
+docs/11-12/01-distribution-resume/README.md,dated_record,59,9721,a786890541e0a6d6c1e30fd77c2648a2402386d262281df68b55385ed85f6056,분포 비교의 남은 네 실험 재개
+docs/11-12/02-algorithm-comparison/README.md,dated_record,33,5214,30f5492f5b4353eaf438d2374d881bae2af4ab8edc3d222280406dd21dc4c40e,VGG5·100명 — 분포별 알고리즘 정확도 비교
+docs/11-12/03-timing-audit/README.md,dated_record,31,3731,5c13e23bd802b61088f09415a4cf5c612aee577b142237f2993abebb25849fbc,VGG5·100명 NA-SFLv6 시간 증가 점검
+docs/11-12/04-round-queue-comparison/README.md,dated_record,52,7387,a9c5b6d22113285ce594fdf2a8c00f0473fba943137ebd80125954465c6a2556,VGG5·100명 — SplitFedV2 / NA-SFLv6 라운드 타임라인과 최대 큐
+docs/11-12/04-training-fedavg-time/README.md,dated_record,50,7066,e44f0866cdce46dcd7facb7b4572fd9d866f56f631b789214a06bd5c1277a840,VGG5·100명 — 학습+FedAvg 시간으로 정확도 비교
+docs/11-12/05-fedoptima-vgg5-alignment/PLAN.md,dated_record,34,2750,dd2fc270f0f034ea662c2608349d7d1b22c561d007374e5063948744e8bbddb2,FedOptima VGG5 / patience30 Implementation Plan
+docs/11-12/05-fedoptima-vgg5-alignment/README.md,dated_record,84,8837,9cebc4124eea14b9b92962c04569324a1c0d306f38fac0d3202780cf8411d54d,FedOptima VGG5 구조 및 patience 30 적용
+docs/11-12/05-vgg5-bottleneck-audit/README.md,dated_record,51,6064,da2f3ef62b39637531959896f35bf82b8c1174a2333b3ee4aff62f24623d57ea,VGG5에서 v6 시간 이득 감소와 최대 큐의 긴 서비스 작업
+docs/11-12/06-compute-target-audit/README.md,dated_record,56,6071,a11d1260dc759f1443beb9d2926a61c80debc3da3b8dc08f6a12e920f70f06e1,VGG5 설정 연산 성능비와 GPU 간 시간 재현 범위
+docs/11-12/07-vgg5-iid-results/README.md,dated_record,36,4465,3af6d5409fb5dba3418c44d8a7d247edde8ec9fb648ba2612df30019bc335a6a,기존 VGG5·100명 IID 완료 결과
+docs/11-12/08-fedoptima-paper8-rerun/README.md,dated_record,80,10816,61c6defa1c51ad9499d5eed6dda8a1c9eaf68340195dc8f6e01f179280f57ace,FedOptima 원본 VGG5·8 Client GPU1 재실험
+docs/11-12/09-compute-capacity-calibration/PLAN.md,dated_record,58,5036,687aac9d03bdef5b91287aafca679ead41aa8eeb7d61bf1166b98b6651193471,연산 성능 비율 보정 Implementation Plan
+docs/11-12/09-compute-capacity-calibration/README.md,dated_record,104,14180,96b5c638663b84443d73000cd2ce16a4e01df32615a40e0d3ba8590fbaaee5b5,연산 성능 비율 보정
+docs/11-13/01-calibrated-vgg5-training/README.md,dated_record,26,4888,7bea55cec4c5254fdf797c9da665246b7fc7f408b99edf2bd53efc22d8b8f719,연산 성능비 보정 VGG5 본학습 — 방법별 최대 7시간
+docs/11-14/01-calibrated-vgg5-partial-results/README.md,dated_record,55,6612,a7bac419a48eb20b84b55a27a9d72a4617330388c9c0ee64f0221fdb7715e997,보정 VGG5 본학습 부분 결과 — NA-SFLv6 37R 후 실패
+docs/11-14/02-common-compute-acceleration/README.md,dated_record,9,2077,9b5c2747864ec021086a4c89724f30e3eb3c112e49675d7a0a3f2667b6b6e5ba,Client·Server 공통8배 가속 짧은 검증
+docs/11-14/03-hasfl-network-a5000-basis/README.md,dated_record,28,5205,fc4c73e623040cc7a9a43bfa607dac85e4b48ca19cbc02244d5733754754d4a8,HASFL 네트워크·단일 서버 집계와 A5000 실측 기준
+docs/11-14/04-a5000-server-timing/README.md,dated_record,51,6783,d101fa41be016551abbd79c6bc103c17d7f4a1c6b12c3cee457f6048ce8508ac,A5000 서버 처리시간 반복 측정
+docs/11-14/05-virtual-time-learning/README.md,dated_record,123,19083,edc3d3dbb2c3f08e74430931ed4627d2f09dfe939d73a38d17df915b5d84e66c,실제 GPU 학습과 가상 시스템 시간 연동 명세
+docs/11-14/06-virtual-vgg5-main/README.md,dated_record,63,8624,9536f2626d50c2bc084cd7f5ebeda488b254bfec55282321d1597990286e92a5,VGG5 SplitFedV2·NA-SFLv6 가상 시간 본학습
+docs/11-14/07-v6-server-multiupdate/README.md,dated_record,190,22769,12295cdba2a73e609c9e2b40e4a9ae1791b0432f390af1d763d91c36582857cc,NA-SFLv6 Server Multi-update — GPU1
+docs/11-14/08-virtual-vgg5-comparison/README.md,dated_record,69,10039,586bc4bd27c2439d2238708f01fb34e90b615b70cbeb794e2a000c0c005633d0,SplitFedV2·NA-SFLv6 본학습 비교
+docs/11-14/09-network-heterogeneity-review/README.md,dated_record,45,8251,f94377a05910bf792d937fed41613e60edac43ad65a71ec9c253996076f13f87,SFL 논문들의 네트워크 이질성 설정 조사
+docs/11-14/10-heterogeneous-alpha01/README.md,dated_record,103,15434,9afe69de4835f2662c8d0b699453f0306662465c72a2a72d6a1b40b0c8cbb059,공통 이질 네트워크 고정과 α=0.1 세 방법 GPU0 실험
+docs/11-14/11-heterogeneous-alpha01-results/README.md,dated_record,91,12187,4b5d2e4867e94ec4dbdb465bc63b9d388a1ee17f9df3e5a9bc7093271cc87770,이질 네트워크·Dirichlet α=.1 세 방법 완료 결과
+docs/11-14/12-fedoptima-five-hours/README.md,dated_record,46,7567,1342ec08443e2f3e9806f443bc366433618c7720c9c14a3807cf3ea1a60c841f,FedOptima(origin) 표기와 실제 5시간 수렴성 실험
+docs/11-14/13-pipesfl-environment/README.md,dated_record,102,13388,02884168d13300d6d365fbe62fda961c4f411f8a1bb387d440fe3d1faec62512,두 실험환경 명명과 PipeSFL 기준 환경 구축
+docs/11-14/14-pipesfl-v2-gpu1/README.md,dated_record,86,11544,5baa33db8ecbb39c1c74f68f5d3a26def369eae5934e4e5307682cdbbee6d169,PipeSFL 자체 알고리즘 GPU1 실험
+docs/11-15/01-gpu-results/README.md,dated_record,77,7127,d6155283c2989c63bc1af62f0799cb6ab8ec2b0815905ac463e532d229b65fe9,GPU0 FedOptima5h·GPU1 PipeSFLV2 종료 결과
+docs/11-15/02-phase1-aux-difficulty/README.md,dated_record,159,21990,c5d42a98dd0c3198eb3715d70eabe68cbcaa902254825d619f50e21598e147ef,NA-SFL Phase1 — Auxiliary의 서버 난이도 예측 검증
+docs/11-15/03-phase2-selective-sd/README.md,dated_record,142,24373,fb0a0ff0297c99e52ea7a186207ec5b17a97cbdc17534a2b97a08df74afaa22e,NA-SFL Phase2 — Selective SD 학습 검증 완료
+docs/11-15/04-phase25-entropy-mixing/README.md,dated_record,121,27831,552a3e1d2999f7735135d258c9a3af57787f35dc2294c5d18ce9e6750f36160d,NA-SFL Phase 2.5 — Entropy·Random Mixing과 Selection Bias
+docs/11-16/01-phase25-mix50-seeds/README.md,dated_record,99,23858,273e3f474890908f551d9e313b56991a39078f906ea2f9051df47cda949b7500,Phase 2.5 후속 — Mix50의 seed43·44 추가 검증
+docs/11-18/01-adaptive-sd-v1/README.md,dated_record,123,23200,9812640a32fc81a40662c0f09c7f6b32cd8478ca96832afcccb6932bcbe4c978,NA-SFL Adaptive SD Transmission v1 — 구현·기능 검증
+docs/11-18/02-adaptive-sd-network/README.md,dated_record,184,21556,c86b1a22c52f6c96c4d35aa3d0c3a1911d91885a7c8a8b0559793a6d22ef6d75,Adaptive SD — 독립·라운드 변동 네트워크 실험
+docs/11-19/01-phase-d-budget/README.md,dated_record,213,32442,9e1712c06e6c88069483594cf3b00f5ec7c1a1e903149f0ff9e5a91ae66f7352,Phase D — Learning-State-Based SD Budget 비교
+docs/11-19/02-hasfl-baseline-review/README.md,dated_record,106,13393,86c5cc6eee17ba206e2e28dcb6a9f025207c035d3de6adb8b1a9daac164bc680,HAS-FL 공개 코드의 베이스라인 적합성·실행 가능성 검토
+docs/11-19/03-hasfl-paper-preparation/README.md,dated_record,205,22169,dcdbb6703d1a2ff06d6e5f742ab08b11fb1eff26a74b9e569632efb684f5b498,HASFL 논문 기반 구현 준비 명세
+docs/11-20/01-mergesfl-hsfl-baselines/README.md,dated_record,128,18141,7cae83778f0741d8f2b0171bf4dabc4f4f889bedd8fb1b9992c58cc908771bbd,MergeSFL·HSFL 베이스라인 구현
+docs/11-20/02-code-first-paper-runs/README.md,dated_record,143,24333,e6b12b35c47f3d8a4e9dbabc16bac34b91c6cda4d43e7a0ff51a1e223cb0aa85,공개 코드 우선 논문 조건 실행
+docs/11-20/03-max-sd-budget/README.md,dated_record,33,3922,05da414140ecb5ac88fd78332dd2991c2fc48aa4981cf7c44538d0063a9b3e25,C·D 최대값 결합 비교
+docs/11-21/01-results-cleanup/README.md,dated_record,21,2389,d0062e14d521297f2144bbf19778882b4fa43ec2c8c05be0a22f08a7d5fef978,11월 15일 이전 결과 정리
+docs/11-21/02-native-baselines-alpha01/README.md,dated_record,135,18357,8c78e2ce74abab0e6be104b34a4984ab77a0b027b750b1c987396e709d3eacce,MergeSFL·HSFL — GPU0 공통 환경의 α=.1·각200R
+docs/11-21/03-paper-adaptive-baselines/README.md,dated_record,117,14868,b4ec9addfae2f8cd6157a922b73fbe893abe5d70ca2937f4fbe5326d2c8f14b7,MergeSFL·HSFL 논문 적응 전략 — GPU1 공통 환경
+docs/11-21/04-budget-straggler-mitigation/README.md,dated_record,123,16203,788acc32b076b2cf5891b2ab07c1c07ece6e76c3daabd0ca5666741f1d0d39d1,C·D1 Budget 결합과 저속 Client Cap 탐색
+docs/11-22/01-cap10-gpu1-comparison/README.md,dated_record,34,3229,75844d85b33e68f2c35635309ae7a2013296f43f86691158eeaa31dc124ec1c5,Cap10 · GPU1 적응형 HSFL/MergeSFL 비교
+docs/11-24/01-early-exit-new-d/README.md,dated_record,95,16321,41d53841947fcb234be335311115f3fbe5f228e6f70bd05b68a4afb38c34eb69,New D · Mix80/Top100 · Early-Exit 평가
+docs/11-25/01-a2-baseline-comparison/README.md,dated_record,28,3143,a4df1a7639a25bfd2c3f4e915ca6c646e00895b443f7f8530373ea250d1fe956,A2 · GPU1 적응형 baseline 비교
+docs/11-25/02-aux-server-diagnostic/README.md,dated_record,49,8429,6168a121c2e6706f085f13c5eef1b4107c0986caf1f8111c5f87f1d96826380b,A2 Low-Entropy 정확도 · 동일 Test 샘플 Aux/Server 공동 정오답 · 클래스 빈도
+docs/11-25/03-lightweight-aux-gpu1/README.md,dated_record,66,9988,9df92a920695da707b60ca5559ed0a31f62fddc4dacbdbed2aa8fefe4f1d5532,A2-MLP128 / A2-Linear · GPU1 구조 ablation
+docs/11-26/01-mlp128-inference-threshold/README.md,dated_record,17,2097,8355f0ef0b5f23742c0bd0281c4b38bf3f02ea916fe88228d86133b7853f8309,A2-MLP128 R100 추론 임계값 진단
+docs/11-26/02-mlp128-training-threshold/README.md,dated_record,52,9782,ffed579f4854b5bb85fba9a08ead0ed7f825a1545b6d7c86b4df118d41455c28,MLP128 Training Threshold .05 — 100R 학습 및 .05/.5 공동 평가
+docs/11-28/01-na-sfl-v2/README.md,dated_record,112,17793,1d141bed7cbbed6baafc548caf13ea4c08975fb62fc5ffb756b873fbc5bec94d,NA-SFL v2 — Decoupled Learning / Knowledge Deficit / Slack / Mutual KD
+docs/11-29/01-a0-diagnostics/README.md,dated_record,21,3416,d70c8faf51869346aa2b666691dfa478f1a894c58d3c1a7516eb1debeb1ec4a2,A0 표현·집계·서버 순서 진단
+docs/11-29/02-controller-audit/README.md,dated_record,39,5194,1ce532a134563896ede75f13c4fae9c32a016ef24b6ae419be8724b013cde07e,C 감소 정체·Monitoring Loss·Full-budget idle 감사
+docs/README.md,entry,512,75735,612f94501cd3c136c53f7f613a09407aba64a29e7b6bb38f9791c894626fc2a1,Hetero-cut SFL 연구 문서
+src/README.md,entry,157,34109,d2528fd9fb01015fe07baa93ec24d0d1728e906b0cdc194c34601687d3ca3134,NA-SFL 활성 소스
+src/adaptive_network/README.md,spec_or_reference,14,912,0f00043e02543203fcd1933f784819c0a58f28436e9f7232c2e35fb495fa5f4e,Adaptive SD matched network experiment
+src/adaptive_sd/README.md,spec_or_reference,32,5118,18d4f5c06a5ce1e8193f95a2d8728c110f033709472d1c1c525e89496a204625,Adaptive SD v1
+src/adaptive_sd/user_spec.md,spec_or_reference,796,24908,237429b8de82732f60ae7b6fcb56fdba0ddf4fae67bd23448797eb02f5581e4f,NA-SFL Adaptive SD Transmission — Codex 구현 명세서
+src/budget_mitigation/user_spec.md,spec_or_reference,640,22124,1b56a1f9d12769c5abe324db7e7e4617f5874ff9dac198fc26e65e64cc22af24,NA-SFL | C·D Budget 결합 및 Straggler Mitigation 실험 명세서
+src/lightweight_aux/user_spec.md,spec_or_reference,674,16522,9ed3635dd0a590691d2f760b6c7f6924bf03e29e096f61fe61fd47e27c7778dc,NA-SFL | Lightweight Auxiliary Classifier Ablation 실험 명세서
+src/phase1_difficulty/user_spec.md,spec_or_reference,497,14910,6b04c9bd37cf0b39ad51886dec199bdf827f6d0443f6af0283349edee6a3c65f,NA-SFL — Phase 1: Auxiliary Network 기반 SD 난이도 예측 검증
+src/phase25_selective/protocol.md,spec_or_reference,15,3128,6b0e3b656af5da8f603bda043196327aa5c569bbedb28e5ff4f60773150513cb,Phase 2.5 실행 전 확정 — 2026-11-15
+src/phase25_selective/user_spec.md,spec_or_reference,218,8868,0b6ed5d1627cb8407a1d662aed606a5b1119eb6b8525dc5b03037d14252ebc2c,NA-SFL Phase 2.5 실험 명세서
+src/phase2_selective/user_spec.md,spec_or_reference,642,18633,e943ae83e54c6626be26a5c0f9919ee148f12a60b699d64be31ecebf38a24796,NA-SFL — Phase 2 구현 명세서
+src/phase_d/README.md,spec_or_reference,18,1243,cf01656c8390cdf13a120c5b4f1284b3d62832427b26b71174aa99c501f2724c,Phase D budget ablation
+src/phase_d/user_spec.md,spec_or_reference,581,14775,38c80aa50ff8af2ee2f53fd4cfa657feb1779f2c93a3a3e7552f5ffb2a260ea4,NA-SFL Phase D — Learning-State-Based SD Budget Controller 비교 실험 명세서
+src/reference_external/FedOptima/.hsfl_deps/nltk-3.10.4.dist-info/licenses/AUTHORS.md,third_party,379,10223,94f8667897c737fb3c078df3c4bb81d78f68d34a5441588fd4e1c19ffc457af3,Natural Language Toolkit (NLTK) Authors
+src/reference_external/FedOptima/.hsfl_deps/nltk-3.10.4.dist-info/licenses/README.md,third_party,50,1868,53dfc73d06be2e5a9397aaa611d3bcf278f353e451a7656be9c6bbdb7806a181,Natural Language Toolkit (NLTK)
+src/reference_external/FedOptima/README.md,third_party,96,6830,c35604217056b4ee4e140b9f4e16b25551299ea277aa57299bc1c749cfcbd020,**FedOptima**: Resource Utilization Optimized Federated Learning
+src/reference_external/HSFL_35b431ce/README.md,third_party,65,1882,0e4013ded1faca83224d28e12fcc2acd805b090f83c985019e1f0fe7a273f5df,HSFL
+src/reference_external/MergeSFL_89802ed4/README.md,third_party,40,1032,64fe1643be9351277ef3f8d3fde91ed5074aa3540a7584ac168d84a703661ba6,MergeSFL
+src/reference_external/PipeLearn/README.md,third_party,92,8375,e1ccd504f4ee8ad66add6818a2137b888348a82e5696f2e98234ceeee7f9b696,**PiPar**: Pipeline Parallelism for Collaborative Machine Learning
+src/reference_external/amoayedikia_hasfl_a5032461/README.md,third_party,126,5670,44abd3c8db2bdfef3672e3036c8dcf63875b4605e7182dce0afc2434c9d5e435,HAS-FL — Clean Reference Implementation

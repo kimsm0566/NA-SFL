@@ -70,6 +70,9 @@ def request_message(packet):
                 batch_id=job[2], job_id=f'{row["run_id"]}:{job[0]}:{job[1]}:{job[2]}',
                 actual_batch_size=row['samples'], feature_shape=list(packet['activation'].shape[1:]))
     if meta['kind'] == 'SD_JOB':
+        # Client visits remain full-B in row; pure SD wire carries only its
+        # transmitted subset. Hybrid retains full-B for prototype counts.
+        meta['actual_batch_size'] = int(packet['activation'].shape[0])
         tensors = {'sd': packet['activation'], 'labels': packet['labels']}
     elif meta['kind'] == 'PROTO_JOB':
         tensors = {'prototypes': packet['activation'], 'classes': packet['labels'], 'counts': packet['counts']}

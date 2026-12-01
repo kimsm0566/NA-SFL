@@ -33,7 +33,9 @@ def sflv2_fp32():
     previous = torch.backends.cuda.matmul.allow_tf32
     try:
         torch.backends.cuda.matmul.allow_tf32 = False
-        with torch.backends.cudnn.flags(benchmark=False, deterministic=True, allow_tf32=False):
+        # Preserve the established convolution backend explicitly. Enabling
+        # cuDNN is a separate numerical/performance change, not this lifecycle fix.
+        with torch.backends.cudnn.flags(enabled=False, benchmark=False, deterministic=True, allow_tf32=False):
             yield
     finally:
         torch.backends.cuda.matmul.allow_tf32 = previous

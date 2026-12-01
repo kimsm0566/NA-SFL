@@ -24,20 +24,28 @@ import uuid
 
 
 _CLIENTS = 10
+MAX_CLIENTS = 100
 NETWORK_DEFAULTS = dict(slow_client_ids=[0, 5], fast_uplink_mbps=100,
                  fast_downlink_mbps=100, slow_uplink_mbps=20,
                  slow_downlink_mbps=50, rtt_ms=10, send_buffer_sd=3,
                  type='mininet', round_rate_variation=0., rate_seed=42)
 
 
-def validate_network_config(config):
+def _client_count(value):
+    if type(value) is not int or not 1 <= value <= MAX_CLIENTS:
+        raise ValueError(f'Mininet Client count must be an integer in 1..{MAX_CLIENTS}')
+    return value
+
+
+def validate_network_config(config, *, n_clients=_CLIENTS):
+    _client_count(n_clients)
     if not isinstance(config, dict) or set(config) - set(NETWORK_DEFAULTS):
         raise ValueError('unsupported NA Mininet configuration')
     result = {**copy.deepcopy(NETWORK_DEFAULTS), **copy.deepcopy(config)}
     ids = result['slow_client_ids']
-    if (not isinstance(ids, list) or any(type(i) is not int or not 0 <= i < _CLIENTS for i in ids)
+    if (not isinstance(ids, list) or any(type(i) is not int or not 0 <= i < n_clients for i in ids)
             or len(set(ids)) != len(ids)):
-        raise ValueError('slow_client_ids must be distinct Client IDs in 0..9')
+        raise ValueError(f'slow_client_ids must be distinct Client IDs in 0..{n_clients-1}')
     for key in ('fast_uplink_mbps', 'fast_downlink_mbps', 'slow_uplink_mbps',
                 'slow_downlink_mbps', 'rtt_ms'):
         value = result[key]
@@ -59,11 +67,11 @@ def validate_network_config(config):
     return result
 
 
-def link_parameters(config, client_id):
+def link_parameters(config, client_id, *, n_clients=_CLIENTS):
     """TCLink params1 is Client egress UL; params2 is bridge egress DL."""
-    config = validate_network_config(config)
-    if type(client_id) is not int or not 0 <= client_id < _CLIENTS:
-        raise ValueError('Client ID must be in 0..9')
+    config = validate_network_config(config, n_clients=n_clients)
+    if type(client_id) is not int or not 0 <= client_id < n_clients:
+        raise ValueError(f'Client ID must be in 0..{n_clients-1}')
     speed = 'slow' if client_id in config['slow_client_ids'] else 'fast'
     delay = '%gms' % (config['rtt_ms'] / 2)
     return tuple(dict(bw=config[speed + '_' + direction + '_mbps'],
@@ -71,13 +79,13 @@ def link_parameters(config, client_id):
                  for direction in ('uplink', 'downlink'))
 
 
-def round_link_rates(config, round_id):
+def round_link_rates(config, round_id, *, n_clients=_CLIENTS):
     """Independent keyed draws; no training RNG, method, wall clock or call order."""
-    config = validate_network_config(config)
+    config = validate_network_config(config, n_clients=n_clients)
     if type(round_id) is not int or round_id < 1:
         raise ValueError('network round must be a positive integer')
     clients = []
-    for client_id in range(_CLIENTS):
+    for client_id in range(n_clients):
         speed = 'slow' if client_id in config['slow_client_ids'] else 'fast'
         row = {'client_id': client_id}
         for direction in ('uplink', 'downlink'):
@@ -89,14 +97,14 @@ def round_link_rates(config, round_id):
     return clients
 
 
-def rate_scenario(config, rounds):
+def rate_scenario(config, rounds, *, n_clients=_CLIENTS):
     """Full planned table, identical across methods and with stable round prefixes."""
     if type(rounds) is not int or rounds < 1:
         raise ValueError('network rounds must be a positive integer')
-    config = validate_network_config(config)
+    config = validate_network_config(config, n_clients=n_clients)
     result = {'schema': 'na_sfl_round_rates_v1', 'config': config,
               'rate_precision_mbps': 1e-6,
-              'rounds': [{'round': r, 'clients': round_link_rates(config, r)} for r in range(1, rounds + 1)]}
+              'rounds': [{'round': r, 'clients': round_link_rates(config, r, n_clients=n_clients)} for r in range(1, rounds + 1)]}
     encoded = json.dumps(result, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
     return {**result, 'sha256': hashlib.sha256(encoded).hexdigest()}
 
@@ -143,15 +151,16 @@ def _close_socket(sock):
 
 
 class MininetNetwork:
-    """Ten independent shaped access links and one unshaped Server link.
+    """Independent shaped Client access links and one unshaped Server link.
 
     Every bridge/interface name is unique and all topology construction takes
     place inside a newly owned outer namespace. No controller, OVS, physical
     interface, host routing, hwsim, or existing named namespace is modified.
     """
-    def __init__(self, config: dict, result_dir: Path, rounds=None):
-        self.config = validate_network_config(config)
-        self.scenario = rate_scenario(self.config, rounds) if rounds is not None else None
+    def __init__(self, config: dict, result_dir: Path, rounds=None, *, n_clients=_CLIENTS):
+        self.n_clients = _client_count(n_clients)
+        self.config = validate_network_config(config, n_clients=self.n_clients)
+        self.scenario = rate_scenario(self.config, rounds, n_clients=self.n_clients) if rounds is not None else None
         self.result_dir = Path(result_dir)
         suffix = uuid.uuid4().hex[:8]
         self.namespace = 'hsfl-na-' + suffix
@@ -168,7 +177,7 @@ class MininetNetwork:
         self._closed = False
         self._lock = threading.Lock()
         self._metadata = dict(namespace=self.namespace, config=self.config,
-                              transport='AF_INET/TCP', client_count=_CLIENTS,
+                              transport='AF_INET/TCP', client_count=self.n_clients,
                               server_common_link_rate_limit=None,
                               packet_loss_percent=0, jitter_ms=0,
                               active_round=None, round_rates=[],
@@ -201,11 +210,11 @@ class MininetNetwork:
                                 autoStaticArp=True)
             self.switch = self._net.addSwitch(self._prefix + 'b',
                                               dpid='0000000000000001', stp=False)
-            for client_id in range(_CLIENTS):
+            for client_id in range(self.n_clients):
                 client = self._net.addHost(self._prefix + 'c' + str(client_id),
                                            ip='10.233.0.%d/24' % (client_id + 1))
                 self.clients.append(client)
-                uplink, downlink = link_parameters(self.config, client_id)
+                uplink, downlink = link_parameters(self.config, client_id, n_clients=self.n_clients)
                 self._access_links.append(self._net.addLink(client, self.switch,
                                                             params1=uplink,
                                                             params2=downlink))
@@ -227,7 +236,7 @@ class MininetNetwork:
     def apply_round(self, round_id):
         """Change only owned HTB rate/ceil after previous TCP workers have drained."""
         self._require_active()
-        clients = round_link_rates(self.config, round_id)
+        clients = round_link_rates(self.config, round_id, n_clients=self.n_clients)
         if self.scenario is not None and round_id > len(self.scenario['rounds']):
             raise ValueError('network round exceeds planned scenario')
         if self._metadata['active_round'] == round_id:
@@ -284,7 +293,7 @@ class MininetNetwork:
         pending = None
         try:
             listener.bind((self.server.IP(), 0))
-            listener.listen(_CLIENTS)
+            listener.listen(self.n_clients)
             address = listener.getsockname()
             for client in self.clients:
                 pending = self._socket_for(client)
@@ -316,16 +325,16 @@ class MininetNetwork:
         """Send real CPU state_dict frames and return the decoded receiver states."""
         if direction not in ('upload', 'download'):
             raise ValueError('direction must be upload or download')
-        if len(states_by_client) != _CLIENTS:
-            raise ValueError('one state_dict is required for each of ten Clients')
+        if len(states_by_client) != self.n_clients:
+            raise ValueError(f'one state_dict is required for each of {self.n_clients} Clients')
         self._require_active()
         from utils.na_sfl_transport import send_tensors, recv_tensors
 
         pairs = self.create_connections()
         started = time.monotonic()
-        decoded = [None] * _CLIENTS
-        sent = [None] * _CLIENTS
-        executor = ThreadPoolExecutor(max_workers=2 * _CLIENTS,
+        decoded = [None] * self.n_clients
+        sent = [None] * self.n_clients
+        executor = ThreadPoolExecutor(max_workers=2 * self.n_clients,
                                       thread_name_prefix='na-model-tcp')
         futures = []
         def receive(client_id, sock, expected):

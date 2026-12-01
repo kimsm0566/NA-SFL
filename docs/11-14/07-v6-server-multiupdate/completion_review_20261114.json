@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "conditions": {
+    "1": {
+      "rounds": 225,
+      "jobs": 90000,
+      "server_steps": 90000,
+      "client_steps": 45000,
+      "peak_bytes": 14673453568,
+      "best_accuracy": 75.53,
+      "best_round": 195,
+      "final_accuracy": 75.34,
+      "last10_mean": 74.949,
+      "actual_training_fedavg_s": 4873.947731283028,
+      "actual_full_elapsed_s": 5286.53123907093,
+      "virtual_training_fedavg_s": 220.29808954894594,
+      "representative_round": 6,
+      "queue_peak": 5
+    },
+    "2": {
+      "rounds": 169,
+      "jobs": 67600,
+      "server_steps": 135200,
+      "client_steps": 33800,
+      "peak_bytes": 14674133504,
+      "best_accuracy": 72.21,
+      "best_round": 139,
+      "final_accuracy": 71.41,
+      "last10_mean": 71.204,
+      "actual_training_fedavg_s": 4263.857700183988,
+      "actual_full_elapsed_s": 4573.5984121169895,
+      "virtual_training_fedavg_s": 165.5070225720933,
+      "representative_round": 4,
+      "queue_peak": 21
+    },
+    "3": {
+      "rounds": 230,
+      "jobs": 92000,
+      "server_steps": 276000,
+      "client_steps": 46000,
+      "peak_bytes": 14674212864,
+      "best_accuracy": 71.61,
+      "best_round": 200,
+      "final_accuracy": 70.01,
+      "last10_mean": 70.67399999999999,
+      "actual_training_fedavg_s": 6640.767189919483,
+      "actual_full_elapsed_s": 7064.265551802935,
+      "virtual_training_fedavg_s": 225.766413006518,
+      "representative_round": 3,
+      "queue_peak": 40
+    },
+    "5": {
+      "rounds": 182,
+      "jobs": 72800,
+      "server_steps": 364000,
+      "client_steps": 36400,
+      "peak_bytes": 14674684928,
+      "best_accuracy": 68.6,
+      "best_round": 152,
+      "final_accuracy": 67.38,
+      "last10_mean": 66.593,
+      "actual_training_fedavg_s": 6587.263682170073,
+      "actual_full_elapsed_s": 6927.316923753126,
+      "virtual_training_fedavg_s": 181.67774955269846,
+      "representative_round": 22,
+      "queue_peak": 56
+    }
+  },
+  "common_rounds": 169,
+  "common_jobs_per_condition": 67600,
+  "identical_initial_models_partition_network_inputs_selected_indices": true,
+  "identical_communication_on_common_rounds": true,
+  "verified_graph_files": 36,
+  "preservation": {
+    "original_source": 664,
+    "original_management": 4,
+    "protected_models_registry": 19,
+    "canonical": 114,
+    "new_source": 666
+  },
+  "training_or_gpu_evaluation_started": false
+}

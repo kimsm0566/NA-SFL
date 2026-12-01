@@ -1,4 +1,4 @@
-"""Trainer-owned two-graph, one-Client-step v5 pipeline primitive.
+"""Trainer-owned two-graph, one-Client-step pipeline primitive.
 
 The transport receives detached clones only. This module retains the original
 whole-batch autograd graph and never executes an optimizer step from a reply.
@@ -68,10 +68,16 @@ class PipelineClient:
         sampling = config.get('random_sd', {})
         self.sample_ratio = sampling.get('sample_ratio', .1)
         self.sample_seed = sampling.get('sample_seed', 42)
-        # C preserves the v5 10% payload; no additional experiment modes here.
-        if self.sample_ratio != .1 or self.sample_seed != 42:
+        sd_only = config.get('method') == 'na_sfl_pipeline_sd_only'
+        if sd_only and (prototype_mode or self.sample_ratio not in (.1, 1.) or self.sample_seed != 42):
+            raise ValueError('SD-only pipeline requires pure SD and sample_ratio=.1 or1 / sample_seed=42')
+        self.sampled_sd_mode = (sd_only and self.sample_ratio < 1.
+            and client_id in config.get('slow_client_ids', [0, 5]))
+        # The original C preserves its v5 payload and learning contract.
+        if not sd_only and (self.sample_ratio != .1 or self.sample_seed != 42):
             raise ValueError('pipeline C requires v5 sample_ratio=.1 and sample_seed=42')
-        sample_indices(1, self.sample_ratio, self.sample_seed, (1, client_id, 0))
+        if not sd_only or self.sampled_sd_mode:
+            sample_indices(1, self.sample_ratio, self.sample_seed, (1, client_id, 0))
         self.num_classes = config.get('num_classes', 10)
         self._graphs = {}
         self._group_ids = None
@@ -173,14 +179,26 @@ class PipelineClient:
                 or (labels < 0).any().item() or (labels >= self.num_classes).any().item()):
             raise ValueError('labels must be in-range int64 for the whole Client batch')
         if not self.prototype_mode:
-            result = dict(job_kind='SD_JOB', activation=z.detach().clone(),
-                          labels=labels.detach().clone(), prototype_compute_s=0.)
+            if self.sampled_sd_mode:
+                def select_sd():
+                    indices = sample_indices(z.shape[0], self.sample_ratio, self.sample_seed, job_id).to(self.device)
+                    return indices, z[indices.long()], labels[indices.long()]
+                (indices, selected, selected_labels), sampling_time = _timed(self.device, select_sd)
+                graph.selected, graph.indices = selected, indices.detach().clone()
+                result = dict(job_kind='SD_JOB', activation=selected.detach().clone(),
+                    labels=selected_labels.detach().clone(), selected_indices=indices.detach().clone(),
+                    sample_ratio=self.sample_ratio, sample_seed=self.sample_seed,
+                    sampling_compute_s=sampling_time, prototype_compute_s=0.)
+            else:
+                result = dict(job_kind='SD_JOB', activation=z.detach().clone(),
+                              labels=labels.detach().clone(), prototype_compute_s=0.)
         else:
             (protos, classes, counts), proto_time = _timed(self.device,
                 lambda: make_local_prototypes(z, labels))
             def select():
-                indices = sample_indices(z.shape[0], self.sample_ratio, self.sample_seed,
-                                         job_id).to(self.device)
+                policy = getattr(self, 'ratio_controller', None)
+                indices = (torch.tensor(policy.select(labels.detach().tolist(), job_id), dtype=torch.int32, device=self.device)
+                    if policy is not None else sample_indices(z.shape[0], self.sample_ratio, self.sample_seed, job_id).to(self.device))
                 return indices, z[indices.long()], labels[indices.long()]
             (indices, selected, selected_labels), sampling_time = _timed(self.device, select)
             graph.selected, graph.prototypes = selected, protos
@@ -188,7 +206,7 @@ class PipelineClient:
             result = dict(job_kind='HYBRID_JOB', activation=protos.detach().clone(),
                 labels=classes.detach().clone(), counts=counts.detach().clone(),
                 selected_sd=selected.detach().clone(), selected_labels=selected_labels.detach().clone(),
-                selected_indices=indices.detach().clone(), sample_ratio=self.sample_ratio,
+                selected_indices=indices.detach().clone(), sample_ratio=(len(indices)/len(z) if getattr(self,'ratio_controller',None) is not None else self.sample_ratio),
                 sample_seed=self.sample_seed, actual_batch_size=z.shape[0],
                 prototype_compute_s=proto_time, sampling_compute_s=sampling_time)
         graph.prepared = True
@@ -222,9 +240,10 @@ class PipelineClient:
                          for key in ('grad_selected_sd', 'grad_prototypes')]
         else:
             _tensor(gradient, self.device, 'cut gradient')
-            if gradient.shape != graph.activation.shape or gradient.dtype != graph.activation.dtype:
+            target = graph.selected if graph.selected is not None else graph.activation
+            if gradient.shape != target.shape or gradient.dtype != target.dtype:
                 raise ValueError('cut gradient shape/dtype must match retained activation')
-            tensors, gradients = [graph.activation], [gradient.detach() * scale]
+            tensors, gradients = [target], [gradient.detach() * scale]
         with sflv2_fp32():
             _, elapsed = _timed(self.device, lambda: torch.autograd.backward(tensors, gradients))
             _gradients(self.model)

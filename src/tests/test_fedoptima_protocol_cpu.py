@@ -2,15 +2,11 @@
 import pickle
 import queue
 import threading
-from pathlib import Path
-import sys
 from types import SimpleNamespace
 
 import pytest
 import torch
 
-# Standalone collection must not rely on another test adding this path.
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'reference_external' / 'FedOptima'))
 from hsfl.protocol import (CancelledTraining, FrozenClientComm, FrozenServerComm,
                            StoppableScheduler, freeze_payload, recv_exact, local_pipe)
 from communication.message import Message

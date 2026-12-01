@@ -1,0 +1,17 @@
+[
+  {
+    "old": "docs/11-28/01-na-sfl-v2/client_wait_review.py",
+    "new": "src/analysis/client_wait_review_20261129.py",
+    "sha256": "49a82421bc66f689a8dc3383bd809b863b7a7c466d084ef418875b4d989b608f"
+  },
+  {
+    "old": "docs/11-28/01-na-sfl-v2/budget_rates_review.py",
+    "new": "src/analysis/budget_rates_review_20261129.py",
+    "sha256": "bfa3a46118c20551f896b4cca2e1e2b2549b2ba58b811b7465068260421f47a5"
+  },
+  {
+    "old": "docs/11-29/02-controller-audit/analyze.py",
+    "new": "src/analysis/controller_review_20261129.py",
+    "sha256": "4af51401b28bb87fb394d79c4714819aacfd98bf607c3d5264d677f3f67d65dc"
+  }
+]

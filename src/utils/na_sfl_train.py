@@ -21,7 +21,8 @@ from utils.na_sfl import NASFLClient, average_round_models
 from utils.na_sfl_batch import validate_server_batches
 from utils.sflv2 import SFLV2Trainer, SFLV2Server, _optimizer, sflv2_fp32
 from utils.sflv2_metrics import check_sources_unchanged
-from utils.na_sfl_config import PROTO_METHODS, NO_AUX_METHODS, SD_ONLY_METHOD, HYBRID_METHODS, PIPELINE_METHOD
+from utils.na_sfl_config import (PROTO_METHODS, NO_AUX_METHODS, SD_ONLY_METHOD, HYBRID_METHODS,
+    PIPELINE_METHOD, PIPELINE_METHODS, PIPELINE_SD_ONLY_METHOD)
 
 
 def model_digest(model):
@@ -34,7 +35,8 @@ def model_digest(model):
 
 
 def learning_contract(config):
-    return {key: value for key, value in config.items() if key not in ('rounds', 'result_path')}
+    return {key: value for key, value in config.items() if key not in ('rounds', 'result_path')
+            and not (key == 'compute_model' and value is None)}
 
 
 def validate_feature_memory_boundary(saved):
@@ -70,7 +72,7 @@ def validate_resume_metadata(saved):
             raise ValueError('shared Server history must start at version zero')
     else:
         steps = len(jobs)
-    pipeline = saved['config'].get('method') == PIPELINE_METHOD
+    pipeline = saved['config'].get('method') in PIPELINE_METHODS
     client_steps = validate_pipeline_groups(jobs, require_zero_start=True) if pipeline else len(jobs)
     if pipeline:
         expected_versions = [0] * saved['config']['n_clients']
@@ -210,10 +212,10 @@ class NASFLTrainer(SFLV2Trainer):
                     from utils.na_sfl_hybrid import SDOnlyClient
                     node = SDOnlyClient(cid, model, self.client_optimizer_config,
                         sampled_mode=cid in config['slow_client_ids'])
-                elif config['method'] == PIPELINE_METHOD:
+                elif config['method'] in PIPELINE_METHODS:
                     from utils.na_sfl_pipeline import PipelineClient
                     node = PipelineClient(cid, model, self.client_optimizer_config,
-                        prototype_mode=cid in config['slow_client_ids'])
+                        prototype_mode=config['method'] == PIPELINE_METHOD and cid in config['slow_client_ids'])
                 elif config['method'] in PROTO_METHODS:
                     from utils.na_sfl_proto_client import PrototypeClient
                     if config['method'] == 'na_sfl_proto_random_sd':
@@ -233,6 +235,12 @@ class NASFLTrainer(SFLV2Trainer):
             'server': model_digest(self.server.model),
             'auxiliary': model_digest(self.clients[0].auxiliary_head)
                 if self.clients[0].auxiliary_head is not None else None}
+        self.ratio_controller = None
+        if config.get('sd_ratio_optimization', {}).get('enabled', False):
+            if resume: raise ValueError('ratio optimization resume is not implemented; use fresh run')
+            from utils.na_sfl_ratio_runtime import RatioController
+            self.ratio_controller = RatioController(config, self.run_dir)
+            for node in self.clients: node.ratio_controller = self.ratio_controller
         if resume:
             self._restore(resume)
 
@@ -388,6 +396,21 @@ class NASFLTrainer(SFLV2Trainer):
                             or job.get('prototype_used') is not False
                             or any(key in job for key in ('proto_counts', 'proto_class_ids', 'job_kind'))):
                         raise RuntimeError('SD-only sampling/labels/no-prototype contract failed')
+            if self.args['method'] == PIPELINE_SD_ONLY_METHOD:
+                from utils.na_sfl_hybrid import sample_indices
+                for job in own:
+                    indices = (sample_indices(job['samples'], self.args['random_sd']['sample_ratio'],
+                        self.args['random_sd']['sample_seed'], tuple(job['job_id'])).tolist()
+                        if cid in self.args['slow_client_ids'] and self.args['random_sd']['sample_ratio'] < 1.
+                        else list(range(job['samples'])))
+                    if (job.get('job_kind') != 'SD_JOB' or job.get('prototype_used') is not False
+                            or job.get('sd_loss_weight') != 1. or job.get('server_samples') != len(indices)
+                            or job.get('selected_indices') != indices
+                            or job.get('transmitted_labels') != [job['labels'][i] for i in indices]
+                            or job.get('prototype_compute_s') != 0.
+                            or job.get('server_prototype_compute_s') != 0.
+                            or any(key in job for key in ('proto_counts', 'proto_class_ids', 'selected_sd_count'))):
+                        raise RuntimeError('SD-only pipeline/sampling/no-prototype contract failed')
             if self.args['method'] in PROTO_METHODS:
                 kind = 'PROTO_JOB' if cid in self.args['slow_client_ids'] else 'SD_JOB'
                 if (kind == 'PROTO_JOB' and self.args['method'] in HYBRID_METHODS
@@ -395,7 +418,7 @@ class NASFLTrainer(SFLV2Trainer):
                     kind = 'HYBRID_JOB'
                 if any(job.get('job_kind') != kind for job in own):
                     raise RuntimeError('wrong SD/Prototype upload for Client mode')
-                if kind == 'HYBRID_JOB':
+                if kind == 'HYBRID_JOB' and self.ratio_controller is None:
                     from utils.na_sfl_hybrid import sample_count, sample_indices
                     q, seed = self.args['random_sd']['sample_ratio'], self.args['random_sd']['sample_seed']
                     for job in own:
@@ -413,7 +436,9 @@ class NASFLTrainer(SFLV2Trainer):
                     raise RuntimeError('round sample coverage mismatch')
             elif len(set(visited)) != len(visited) or not set(visited) <= set(part.tolist()):
                 raise RuntimeError('invalid truncated-stage sample ownership')
-        if self.args['method'] == PIPELINE_METHOD:
+        if self.ratio_controller is not None:
+            self.ratio_controller.validate_jobs(jobs)
+        if self.args['method'] in PIPELINE_METHODS:
             if validate_pipeline_groups(jobs) != len(self.clients)*math.ceil(expected_per_client/2):
                 raise RuntimeError('pipeline Client group count differs from expected')
         return expected
@@ -460,7 +485,7 @@ class NASFLTrainer(SFLV2Trainer):
             from utils.na_sfl_proto_artifacts import write_proto_artifacts
             write_proto_artifacts(self.run_dir, self.rounds, self.job_records, self.aggregation_records,
                                   config=self.args, initial_evaluation=self.initial_evaluation)
-        if self.args['method'] == PIPELINE_METHOD:
+        if self.args['method'] in PIPELINE_METHODS:
             from utils.na_sfl_pipeline_artifacts import write_pipeline_artifacts
             write_pipeline_artifacts(self.run_dir, self.rounds, self.job_records,
                 config=self.args, initial_evaluation=self.initial_evaluation)
@@ -484,9 +509,13 @@ class NASFLTrainer(SFLV2Trainer):
             self._load_model_packets(self.network.transfer_models(self._model_packets(), 'download',
                                                                   f'segment{self.next_round}_initial'))
         if self.initial_evaluation is None:
+            evaluation_started = time.perf_counter() if self.args.get('compute_model') is not None else None
             accuracy, loss, _ = self._evaluate(test_images, test_labels)
+            evaluation_wall = time.perf_counter() - evaluation_started if evaluation_started is not None else None
             self.initial_evaluation = {'test_accuracy': accuracy, 'test_loss': loss,
                 'elapsed_wall_s': previous_elapsed + time.perf_counter() - segment_origin}
+            if evaluation_wall is not None:
+                self.initial_evaluation['evaluation_wall_s'] = evaluation_wall
         stop = self.args['rounds'] if stop_after_rounds is None else min(
             self.args['rounds'], self.next_round + stop_after_rounds)
         segment_start = time.perf_counter()
@@ -502,6 +531,9 @@ class NASFLTrainer(SFLV2Trainer):
             self.server.model.train()
             if self.args['method'] in PROTO_METHODS:
                 self.server.start_round(round_id)
+            if self.ratio_controller is not None:
+                self.ratio_controller.set_round(round_id, network_rates)
+                self.server.active_ratios = dict(self.ratio_controller.ratios)
             server_before = self.server.version
             with sflv2_fp32():
                 jobs = run_async_round(self, train_images, train_labels, parts, round_id)
@@ -537,7 +569,7 @@ class NASFLTrainer(SFLV2Trainer):
                 'train_aux_ce_loss_server_mode': aux_loss('server'),
                 'train_aux_ce_loss_aux_mode': aux_loss('aux'),
                 'samples_seen': samples, 'client_updates': (validate_pipeline_groups(jobs)
-                    if self.args['method'] == PIPELINE_METHOD else len(jobs)),
+                    if self.args['method'] in PIPELINE_METHODS else len(jobs)),
                 'server_samples_seen': sum(job.get('server_samples', job['samples']) for job in jobs),
                 'aux_updates': sum(job['auxiliary_updated'] for job in jobs),
                 'server_updates': self.server.version - server_before,
@@ -562,10 +594,13 @@ class NASFLTrainer(SFLV2Trainer):
                         for domain, buffers in domains.items()} for name, domains in bn_state['layers'].items()}}
                 with (self.run_dir / 'bn_statistics.jsonl').open('a') as stream:
                     stream.write(json.dumps(diagnostic, allow_nan=False) + '\n')
-            if self.args['method'] == SD_ONLY_METHOD:
+            if self.args['method'] in (SD_ONLY_METHOD, PIPELINE_SD_ONLY_METHOD):
                 row['server_bn_counters'] = {name: int(layer.num_batches_tracked.item())
                     for name, layer in self.server.model.named_modules()
                     if isinstance(layer, torch.nn.modules.batchnorm._BatchNorm)}
+            if self.ratio_controller is not None:
+                self.ratio_controller.after_round(self, row, jobs)
+                row['elapsed_wall_s'] = previous_elapsed + time.perf_counter() - segment_origin
             self.rounds.append(row)
             self.next_round = round_id
             self._progress_files()

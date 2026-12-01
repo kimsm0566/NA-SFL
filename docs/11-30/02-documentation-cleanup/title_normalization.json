@@ -1,0 +1,22 @@
+[
+  {
+    "path": "docs/09-15/01-vgg-link-emulation-plan/README.md",
+    "change": "H1 title restored; historical plan label where applicable",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-15/01-vgg-link-emulation-plan/README.md"
+  },
+  {
+    "path": "docs/09-15/02-vgg-pipeline-plan/README.md",
+    "change": "H1 title restored; historical plan label where applicable",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-15/02-vgg-pipeline-plan/README.md"
+  },
+  {
+    "path": "docs/09-15/03-vgg-pipeline-results/README.md",
+    "change": "H1 title restored; historical plan label where applicable",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-15/03-vgg-pipeline-results/README.md"
+  },
+  {
+    "path": "docs/09-15/05-review/README.md",
+    "change": "H1 title restored; historical plan label where applicable",
+    "archive": "docs/11-30/02-documentation-cleanup/archive/historical-documents/docs/09-15/05-review/README.md"
+  }
+]

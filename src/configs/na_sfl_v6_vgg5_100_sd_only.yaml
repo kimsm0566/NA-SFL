@@ -1,0 +1,199 @@
+model: vgg5
+cut: 2
+n_clients: 100
+samples_per_client: 500
+batch_size: 128
+rounds: 2
+smoke_test: true
+seed: 42
+dirichlet_alpha: 0.1
+partition: dirichlet
+aux_client_count: 0
+slow_client_ids: &id001
+- 0
+- 5
+- 10
+- 15
+- 20
+- 25
+- 30
+- 35
+- 40
+- 45
+- 50
+- 55
+- 60
+- 65
+- 70
+- 75
+- 80
+- 85
+- 90
+- 95
+target_accuracy: null
+worker_timeout_s: 600.0
+queue_capacity: 200
+client_compute_seconds:
+  forward: 0.0
+  backward: 0.0
+  auxiliary: 0.0
+compute_model:
+  type: hasfl_flops_flops
+  model_id: vgg5
+  cut: 2
+  seed: 42
+  client_tflops:
+  - 1.8233933514850964
+  - 1.4456374481070915
+  - 1.666933826398314
+  - 1.1899638958327443
+  - 1.6231889106482622
+  - 1.5248983742755016
+  - 1.0716207420892812
+  - 1.2257071939439657
+  - 1.5736030342887104
+  - 1.7410772345251253
+  - 1.7541704255514055
+  - 1.2691206133497563
+  - 1.042574335878156
+  - 1.4615521167817405
+  - 1.3951668594265292
+  - 1.2949083168175037
+  - 1.411773400559466
+  - 1.9970338160031753
+  - 1.425453595641848
+  - 1.654282877567836
+  - 1.8854702890070547
+  - 1.5077499671216334
+  - 1.3533408997676633
+  - 1.7265578099678582
+  - 1.2865567730533907
+  - 1.5488290003856502
+  - 1.339326857421493
+  - 1.3775927279648457
+  - 1.3080129780490328
+  - 1.3620688461117934
+  - 1.3802403699655617
+  - 1.0282994554918643
+  - 1.9909309017673955
+  - 1.9177662655174985
+  - 1.6969126090230118
+  - 1.3806913027989112
+  - 1.4129186834308356
+  - 1.7376879204557745
+  - 1.7790654622255386
+  - 1.7708691863479236
+  - 1.3059639263432263
+  - 1.4669268548643433
+  - 1.4088912992138778
+  - 1.8110243287218202
+  - 1.9296449442907884
+  - 1.352021682123409
+  - 1.9104297624156612
+  - 1.9816282190678756
+  - 1.9517532269553826
+  - 1.6295229772966697
+  - 1.5551688407258666
+  - 1.3108206724910838
+  - 1.05280986945297
+  - 1.984285105764166
+  - 1.240397269099277
+  - 1.089506087596353
+  - 1.2101822614794873
+  - 1.37419878631506
+  - 1.795822883312299
+  - 1.861935941460724
+  - 1.3565868751629275
+  - 1.1133267711356587
+  - 1.352517929787437
+  - 1.0738636645362774
+  - 1.5565872243263184
+  - 1.4993397122792866
+  - 1.2913231422073261
+  - 1.8589778890234183
+  - 1.896080666534198
+  - 1.4173050050848675
+  - 1.5019472586847442
+  - 1.903115250404491
+  - 1.44907612116361
+  - 1.058289972443652
+  - 1.3920451227243653
+  - 1.5052798887932557
+  - 1.2152562988887636
+  - 1.5639832144412777
+  - 1.5910760498871301
+  - 1.7631209790141633
+  - 1.17620267209828
+  - 1.546568523851386
+  - 1.2654155770260966
+  - 1.017545420695726
+  - 1.6827991859407607
+  - 1.868520409358245
+  - 1.6046261791775882
+  - 1.8063896091767768
+  - 1.0175655625925644
+  - 1.600339223436576
+  - 1.7053576405039226
+  - 1.0167134690787996
+  - 1.159016596795218
+  - 1.9965825477852999
+  - 1.9266054985176917
+  - 1.7717806813740593
+  - 1.5450136657053428
+  - 1.136640264294521
+  - 1.2964601792183754
+  - 1.024052850696893
+  server_tflops: 20.0
+  backward_multiplier: 2.0
+  adam_flops_per_param: 14.0
+  client_forward_flops_per_sample: 11685888
+  server_forward_flops_per_sample: 5023498
+  client_params: 19584
+  server_params: 169546
+  flops_convention:
+    mac_flops: 2
+    conv_linear: 2 * output_elements * input_fan_in; one addition/output for bias
+    residual_add: one addition/output element
+    batchnorm: '7 operations/output element: approximate training reductions, normalization
+      and affine'
+    relu: one comparison/output element (included in scalar operation count)
+    maxpool: kernel_area-1 comparisons/output element (included in scalar operation
+      count)
+    average_pool: one operation/input element (reduction additions plus division,
+      disjoint bins)
+    backward: configurable multiplier * model forward; default 2.0, sensitivities
+      1.5/2/3
+    adam: 14 scalar operations/learned parameter/step by default, explicit approximation
+    prototype_mean_forward: 'B*D operations: (B-C)*D sum additions and C*D divisions'
+    prototype_mean_backward: B*D gradient scaling operations; scatter/branch accumulation
+      counted separately
+    linear_batch_scaling: all included forward formulas are linear in sample count
+    excluded:
+    - cross-entropy/softmax, weighted CE reductions and loss scalar arithmetic
+    - MSE prototype alignment and Global Prototype round-bank accumulation/update
+    - BN running-stat updates and per-channel scalar overhead
+    - unique/sort, class-mask comparisons, RNG/sample selection, integer/control operations
+    - copies, slicing, padding, flatten/view and tensor allocation/memory traffic
+    - autograd graph bookkeeping, optimizer state access, weight decay/bias-correction
+      details
+    - JSON/TCP framing, headers, packetization, congestion and retransmission
+  timing_policy: max(actual phase wall, FLOPs/FLOPS target); synchronize own stream;
+    report overruns
+  server_capacity_scope: one shared resource across all Server models/replicas
+  hardware_source: HASFL Table I assumptions; not measured Xavier or GPU throughput
+network:
+  type: mininet
+  slow_client_ids: *id001
+  fast_uplink_mbps: 100
+  fast_downlink_mbps: 100
+  slow_uplink_mbps: 20
+  slow_downlink_mbps: 50
+  rtt_ms: 10
+  send_buffer_sd: 3
+  round_rate_variation: 0.1
+  rate_seed: 42
+method: na_sfl_pipeline_sd_only
+random_sd:
+  sample_ratio: 0.1
+  sample_seed: 42
+result_path: results/20261108_vgg5_100_clients_preparation/smoke_sd_only

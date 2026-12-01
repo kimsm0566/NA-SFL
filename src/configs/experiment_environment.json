@@ -1,0 +1,81 @@
+{
+  "batch_size": 128,
+  "compute": {
+    "client_tflops": [
+      1,
+      2
+    ],
+    "clock": "virtual_system",
+    "real_gpu_wall_separate": true,
+    "server_tflops": 20,
+    "time_scale": 1,
+    "training_aggregation_same_server": true
+  },
+  "cut": 2,
+  "dirichlet_alpha": 0.1,
+  "model": "vgg5",
+  "n_clients": 100,
+  "network": {
+    "added_rtt_ms": 0,
+    "distribution": "uniform",
+    "fast": {
+      "dl_mbps": [
+        360,
+        380
+      ],
+      "ul_mbps": [
+        75,
+        80
+      ]
+    },
+    "loss_percent": 0,
+    "round_rate_variation": 0,
+    "sampling": "once_per_client_and_direction; fixed_across_rounds_and_methods",
+    "seed": 42,
+    "slow": {
+      "dl_mbps": [
+        80,
+        100
+      ],
+      "ul_mbps": [
+        15,
+        20
+      ]
+    },
+    "slow_client_ids": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95
+    ],
+    "slow_id_rule": "client_id % 5 == 0",
+    "slow_rates_source": "user-selected heterogeneous profile; not HASFL paper values",
+    "unit": "Mbps"
+  },
+  "partition": "dirichlet",
+  "profile_id": "heterogeneous_ul15_20_dl80_100_v1",
+  "samples_per_client": 500,
+  "schema_version": 1,
+  "seed": 42,
+  "termination": {
+    "max_real_wall_s_per_method": 25200,
+    "patience": 30,
+    "stop_on_accuracy": false
+  }
+}
