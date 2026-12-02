@@ -104,10 +104,18 @@ def train(args):
     rng=torch.random.get_rng_state().clone();probe=Probe(data,ALIGNMENT,42);assert torch.equal(rng,torch.random.get_rng_state())
     sizes=[128,128] if args.smoke else [128]*23+[56]
     links=[dict(ul_mbps=10. if i<3 else 50. if i<7 else 100.,dl_mbps=10. if i<3 else 50. if i<7 else 100.) for i in range(10)]
+    deadline=None
+    if method.get('deadline'):
+        from nasfl_align_20261130 import deadline as dt
+        deadline=dt.Deadline(method['deadline']['floor'],sizes,links)
+        if method['selection']=='etf_dist':
+            import nasfl_v2_20261128.learning as learning_module
+            dt.install(learning_module)
+            for n in owner.clients:dt.hook_observer(n.observer)
     cumulative=0.;origin=time.perf_counter();rounds=[];estimates=[(0.,0.)]*10;all_jobs=[]
     try:
         for rid in range(1,args.rounds+1):
-            frozen();round_started=time.perf_counter();minimum=list(controller.minimum) if method['controller'] else [1.]*10
+            frozen();round_started=time.perf_counter();minimum=list(controller.minimum) if method['controller'] else list(method['fixed_budget']) if method.get('fixed_budget') and rid>=3 else deadline.budgets() if deadline and rid>=3 else [1.]*10
             def predict(vector):return simulate(system,links,vector,sizes,method['mkd'],rid,method['coupled'],estimates=estimates)['round_time']
             if method['controller'] and rid>=3:
                 final,planning=slack(minimum,predict)
@@ -126,6 +134,7 @@ def train(args):
                 n.model.train()
                 if not method['coupled']:n.observer.train()
             owner.server.model.train();executor=Executor(owner,batches,rid,method,caches)
+            if deadline and method['selection']=='etf_dist':executor.client=dt.LabelPeek(executor)
             with sflv2_fp32():result=simulate(system,actual_links,final,sizes,method['mkd'],rid,method['coupled'],executor=executor)
             assert not executor.batches and not executor.packets and not executor.responses
             assert result['server_order']==executor.server_sequence
@@ -164,6 +173,15 @@ def train(args):
                 estimates.append((correct/vis,sum(j['client_ce_correct'] for j in own)/vis))
             def future_predict(vector):return simulate(system,links,vector,sizes,method['mkd'],rid+1,method['coupled'],estimates=estimates)['round_time']
             decisions=controller.update(rid,stats,result['round_time'],future_predict) if method['controller'] else None
+            if deadline:
+                plan=dict(deadline.last) if rid>=3 and deadline.last else dict(rho=None,deadline_s=None,budgets=[1.]*10)
+                hist=[[0]*10 for _ in range(10)]
+                for a in executor.arrays:
+                    for cid,label,sel in zip(a['client_id'],a['label'],a['selected']):
+                        if sel:hist[int(cid)][int(label)]+=1
+                record=deadline.update(rid,actual_links,stats)
+                append(out/'deadline.csv',[dict(record,planned_rho=plan['rho'],planned_deadline_s=plan['deadline_s'],
+                    budgets=json.dumps(final),selected_class_histogram=json.dumps(hist),virtual_round_time=result['round_time'])])
             if decisions:append(out/'controller_decisions.csv',decisions)
             dump(raw/'monitoring.json',stats);dump(raw/'controller.json',controller.state())
             evaluated=time.perf_counter()

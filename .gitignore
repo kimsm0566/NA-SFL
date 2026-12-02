@@ -43,3 +43,13 @@ venv/
 /src/reference_external/MergeSFL_89802ed4/
 # FedOptima is a nested git checkout; only its previously published files stay tracked.
 /src/reference_external/FedOptima/
+# Experiment outputs and generated data (2026-12-02).
+/hsfl_results_store/
+*.npy
+*.npz
+*.pkl
+*.csv
+.ipynb_checkpoints/
+cifar*/
+*.token
+id_rsa*
